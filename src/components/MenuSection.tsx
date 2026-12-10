@@ -5,7 +5,7 @@ import { formatSum } from "@/lib/format";
 /** Полное меню с фотографиями. */
 export function MenuSection() {
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-28 pb-24">
+    <div className="mx-auto max-w-6xl px-5 pt-6 pb-24">
       <h1 className="text-6xl md:text-8xl">Меню</h1>
       <nav aria-label="Разделы меню" className="mt-8 flex flex-wrap gap-3">
         {menuSections.map((section) => (
