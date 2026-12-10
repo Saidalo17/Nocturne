@@ -23,7 +23,9 @@ async function requestReply(message: string): Promise<string> {
   }
 }
 
-export function Assistant() {
+type Question = { question: string; answer: string };
+
+export function Assistant({ faq }: { faq: Question[] }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
@@ -36,6 +38,53 @@ export function Assistant() {
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
   }, [messages, open, waiting]);
+
+  // Пока чат открыт, страница под ним не прокручивается: колесо и палец
+  // двигают только переписку.
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = "";
+    };
+  }, [open]);
+
+  /** Готовый ответ на частый вопрос показывается сразу, без сервера. */
+  function askCommon(item: Question) {
+    setMessages((list) => [
+      ...list,
+      { id: list.length, from: "guest", text: t(item.question) },
+      { id: list.length + 1, from: "bot", text: t(item.answer) },
+    ]);
+  }
+
+  const started = messages.length > 1;
+  const questions = (
+    <div
+      role="group"
+      aria-label={t("Частые вопросы")}
+      className={
+        started
+          ? "flex shrink-0 gap-2 overflow-x-auto overscroll-contain px-3 pt-2"
+          : "flex flex-col items-start gap-2 pt-2"
+      }
+    >
+      {faq.map((item) => (
+        <button
+          key={item.question}
+          type="button"
+          disabled={waiting}
+          onClick={() => askCommon(item)}
+          className={`rounded-2xl border border-velvet/50 px-3 py-1.5 text-left text-sm text-velvet transition-colors hover:bg-velvet hover:text-paper ${
+            started ? "shrink-0 whitespace-nowrap" : ""
+          }`}
+        >
+          {t(item.question)}
+        </button>
+      ))}
+    </div>
+  );
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -69,7 +118,7 @@ export function Assistant() {
             <div
               ref={listRef}
               aria-live="polite"
-              className="flex-1 space-y-2 overflow-y-auto p-4"
+              className="flex-1 space-y-2 overflow-y-auto overscroll-contain p-4"
             >
               {messages.map((message) => (
                 <p
@@ -88,7 +137,9 @@ export function Assistant() {
                   {t("Печатает…")}
                 </p>
               )}
+              {!started && questions}
             </div>
+            {started && questions}
             <form onSubmit={handleSubmit} className="flex gap-2 p-3">
               <input
                 autoFocus

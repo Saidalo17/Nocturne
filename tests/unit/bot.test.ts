@@ -53,6 +53,8 @@ describe("бот", () => {
       expect(JSON.stringify(sent()[0].body)).toContain(
         botTexts[locale].buttons.menu,
       );
+      expect(sent()[1].body.text).toBe(botTexts[locale].faq);
+      expect(JSON.stringify(sent()[1].body)).toContain("faq:0");
     },
   );
 

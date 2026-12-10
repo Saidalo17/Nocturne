@@ -174,7 +174,9 @@ async function handleButton(
         web_app: { url: `${site}/tg?lang=${value}` },
       },
     });
-    return say(chatId, botTexts[value].welcome, keyboard(value));
+    await say(chatId, botTexts[value].welcome, keyboard(value));
+    // Частые вопросы видны сразу, без лишних нажатий.
+    return showSection(chatId, "faq", value, site);
   }
 
   if (kind === "menu") {

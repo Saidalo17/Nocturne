@@ -42,6 +42,35 @@ test("ассистент отвечает на приветствие", async ({
   );
 });
 
+test("в чате есть частые вопросы с ответами", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Задать вопрос" }).click();
+  const chat = page.getByRole("dialog", { name: "Ассистент Nocturne" });
+  await chat.getByRole("button", { name: "Сколько стоит вход?" }).click();
+
+  await expect(chat.getByText(/Цена зависит от вечера/)).toBeVisible();
+});
+
+test("прокрутка в открытом чате не двигает сайт", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 600 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Задать вопрос" }).click();
+  const chat = page.getByRole("dialog", { name: "Ассистент Nocturne" });
+  const messages = chat.locator("[aria-live]");
+  await messages.hover();
+  await page.mouse.wheel(0, 800);
+  await page.waitForTimeout(700);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+  // После закрытия чата сайт снова прокручивается.
+  await page.getByRole("button", { name: "Закрыть чат" }).click();
+  await page.mouse.move(300, 300);
+  await page.mouse.wheel(0, 800);
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(0);
+});
+
 test("бронь столика отправляется", async ({ page }) => {
   await page.goto("/");
   const booking = page.locator("#booking");

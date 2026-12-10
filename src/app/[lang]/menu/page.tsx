@@ -10,7 +10,7 @@ import { Motion } from "@/components/Motion";
 import { RadioButton } from "@/components/RadioButton";
 import { SecretCode } from "@/components/SecretCode";
 import { Spotlight } from "@/components/Spotlight";
-import { getMenuItems } from "@/lib/content";
+import { getFaq, getMenuItems } from "@/lib/content";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -26,6 +26,7 @@ export const revalidate = 60;
 
 export default async function MenuPage({ params }: Props) {
   const { t } = await initLocale(params);
+  const faq = await getFaq();
   const carouselItems = (await getMenuItems()).map((item) => ({
     src: item.image,
     alt: t(item.name),
@@ -70,7 +71,7 @@ export default async function MenuPage({ params }: Props) {
       <Footer />
       <SecretCode />
       <RadioButton />
-      <Assistant />
+      <Assistant faq={faq} />
     </Motion>
   );
 }
