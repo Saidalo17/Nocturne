@@ -2,6 +2,8 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
+import { Curtains } from "./Curtains";
+import { NeonSign } from "./NeonSign";
 import { Spotlight } from "./Spotlight";
 
 const letters = Array.from("Nocturne");
@@ -40,6 +42,12 @@ export function Hero() {
       </div>
       <div className="absolute inset-0 -z-10">
         <Spotlight />
+      </div>
+      <div className="absolute inset-0 -z-10">
+        <Curtains />
+      </div>
+      <div className="absolute top-32 right-[10vw] sm:top-40">
+        <NeonSign />
       </div>
       <div className="mx-auto w-full max-w-6xl px-5">
         <h1

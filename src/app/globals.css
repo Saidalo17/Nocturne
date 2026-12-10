@@ -7,6 +7,8 @@
   --color-paper: #e8ddc9;
   --color-haze: #bfb3a1;
   --color-velvet: #682d32;
+  --color-copper: #c07a4a;
+  --color-neon: #ff7a59;
   --font-display: var(--font-yeseva), serif;
   --font-body: var(--font-golos), sans-serif;
 }
@@ -247,11 +249,164 @@ footer {
   mask-image: radial-gradient(ellipse at 85% 20%, black, transparent 70%);
 }
 
+/* Главные кнопки: переход из золота в медь, как отблеск на саксофоне. */
+button.bg-brass,
+a.bg-brass {
+  background-image: linear-gradient(135deg, #ecd29a, #c5a46d 45%, #c07a4a);
+}
+
+/* Тёплые пятна медного и красного света поверх общего фона. */
+.glow-b {
+  background: radial-gradient(
+    closest-side,
+    rgb(192 122 74 / 0.26),
+    rgb(104 45 50 / 0.18) 55%,
+    transparent
+  );
+}
+
+.glow-c {
+  background: radial-gradient(
+    closest-side,
+    rgb(190 50 45 / 0.22),
+    rgb(104 45 50 / 0.14) 55%,
+    transparent
+  );
+}
+
+/* Занавес: складки из чередующихся полос тёмного и винного бархата. */
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(1.25rem, 9vw, 9rem);
+  background:
+    linear-gradient(to top, var(--color-night), transparent 35%),
+    repeating-linear-gradient(
+      90deg,
+      #2a0a0e 0,
+      #7d222b 14px,
+      #a3323a 20px,
+      #5c161d 30px,
+      #2a0a0e 44px
+    );
+  box-shadow: 0 0 45px 10px rgb(0 0 0 / 0.55);
+  animation: sway 9s ease-in-out infinite alternate;
+}
+
+.curtain-left {
+  left: 0;
+  transform-origin: left top;
+  mask-image: linear-gradient(to right, black 60%, transparent);
+}
+
+.curtain-right {
+  right: 0;
+  transform-origin: right top;
+  mask-image: linear-gradient(to left, black 60%, transparent);
+  animation-delay: -4s;
+}
+
+@keyframes sway {
+  to {
+    transform: scaleX(1.12);
+  }
+}
+
+/* Ламбрекен с фестонами под шапкой сайта. */
+.valance {
+  position: absolute;
+  inset: 3.25rem 0 auto;
+  height: 3.5rem;
+  background: repeating-linear-gradient(
+    90deg,
+    #3d0f14 0,
+    #8a2730 30px,
+    #3d0f14 60px
+  );
+  mask-image: radial-gradient(30px 100% at 30px 0, black 97%, transparent 100%);
+  mask-size: 60px 100%;
+}
+
+@media (min-width: 640px) {
+  .valance {
+    top: 4.1rem;
+  }
+}
+
+.neon {
+  display: inline-block;
+  border: 2px solid var(--color-neon);
+  border-radius: 999px;
+  padding: 0.35rem 1.4rem 0.5rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+  line-height: 1.1;
+  color: #fff0e8;
+  background: rgb(16 13 13 / 0.45);
+  text-shadow:
+    0 0 6px #ffb199,
+    0 0 16px var(--color-neon),
+    0 0 36px #e2402a;
+  box-shadow:
+    0 0 14px var(--color-neon),
+    inset 0 0 14px rgb(255 122 89 / 0.7),
+    0 0 60px rgb(226 64 42 / 0.5);
+  transform: rotate(-4deg);
+  animation: flicker 7s linear infinite;
+}
+
+.neon-small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.4em;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+/* Лёгкое подрагивание, без резких вспышек. */
+@keyframes flicker {
+  0%,
+  91%,
+  95%,
+  100% {
+    opacity: 1;
+  }
+
+  93% {
+    opacity: 0.7;
+  }
+}
+
+/* Гирлянда лампочек, как на театральной вывеске. */
+.bulbs {
+  height: 14px;
+  background: radial-gradient(
+      circle,
+      #fff3cf 0 2.5px,
+      #ffc163 3.5px,
+      rgb(255 160 60 / 0.35) 5px,
+      transparent 7px
+    )
+    0 50% / 34px 14px repeat-x;
+  animation: bulbs 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes bulbs {
+  to {
+    opacity: 0.55;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glow,
   .smoke,
   .spotlight,
-  .vinyl {
+  .vinyl,
+  .curtain,
+  .neon,
+  .bulbs {
     animation: none;
   }
 

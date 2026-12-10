@@ -35,8 +35,9 @@ export function Tonight() {
     <section
       id="tonight"
       aria-labelledby="tonight-title"
-      className="border-y border-brass/40 bg-stage/90"
+      className="bg-stage/90"
     >
+      <div aria-hidden="true" className="bulbs" />
       <div className="mx-auto flex min-h-40 max-w-6xl flex-col gap-5 px-5 py-8 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 id="tonight-title" lang="en" className="text-2xl text-brass">
@@ -60,6 +61,7 @@ export function Tonight() {
           </>
         )}
       </div>
+      <div aria-hidden="true" className="bulbs" />
     </section>
   );
 }

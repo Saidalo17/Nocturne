@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Assistant } from "@/components/Assistant";
 import { CircularCarousel } from "@/components/CircularCarousel";
+import { Curtains } from "@/components/Curtains";
 import { Header } from "@/components/Header";
 import { MenuSection } from "@/components/MenuSection";
 import { Motion } from "@/components/Motion";
@@ -31,6 +32,9 @@ export default function MenuPage() {
           <div className="absolute inset-0 -z-10">
             <Spotlight />
           </div>
+          <div className="absolute inset-0 -z-10">
+            <Curtains />
+          </div>
           <div className="h-80 sm:h-96">
             <CircularCarousel
               items={carouselItems}
@@ -50,6 +54,7 @@ export default function MenuPage() {
             Кухня до часу ночи, бар до последнего гостя. Цены в сумах.
           </p>
         </div>
+        <div aria-hidden="true" className="bulbs" />
         <MenuSection />
       </main>
       <footer className="px-5 pt-8 pb-24 text-center text-haze">
