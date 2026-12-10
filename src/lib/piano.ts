@@ -1,11 +1,11 @@
 import * as THREE from "three";
 
 // Цвета совпадают с палитрой в globals.css.
-const LACQUER = 0x063a2f;
-const BRASS = 0xffc94a;
-const IVORY = 0xfff6e4;
-const EBONY = 0x031611;
-const FLAME = 0xee5a36;
+const LACQUER = 0x682d32;
+const BRASS = 0xc5a46d;
+const IVORY = 0xe8ddc9;
+const EBONY = 0x100d0d;
+const WINE_GLOW = 0xa8484f;
 
 const WHITE_KEYS = 21;
 const KEYBOARD_WIDTH = 2.8;
@@ -62,7 +62,7 @@ export function mountPiano(container: HTMLElement): () => void {
   scene.add(new THREE.HemisphereLight(IVORY, LACQUER, 1.6));
   const key = new THREE.DirectionalLight(BRASS, 2.6);
   key.position.set(3, 5, 4);
-  const rim = new THREE.PointLight(FLAME, 30, 20);
+  const rim = new THREE.PointLight(WINE_GLOW, 30, 20);
   rim.position.set(-4, 1.5, -2);
   scene.add(key, rim);
 

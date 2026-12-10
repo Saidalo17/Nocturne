@@ -10,7 +10,7 @@ export function Hero() {
     <section className="relative isolate flex min-h-svh flex-col justify-center overflow-hidden pt-24 pb-12">
       <motion.div
         aria-hidden="true"
-        className="absolute -top-[12vmin] -right-[18vmin] -z-10 size-[75vmin] rounded-full bg-flame"
+        className="absolute -top-[12vmin] -right-[18vmin] -z-10 size-[75vmin] rounded-full bg-velvet"
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ type: "spring", damping: 18, stiffness: 70 }}

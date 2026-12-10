@@ -1,13 +1,12 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-night: #0a5a48;
-  --color-stage: #063a2f;
-  --color-brass: #ffc94a;
-  --color-paper: #fff6e4;
-  --color-haze: #cdeadc;
-  --color-velvet: #8f1d3a;
-  --color-flame: #ee5a36;
+  --color-night: #100d0d;
+  --color-stage: #271719;
+  --color-brass: #c5a46d;
+  --color-paper: #e8ddc9;
+  --color-haze: #bfb3a1;
+  --color-velvet: #682d32;
   --font-display: var(--font-yeseva), serif;
   --font-body: var(--font-golos), sans-serif;
 }
@@ -49,8 +48,8 @@ h3 {
 .field {
   width: 100%;
   border-radius: 0.5rem;
-  border: 1px solid rgb(243 234 216 / 0.35);
-  background: rgb(10 90 72 / 0.45);
+  border: 1px solid rgb(232 221 201 / 0.3);
+  background: rgb(16 13 13 / 0.55);
   padding: 0.75rem 1rem;
   color: var(--color-paper);
 }
@@ -67,8 +66,8 @@ h3 {
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    rgb(255 201 74 / 0.3),
-    rgb(255 201 74 / 0.1) 55%,
+    rgb(197 164 109 / 0.2),
+    rgb(104 45 50 / 0.14) 55%,
     transparent
   );
   animation: drift 26s ease-in-out infinite alternate;
@@ -104,7 +103,7 @@ h3 {
 .smoke {
   position: absolute;
   inset: 0 -900px 0 0;
-  opacity: 0.16;
+  opacity: 0.09;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .009' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .88 2.4 0 0 0 -1'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23s)'/%3E%3C/svg%3E");
   mask-image: linear-gradient(to top, black, transparent 75%);
   animation: smoke 80s linear infinite;
@@ -130,7 +129,7 @@ h3 {
   z-index: -1;
   pointer-events: none;
   opacity: 0.11;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' fill='none' stroke='%23ffc94a'%3E%3Ccircle cx='40' cy='40' r='39'/%3E%3Ccircle cx='40' cy='40' r='29'/%3E%3Ccircle cx='40' cy='40' r='19'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3Cpath d='M40 40 12 12M40 40V1M40 40l28-28'/%3E%3C/svg%3E");
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' fill='none' stroke='%23c5a46d'%3E%3Ccircle cx='40' cy='40' r='39'/%3E%3Ccircle cx='40' cy='40' r='29'/%3E%3Ccircle cx='40' cy='40' r='19'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3Cpath d='M40 40 12 12M40 40V1M40 40l28-28'/%3E%3C/svg%3E");
   mask-image: radial-gradient(ellipse at 85% 20%, black, transparent 70%);
 }
 

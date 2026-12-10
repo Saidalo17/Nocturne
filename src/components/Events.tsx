@@ -14,7 +14,7 @@ export function Events() {
                 key={event.startsAt}
                 className="grid gap-2 border-t border-paper/25 py-7 md:grid-cols-[14rem_1fr_auto] md:gap-8"
               >
-                <p className="text-brass">
+                <p className="text-paper">
                   <time dateTime={event.startsAt}>
                     {date}, {time}
                   </time>
