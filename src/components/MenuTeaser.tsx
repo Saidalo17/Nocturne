@@ -1,48 +1,41 @@
-import Image from "next/image";
 import Link from "next/link";
-import { menuItems } from "@/data/demo";
+import { menuItems, menuSections } from "@/data/demo";
+import { formatSum } from "@/lib/format";
 
-const featured = [
-  "/menu/lamb.jpg",
-  "/menu/round-midnight.jpg",
-  "/menu/tart.jpg",
-];
-
+/** На главной только часть меню: по три позиции из раздела, без фото. */
 export function MenuTeaser() {
   return (
     <section id="menu" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <h2 className="text-5xl md:text-6xl">Меню</h2>
-        <Link
-          href="/menu"
-          className="rounded-full bg-brass px-7 py-3 font-semibold text-night"
-        >
-          Открыть всё меню
-        </Link>
+      <h2 className="text-5xl md:text-6xl">Меню</h2>
+      <div className="mt-10 grid gap-12 md:grid-cols-3">
+        {menuSections.map((section) => (
+          <div key={section.id}>
+            <h3 className="text-3xl text-brass">{section.title}</h3>
+            <ul className="mt-4">
+              {menuItems
+                .filter((item) => item.section === section.id)
+                .slice(0, 3)
+                .map((item) => (
+                  <li
+                    key={item.name}
+                    className="flex items-baseline justify-between gap-4 border-b border-paper/15 py-3"
+                  >
+                    <span className="text-lg">{item.name}</span>
+                    <span className="shrink-0 font-semibold text-brass tabular-nums">
+                      {formatSum(item.priceSum)}
+                    </span>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
       </div>
-      <ul className="mt-10 grid gap-6 sm:grid-cols-3">
-        {menuItems
-          .filter((item) => featured.includes(item.image))
-          .map((item) => (
-            <li key={item.name}>
-              <Link href="/menu" className="group block">
-                <span className="block overflow-hidden rounded-2xl">
-                  <Image
-                    src={item.image}
-                    alt=""
-                    width={800}
-                    height={600}
-                    sizes="(min-width: 640px) 33vw, 100vw"
-                    className="aspect-4/3 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </span>
-                <span className="mt-3 block font-display text-2xl">
-                  {item.name}
-                </span>
-              </Link>
-            </li>
-          ))}
-      </ul>
+      <Link
+        href="/menu"
+        className="mt-12 inline-block rounded-full bg-brass px-7 py-3 font-semibold text-night"
+      >
+        Открыть всё меню
+      </Link>
     </section>
   );
 }
