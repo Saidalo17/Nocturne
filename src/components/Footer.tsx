@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BOT_URL } from "@/data/demo";
 import { getI18n } from "@/i18n/server";
@@ -30,6 +31,14 @@ export function Footer() {
           {t("Открыть бота")}
         </a>
       </div>
+      <Image
+        src="/logo/logo-vertical.svg"
+        alt="Nocturne"
+        width={180}
+        height={160}
+        unoptimized
+        className="mx-auto mt-12 h-auto w-44"
+      />
       <LanguageSwitcher className="mt-8 justify-center" />
       <p className="mt-4">
         {t("Nocturne, Ташкент")}{" "}
