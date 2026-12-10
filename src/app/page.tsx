@@ -5,7 +5,8 @@ import { Events } from "@/components/Events";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Intro } from "@/components/Intro";
-import { Strings } from "@/components/Strings";
+import { Music } from "@/components/Music";
+import { Tonight } from "@/components/Tonight";
 import { Address } from "@/components/Address";
 import { Faq } from "@/components/Faq";
 import { MenuTeaser } from "@/components/MenuTeaser";
@@ -18,10 +19,11 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
-        <Strings />
-        <MenuTeaser />
-        <Events />
+        <Tonight />
         <About />
+        <Music />
+        <Events />
+        <MenuTeaser />
         <Address />
         <Faq />
         <Booking />
