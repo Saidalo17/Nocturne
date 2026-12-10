@@ -22,18 +22,10 @@ export function Booking() {
       <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2">
         <div>
           <h2 className="text-5xl md:text-6xl">Бронь и отзывы</h2>
-          <address className="mt-8 space-y-3 text-lg not-italic">
-            <p>{contacts.address}</p>
-            <p>{contacts.hours}</p>
-            <p>
-              <a
-                href={`tel:${contacts.phone}`}
-                className="text-brass underline"
-              >
-                {formatPhone(contacts.phone)}
-              </a>
-            </p>
-          </address>
+          <p className="mt-6 max-w-prose text-lg text-haze">
+            Напишите, на какой вечер и на сколько человек нужен стол, или
+            расскажите, как всё прошло.
+          </p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <label className="block">

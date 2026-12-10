@@ -4,7 +4,9 @@ import { Booking } from "@/components/Booking";
 import { Events } from "@/components/Events";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { MenuSection } from "@/components/MenuSection";
+import { Address } from "@/components/Address";
+import { Faq } from "@/components/Faq";
+import { MenuTeaser } from "@/components/MenuTeaser";
 import { Motion } from "@/components/Motion";
 
 export default function HomePage() {
@@ -13,9 +15,11 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
-        <MenuSection />
+        <MenuTeaser />
         <Events />
         <About />
+        <Address />
+        <Faq />
         <Booking />
       </main>
       <footer className="px-5 pt-8 pb-24 text-center text-haze">

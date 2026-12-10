@@ -7,6 +7,7 @@ export type MenuItem = {
   description: string;
   priceSum: number;
   section: MenuSectionId;
+  image: string;
 };
 
 export const menuSections: { id: MenuSectionId; title: string }[] = [
@@ -19,60 +20,70 @@ export const menuItems: MenuItem[] = [
   {
     section: "kitchen",
     name: "Тартар из говядины",
+    image: "/menu/tartare.jpg",
     description: "Каперсы, желток, тост на сливочном масле",
     priceSum: 115000,
   },
   {
     section: "kitchen",
     name: "Каре ягнёнка",
+    image: "/menu/lamb.jpg",
     description: "Печёный баклажан, гранатовый соус",
     priceSum: 215000,
   },
   {
     section: "kitchen",
     name: "Ризотто с белыми грибами",
+    image: "/menu/risotto.jpg",
     description: "Пармезан, тимьяновое масло",
     priceSum: 98000,
   },
   {
     section: "kitchen",
     name: "Сибас на гриле",
+    image: "/menu/seabass.jpg",
     description: "Фенхель, лимон, зелёное масло",
     priceSum: 175000,
   },
   {
     section: "bar",
     name: "Blue in Green",
+    image: "/menu/blue-in-green.jpg",
     description: "Джин, базилик, лайм, зелёный шартрез",
     priceSum: 95000,
   },
   {
     section: "bar",
     name: "Round Midnight",
+    image: "/menu/round-midnight.jpg",
     description: "Бурбон, кофейный ликёр, апельсиновый биттер",
     priceSum: 105000,
   },
   {
     section: "bar",
     name: "Take Five",
+    image: "/menu/take-five.jpg",
     description: "Ром, ананас, пять специй",
     priceSum: 89000,
   },
   {
     section: "bar",
     name: "Гранатовый тоник",
+    image: "/menu/pomegranate.jpg",
     description: "Без алкоголя: гранат, розмарин, тоник",
     priceSum: 45000,
   },
   {
     section: "dessert",
     name: "Баскский чизкейк",
+    image: "/menu/cheesecake.jpg",
     description: "Инжир и мёд",
     priceSum: 65000,
   },
   {
     section: "dessert",
     name: "Шоколадный тарт",
+    image: "/menu/tart.jpg",
     description: "Морская соль, сливки",
     priceSum: 58000,
   },
@@ -117,3 +128,28 @@ export const contacts = {
   phone: "+998901234567",
   hours: "Ежедневно с 18:00 до 02:00",
 };
+
+export const faq: { question: string; answer: string }[] = [
+  {
+    question: "Нужно ли бронировать стол?",
+    answer:
+      "В пятницу, субботу и на концерты лучше забронировать заранее. В будни свободные столы обычно есть.",
+  },
+  {
+    question: "Сколько стоит вход?",
+    answer:
+      "Цена зависит от вечера и указана в афише. На открытый джем вход свободный.",
+  },
+  {
+    question: "Во сколько начинается музыка?",
+    answer: "Обычно в 20:00. Точное время каждого концерта есть в афише.",
+  },
+  {
+    question: "Есть ли напитки без алкоголя?",
+    answer: "Да, например гранатовый тоник с розмарином.",
+  },
+  {
+    question: "Можно ли прийти поиграть на джеме?",
+    answer: "Да. Приносите инструмент, ритм-секция уже на сцене.",
+  },
+];

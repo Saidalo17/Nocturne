@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-night: #1233b0;
-  --color-stage: #0b1f78;
-  --color-brass: #ffc42e;
-  --color-paper: #fff5df;
-  --color-haze: #dbe2ff;
-  --color-velvet: #a9142f;
-  --color-flame: #e8412c;
+  --color-night: #0a5a48;
+  --color-stage: #063a2f;
+  --color-brass: #ffc94a;
+  --color-paper: #fff6e4;
+  --color-haze: #cdeadc;
+  --color-velvet: #8f1d3a;
+  --color-flame: #ee5a36;
   --font-display: var(--font-yeseva), serif;
   --font-body: var(--font-golos), sans-serif;
 }
@@ -50,7 +50,7 @@ h3 {
   width: 100%;
   border-radius: 0.5rem;
   border: 1px solid rgb(243 234 216 / 0.35);
-  background: rgb(18 51 176 / 0.45);
+  background: rgb(10 90 72 / 0.45);
   padding: 0.75rem 1rem;
   color: var(--color-paper);
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
 import { useState } from "react";
 import { menuItems, menuSections, type MenuSectionId } from "@/data/demo";
 import { formatSum } from "@/lib/format";
@@ -9,8 +10,8 @@ export function MenuSection() {
   const [active, setActive] = useState<MenuSectionId>("kitchen");
 
   return (
-    <section id="menu" className="mx-auto max-w-4xl scroll-mt-20 px-5 py-24">
-      <h2 className="text-5xl md:text-6xl">Меню</h2>
+    <section className="mx-auto max-w-6xl px-5 pt-28 pb-24">
+      <h1 className="text-6xl md:text-8xl">Меню</h1>
       <div className="mt-8 flex gap-2">
         {menuSections.map((section) => (
           <button
@@ -33,24 +34,28 @@ export function MenuSection() {
       <AnimatePresence mode="wait">
         <motion.ul
           key={active}
-          className="mt-8"
-          initial={{ opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -24 }}
-          transition={{ duration: 0.2 }}
+          className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.25 }}
         >
           {menuItems
             .filter((item) => item.section === active)
-            .map((item) => (
-              <li
-                key={item.name}
-                className="flex items-baseline justify-between gap-6 border-b border-paper/15 py-5"
-              >
-                <div>
-                  <h3 className="text-2xl">{item.name}</h3>
-                  <p className="mt-1 text-haze">{item.description}</p>
-                </div>
-                <p className="shrink-0 font-semibold text-brass tabular-nums">
+            .map((item, index) => (
+              <li key={item.name}>
+                <Image
+                  loading={index < 3 ? "eager" : "lazy"}
+                  src={item.image}
+                  alt={item.name}
+                  width={800}
+                  height={600}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="aspect-4/3 w-full rounded-2xl object-cover"
+                />
+                <h2 className="mt-4 text-2xl">{item.name}</h2>
+                <p className="mt-1 text-haze">{item.description}</p>
+                <p className="mt-2 text-lg font-semibold text-brass tabular-nums">
                   {formatSum(item.priceSum)}
                 </p>
               </li>
