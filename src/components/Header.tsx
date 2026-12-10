@@ -17,7 +17,7 @@ export function Header() {
           Nocturne
         </Link>
         <nav aria-label="Разделы сайта" className="overflow-x-auto">
-          <ul className="flex gap-4 text-sm whitespace-nowrap sm:gap-8 sm:text-base">
+          <ul className="flex gap-2.5 text-xs whitespace-nowrap sm:gap-8 sm:text-base">
             {links.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:text-brass">

@@ -12,8 +12,13 @@ export function SecretCode() {
   useEffect(() => {
     let typed = "";
     function listen(event: KeyboardEvent) {
-      const target = event.target as Element;
-      if (target.closest("input, textarea, select")) return;
+      const { target } = event;
+      if (
+        target instanceof Element &&
+        target.closest("input, textarea, select")
+      ) {
+        return;
+      }
       typed = (typed + event.key.toLowerCase()).slice(-CODE.length);
       if (typed === CODE) router.push("/secret");
     }

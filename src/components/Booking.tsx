@@ -127,7 +127,7 @@ export function Booking() {
                     transition={{ delay: 1, duration: 0.5 }}
                   />
                 </svg>
-                <h3 className="mt-5 text-3xl">{ticket.name}, всё готово</h3>
+                <h3 className="mt-5 text-3xl">{ticket.name}, остался звонок</h3>
                 <p className="mt-3 text-lg">
                   {dateLabel.format(new Date(ticket.date))} в {ticket.time},
                   стол {ticket.table}, гостей: {ticket.guests}
