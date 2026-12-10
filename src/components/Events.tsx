@@ -3,7 +3,7 @@ import { formatEventDate, formatSum } from "@/lib/format";
 
 export function Events() {
   return (
-    <section id="events" className="scroll-mt-16 bg-velvet py-24">
+    <section id="events" className="deco scroll-mt-16 bg-velvet/85 py-24">
       <div className="mx-auto max-w-6xl px-5">
         <h2 className="text-5xl md:text-6xl">Афиша</h2>
         <ol className="mt-10">

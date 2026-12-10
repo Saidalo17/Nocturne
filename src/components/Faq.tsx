@@ -2,7 +2,10 @@ import { faq } from "@/data/demo";
 
 export function Faq() {
   return (
-    <section id="faq" className="mx-auto max-w-4xl scroll-mt-20 px-5 py-24">
+    <section
+      id="faq"
+      className="deco mx-auto max-w-4xl scroll-mt-20 px-5 py-24"
+    >
       <h2 className="text-5xl md:text-6xl">Частые вопросы</h2>
       <div className="mt-10">
         {faq.map((item) => (

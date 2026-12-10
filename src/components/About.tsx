@@ -6,7 +6,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="mx-auto grid max-w-6xl scroll-mt-20 items-center gap-12 px-5 py-24 md:grid-cols-2"
+      className="deco mx-auto grid max-w-6xl scroll-mt-20 items-center gap-12 px-5 py-24 md:grid-cols-2"
     >
       <div>
         <h2 className="text-5xl md:text-6xl">О нас</h2>

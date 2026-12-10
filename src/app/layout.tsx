@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Golos_Text, Yeseva_One } from "next/font/google";
 import type { ReactNode } from "react";
+import { Backdrop } from "@/components/Backdrop";
 import "./globals.css";
 
 const display = Yeseva_One({
@@ -27,7 +28,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       data-scroll-behavior="smooth"
       className={`${display.variable} ${body.variable}`}
     >
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <Backdrop />
+        {children}
+      </body>
     </html>
   );
 }

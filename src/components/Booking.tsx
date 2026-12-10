@@ -18,7 +18,7 @@ export function Booking() {
   }
 
   return (
-    <section id="booking" className="scroll-mt-16 bg-stage py-24">
+    <section id="booking" className="deco scroll-mt-16 bg-stage/80 py-24">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2">
         <div>
           <h2 className="text-5xl md:text-6xl">Бронь и отзывы</h2>

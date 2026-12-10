@@ -29,7 +29,7 @@ body::after {
   inset: 0;
   z-index: 50;
   pointer-events: none;
-  opacity: 0.22;
+  opacity: 0.18;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -59,7 +59,87 @@ h3 {
   color: var(--color-haze);
 }
 
+/* Золотистый свет: мягкие пятна, которые очень медленно плавают. */
+.glow {
+  position: absolute;
+  width: 70vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 201 74 / 0.3),
+    rgb(255 201 74 / 0.1) 55%,
+    transparent
+  );
+  animation: drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.glow-a {
+  top: -25vmax;
+  left: -20vmax;
+}
+
+.glow-b {
+  top: 30%;
+  right: -35vmax;
+  animation-duration: 34s;
+  animation-delay: -12s;
+}
+
+.glow-c {
+  bottom: -40vmax;
+  left: 15%;
+  animation-duration: 42s;
+  animation-delay: -25s;
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(14vmax, 9vmax, 0) scale(1.2);
+  }
+}
+
+/* Дым: шум, который ползёт вбок и виден только в нижней части экрана. */
+.smoke {
+  position: absolute;
+  inset: 0 -900px 0 0;
+  opacity: 0.16;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .009' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .88 2.4 0 0 0 -1'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23s)'/%3E%3C/svg%3E");
+  mask-image: linear-gradient(to top, black, transparent 75%);
+  animation: smoke 80s linear infinite;
+  will-change: transform;
+}
+
+@keyframes smoke {
+  to {
+    transform: translate3d(-900px, 0, 0);
+  }
+}
+
+/* Веерный узор ар-деко, растворяющийся к краям секции. */
+.deco {
+  position: relative;
+  isolation: isolate;
+}
+
+.deco::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.11;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' fill='none' stroke='%23ffc94a'%3E%3Ccircle cx='40' cy='40' r='39'/%3E%3Ccircle cx='40' cy='40' r='29'/%3E%3Ccircle cx='40' cy='40' r='19'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3Cpath d='M40 40 12 12M40 40V1M40 40l28-28'/%3E%3C/svg%3E");
+  mask-image: radial-gradient(ellipse at 85% 20%, black, transparent 70%);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .glow,
+  .smoke {
+    animation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
