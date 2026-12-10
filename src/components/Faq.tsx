@@ -11,7 +11,7 @@ export function Faq() {
         {faq.map((item) => (
           <details
             key={item.question}
-            className="group border-b border-paper/20"
+            className="group border-b border-brass/50"
           >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-xl font-semibold [&::-webkit-details-marker]:hidden">
               {item.question}

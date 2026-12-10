@@ -73,7 +73,7 @@ export function Hero() {
             </a>
             <a
               href="#events"
-              className="rounded-full border border-paper/40 px-7 py-3 font-semibold transition-colors hover:border-brass"
+              className="rounded-full border border-brass px-7 py-3 font-semibold transition-colors hover:border-brass"
             >
               Смотреть афишу
             </a>

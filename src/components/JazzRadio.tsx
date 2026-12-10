@@ -65,7 +65,7 @@ export function JazzRadio() {
           </p>
           <ol className="mt-6">
             {playlist.map((track) => (
-              <li key={track.title} className="border-t border-paper/20">
+              <li key={track.title} className="border-t border-brass/50">
                 <a
                   href={spotify(`${track.title} ${track.artist}`)}
                   target="_blank"
