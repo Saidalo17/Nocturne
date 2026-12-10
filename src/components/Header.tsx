@@ -1,11 +1,12 @@
 import Link from "next/link";
 
 const links = [
-  { href: "/menu", label: "Меню" },
   { href: "/#about", label: "О нас" },
-  { href: "/#address", label: "Адрес" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/#events", label: "Афиша" },
+  { href: "/menu", label: "Меню" },
+  { href: "/#atmosphere", label: "Атмосфера" },
   { href: "/#booking", label: "Бронь" },
+  { href: "/#address", label: "Контакты" },
 ];
 
 export function Header() {
@@ -15,8 +16,8 @@ export function Header() {
         <Link href="/" className="font-display text-2xl max-sm:sr-only">
           Nocturne
         </Link>
-        <nav aria-label="Разделы сайта">
-          <ul className="flex gap-5 text-sm sm:gap-8 sm:text-base">
+        <nav aria-label="Разделы сайта" className="overflow-x-auto">
+          <ul className="flex gap-4 text-sm whitespace-nowrap sm:gap-8 sm:text-base">
             {links.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:text-brass">

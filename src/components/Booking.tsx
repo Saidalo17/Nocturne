@@ -1,70 +1,244 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { contacts } from "@/data/demo";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
+import { contacts, tables } from "@/data/demo";
+import { BOOK_EVENT } from "@/lib/booking";
 import { formatPhone, isFullPhone } from "@/lib/format";
+import { FloorPlan } from "./FloorPlan";
+import { SectionTitle } from "./SectionTitle";
+
+type Ticket = {
+  name: string;
+  date: string;
+  time: string;
+  guests: string;
+  table: number;
+};
+
+const times = ["18:00", "19:00", "20:00", "21:00", "22:00", "23:00"];
+
+const dateLabel = new Intl.DateTimeFormat("ru-RU", {
+  day: "numeric",
+  month: "long",
+  timeZone: "UTC",
+});
+
+const subscribe = () => () => {};
+const getToday = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tashkent" }).format(
+    new Date(),
+  );
 
 export function Booking() {
+  // Нельзя бронировать на прошедшую дату.
+  const today = useSyncExternalStore(subscribe, getToday, () => "");
+  const [table, setTable] = useState<number | null>(null);
   const [phone, setPhone] = useState("+998");
-  const [notice, setNotice] = useState("");
+  const [comment, setComment] = useState("");
+  const [error, setError] = useState("");
+  const [ticket, setTicket] = useState<Ticket | null>(null);
+  const chosen = tables.find((item) => item.id === table);
+
+  // Кнопки «Забронировать» в афише и других разделах подставляют повод.
+  useEffect(() => {
+    function prefill(event: Event) {
+      setComment((event as CustomEvent<string>).detail);
+      setTicket(null);
+    }
+    window.addEventListener(BOOK_EVENT, prefill);
+    return () => window.removeEventListener(BOOK_EVENT, prefill);
+  }, []);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice(
-      isFullPhone(phone)
-        ? `Отправка заявок ещё не подключена. Позвоните нам: ${formatPhone(contacts.phone)}`
-        : "Введите номер полностью: +998 и ещё 9 цифр.",
-    );
+    if (table === null) return setError("Выберите столик на схеме зала.");
+    if (!isFullPhone(phone)) {
+      return setError("Введите номер полностью: +998 и ещё 9 цифр.");
+    }
+    const data = new FormData(event.currentTarget);
+    setError("");
+    setTicket({
+      name: String(data.get("name")),
+      date: String(data.get("date")),
+      time: String(data.get("time")),
+      guests: String(data.get("guests")),
+      table,
+    });
   }
 
   return (
     <section id="booking" className="deco scroll-mt-16 bg-stage/80 py-24">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2">
-        <div>
-          <h2 className="text-5xl md:text-6xl">Бронь и отзывы</h2>
-          <p className="mt-6 max-w-prose text-lg text-haze">
-            Напишите, на какой вечер и на сколько человек нужен стол, или
-            расскажите, как всё прошло.
-          </p>
+      <div className="mx-auto max-w-6xl px-5">
+        <SectionTitle
+          title="Бронь столика"
+          lead="Выберите место на схеме и расскажите, когда вас ждать."
+        />
+        <div className="mt-12 grid items-start gap-12 md:grid-cols-2">
+          <div>
+            <FloorPlan
+              selected={table}
+              onSelect={(id) => {
+                setTable(id);
+                setError("");
+                setTicket(null);
+              }}
+            />
+            <p aria-live="polite" className="mt-4 min-h-6 text-haze">
+              {chosen
+                ? `Стол ${chosen.id}: мест ${chosen.seats}, ${chosen.zone}.`
+                : "Столик пока не выбран."}
+            </p>
+          </div>
+
+          <AnimatePresence mode="wait">
+            {ticket ? (
+              <motion.div
+                key="ticket"
+                role="status"
+                className="rounded-2xl border-2 border-brass bg-paper p-8 text-center text-night shadow-2xl"
+                initial={{ opacity: 0, rotateX: -80, y: 40 }}
+                animate={{ opacity: 1, rotateX: 0, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ type: "spring", damping: 14, stiffness: 90 }}
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 64 64"
+                  className="mx-auto size-20 fill-none stroke-velvet stroke-3"
+                >
+                  <motion.circle
+                    cx="32"
+                    cy="32"
+                    r="29"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ delay: 0.3, duration: 0.8 }}
+                  />
+                  <motion.path
+                    d="M19 33l9 9 18-20"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ delay: 1, duration: 0.5 }}
+                  />
+                </svg>
+                <h3 className="mt-5 text-3xl">{ticket.name}, всё готово</h3>
+                <p className="mt-3 text-lg">
+                  {dateLabel.format(new Date(ticket.date))} в {ticket.time},
+                  стол {ticket.table}, гостей: {ticket.guests}
+                </p>
+                <p className="mt-5 border-t border-dashed border-night/40 pt-5">
+                  Онлайн-отправка ещё не подключена. Чтобы стол закрепили за
+                  вами, позвоните и назовите эти данные:
+                </p>
+                <a
+                  href={`tel:${contacts.phone}`}
+                  className="mt-4 inline-block rounded-full bg-night px-7 py-3 font-semibold text-paper"
+                >
+                  {formatPhone(contacts.phone)}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setTicket(null)}
+                  className="mt-4 block w-full font-semibold underline"
+                >
+                  Изменить бронь
+                </button>
+              </motion.div>
+            ) : (
+              <motion.form
+                key="form"
+                onSubmit={handleSubmit}
+                className="grid grid-cols-2 gap-4"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+              >
+                <label className="col-span-2 block sm:col-span-1">
+                  <span className="mb-1 block">Дата</span>
+                  <input
+                    name="date"
+                    type="date"
+                    min={today}
+                    required
+                    className="field scheme-dark"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block">Время</span>
+                  <select
+                    name="time"
+                    defaultValue="20:00"
+                    className="field scheme-dark"
+                  >
+                    {times.map((time) => (
+                      <option key={time}>{time}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className="mb-1 block">Гостей</span>
+                  <input
+                    name="guests"
+                    type="number"
+                    min={1}
+                    max={40}
+                    defaultValue={2}
+                    required
+                    className="field"
+                  />
+                </label>
+                <label className="col-span-2 block sm:col-span-1">
+                  <span className="mb-1 block">Имя</span>
+                  <input
+                    name="name"
+                    required
+                    maxLength={60}
+                    className="field"
+                  />
+                </label>
+                <label className="col-span-2 block sm:col-span-1">
+                  <span className="mb-1 block">Телефон</span>
+                  <input
+                    name="phone"
+                    type="tel"
+                    inputMode="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(formatPhone(e.target.value))}
+                    className="field"
+                  />
+                </label>
+                <label className="col-span-2 block">
+                  <span className="mb-1 block">Комментарий</span>
+                  <textarea
+                    name="comment"
+                    rows={3}
+                    maxLength={1000}
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                    placeholder="День рождения, нужен тихий угол"
+                    className="field"
+                  />
+                </label>
+                <button
+                  type="submit"
+                  className="col-span-2 rounded-full bg-brass px-8 py-3 font-semibold text-night"
+                >
+                  Забронировать
+                </button>
+                <p role="alert" className="col-span-2 min-h-6 text-brass">
+                  {error}
+                </p>
+              </motion.form>
+            )}
+          </AnimatePresence>
         </div>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <label className="block">
-            <span className="mb-1 block">Имя</span>
-            <input name="name" required maxLength={60} className="field" />
-          </label>
-          <label className="block">
-            <span className="mb-1 block">Телефон</span>
-            <input
-              name="phone"
-              type="tel"
-              inputMode="tel"
-              required
-              value={phone}
-              onChange={(e) => setPhone(formatPhone(e.target.value))}
-              className="field"
-            />
-          </label>
-          <label className="block">
-            <span className="mb-1 block">Сообщение</span>
-            <textarea
-              name="message"
-              required
-              rows={4}
-              maxLength={1000}
-              placeholder="Стол на двоих в пятницу к восьми"
-              className="field"
-            />
-          </label>
-          <button
-            type="submit"
-            className="rounded-full bg-brass px-8 py-3 font-semibold text-night"
-          >
-            Отправить
-          </button>
-          <p role="status" className="min-h-6 text-haze">
-            {notice}
-          </p>
-        </form>
       </div>
     </section>
   );

@@ -442,3 +442,65 @@ export const playlist = [
   { title: "The Girl from Ipanema", artist: "Stan Getz, João Gilberto" },
   { title: "Feeling Good", artist: "Nina Simone" },
 ];
+
+export const privateEvents = [
+  {
+    title: "День рождения",
+    text: "Стол у сцены, торт от шефа и песня для именинника.",
+    guests: "до 15 гостей",
+    fromSum: 1500000,
+  },
+  {
+    title: "Свидание",
+    text: "Тихий столик, свечи, цветы и мелодия на ваш выбор.",
+    guests: "на двоих",
+    fromSum: 450000,
+  },
+  {
+    title: "Корпоратив",
+    text: "Половина зала, фуршет или ужин и квартет на весь вечер.",
+    guests: "до 30 гостей",
+    fromSum: 6000000,
+  },
+  {
+    title: "Частная вечеринка",
+    text: "Весь Nocturne только ваш: сцена, бар и музыканты.",
+    guests: "до 60 гостей",
+    fromSum: 15000000,
+  },
+];
+
+// Координаты в процентах от схемы зала.
+export const tables = [
+  { id: 1, seats: 2, x: 20, y: 34, zone: "у сцены" },
+  { id: 2, seats: 2, x: 40, y: 38, zone: "у сцены" },
+  { id: 3, seats: 2, x: 60, y: 38, zone: "у сцены" },
+  { id: 4, seats: 2, x: 80, y: 34, zone: "у сцены" },
+  { id: 5, seats: 4, x: 12, y: 58, zone: "в центре зала" },
+  { id: 6, seats: 4, x: 37, y: 62, zone: "в центре зала" },
+  { id: 7, seats: 4, x: 63, y: 62, zone: "в центре зала" },
+  { id: 8, seats: 4, x: 88, y: 58, zone: "в центре зала" },
+  { id: 9, seats: 8, x: 13, y: 84, zone: "диван в углу" },
+  { id: 10, seats: 8, x: 87, y: 84, zone: "диван в углу" },
+];
+
+export const secretItems = [
+  {
+    name: "После полуночи",
+    image: "/menu/round-midnight.jpg",
+    description: "Выдержанный бурбон, дым вишнёвого дерева, горький шоколад",
+    priceSum: 145000,
+  },
+  {
+    name: "Соло саксофониста",
+    image: "/menu/take-five.jpg",
+    description: "То, что бармен наливает музыкантам после второго отделения",
+    priceSum: 120000,
+  },
+  {
+    name: "Десерт шефа",
+    image: "/menu/tiramisu.jpg",
+    description: "Каждый вечер новый, состав не раскрываем",
+    priceSum: 85000,
+  },
+];
