@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 type Message = { id: number; from: "guest" | "bot"; text: string };
@@ -95,11 +96,27 @@ export function Assistant() {
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="rounded-full bg-brass px-5 py-4 font-semibold text-night shadow-xl"
-        whileHover={{ scale: 1.06 }}
+        aria-label={open ? "Закрыть чат" : "Задать вопрос"}
+        title={open ? "Закрыть чат" : "Задать вопрос"}
+        className="relative size-20 overflow-hidden rounded-full border-2 border-brass shadow-xl"
+        whileHover={{ scale: 1.08, rotate: -6 }}
         whileTap={{ scale: 0.94 }}
       >
-        {open ? "Закрыть чат" : "Задать вопрос"}
+        <Image
+          src="/saxophone.jpg"
+          alt=""
+          fill
+          sizes="80px"
+          className="object-cover"
+        />
+        {open && (
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 grid place-items-center bg-night/70 text-4xl text-paper"
+          >
+            ×
+          </span>
+        )}
       </motion.button>
     </div>
   );
