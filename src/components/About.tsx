@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "motion/react";
+import { Piano } from "./Piano";
 
 export function About() {
   return (
@@ -16,21 +14,7 @@ export function About() {
           после полуночи сцена открыта для джема.
         </p>
       </div>
-      {/* Пластинка крутится медленно: 33 оборота были бы слишком навязчивы. */}
-      <motion.div
-        aria-hidden="true"
-        className="mx-auto aspect-square w-full max-w-sm rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, var(--color-night) 0 2%, var(--color-brass) 2.5% 17%, transparent 17.5%), repeating-radial-gradient(circle, #031611 0 3px, #14352c 4px 5px)",
-        }}
-        animate={{ rotate: 360 }}
-        transition={{ duration: 14, ease: "linear", repeat: Infinity }}
-      >
-        <div className="relative top-[41%] mx-auto w-fit font-display text-night">
-          Nocturne
-        </div>
-      </motion.div>
+      <Piano />
     </section>
   );
 }
