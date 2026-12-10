@@ -1,41 +1,57 @@
 import Link from "next/link";
 import { menuItems, menuSections } from "@/data/demo";
 import { formatSum } from "@/lib/format";
+import { SectionTitle } from "./SectionTitle";
 
 /** На главной только часть меню: по три позиции из раздела, без фото. */
 export function MenuTeaser() {
   return (
-    <section id="menu" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
-      <h2 className="text-5xl md:text-6xl">Меню</h2>
-      <div className="mt-10 grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
-        {menuSections.map((section) => (
-          <div key={section.id}>
-            <h3 className="text-3xl text-brass">{section.title}</h3>
-            <ul className="mt-4">
-              {menuItems
-                .filter((item) => item.section === section.id)
-                .slice(0, 3)
-                .map((item) => (
-                  <li
-                    key={item.name}
-                    className="flex items-baseline justify-between gap-4 border-b border-paper/15 py-3"
-                  >
-                    <span className="text-lg">{item.name}</span>
-                    <span className="shrink-0 font-semibold text-brass tabular-nums">
-                      {formatSum(item.priceSum)}
-                    </span>
-                  </li>
-                ))}
-            </ul>
-          </div>
-        ))}
+    <section id="menu" className="deco scroll-mt-16 bg-stage/80 py-24">
+      <div className="mx-auto max-w-6xl px-5">
+        <SectionTitle
+          title="Меню"
+          lead="Коротко о главном. Всё с фото внутри."
+        />
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {menuSections.map((section) => (
+            <div
+              key={section.id}
+              className="rounded-t-[3rem] rounded-b-xl border border-brass/50 bg-night/70 p-6 outline-1 -outline-offset-8 outline-brass/25 transition-colors hover:border-brass"
+            >
+              <h3 className="text-center text-3xl text-brass">
+                <Link href={`/menu#${section.id}`} className="hover:underline">
+                  {section.title}
+                </Link>
+              </h3>
+              <ul className="mt-4">
+                {menuItems
+                  .filter((item) => item.section === section.id)
+                  .slice(0, 3)
+                  .map((item) => (
+                    <li key={item.name} className="flex items-end gap-2 py-2.5">
+                      <span>{item.name}</span>
+                      <span
+                        aria-hidden="true"
+                        className="mb-1.5 min-w-4 flex-1 border-b border-dotted border-brass/60"
+                      />
+                      <span className="shrink-0 font-semibold text-brass tabular-nums">
+                        {formatSum(item.priceSum)}
+                      </span>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="mt-12 text-center">
+          <Link
+            href="/menu"
+            className="inline-block rounded-full bg-brass px-7 py-3 font-semibold text-night transition-transform hover:-translate-y-0.5"
+          >
+            Открыть всё меню
+          </Link>
+        </div>
       </div>
-      <Link
-        href="/menu"
-        className="mt-12 inline-block rounded-full bg-brass px-7 py-3 font-semibold text-night"
-      >
-        Открыть всё меню
-      </Link>
     </section>
   );
 }

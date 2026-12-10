@@ -11,13 +11,17 @@ export type MenuItem = {
   image: string;
 };
 
-export const menuSections: { id: MenuSectionId; title: string }[] = [
-  { id: "kitchen", title: "Кухня" },
-  { id: "bar", title: "Бар" },
-  { id: "wine", title: "Вино" },
-  { id: "shots", title: "Шоты" },
-  { id: "lemonade", title: "Лимонады" },
-  { id: "dessert", title: "Десерты" },
+export const menuSections: {
+  id: MenuSectionId;
+  title: string;
+  lead: string;
+}[] = [
+  { id: "kitchen", title: "Кухня", lead: "Ужин, который не мешает слушать." },
+  { id: "bar", title: "Бар", lead: "Коктейли с именами джазовых стандартов." },
+  { id: "wine", title: "Вино", lead: "Бокалами, чтобы попробовать разное." },
+  { id: "shots", title: "Шоты", lead: "Для тостов между отделениями." },
+  { id: "lemonade", title: "Лимонады", lead: "Холодные и без алкоголя." },
+  { id: "dessert", title: "Десерты", lead: "На бис." },
 ];
 
 export const menuItems: MenuItem[] = [

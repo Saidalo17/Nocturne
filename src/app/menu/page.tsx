@@ -4,6 +4,9 @@ import { CircularCarousel } from "@/components/CircularCarousel";
 import { Header } from "@/components/Header";
 import { MenuSection } from "@/components/MenuSection";
 import { Motion } from "@/components/Motion";
+import { RadioButton } from "@/components/RadioButton";
+import { SecretCode } from "@/components/SecretCode";
+import { Spotlight } from "@/components/Spotlight";
 import { menuItems } from "@/data/demo";
 
 export const metadata: Metadata = {
@@ -21,22 +24,39 @@ export default function MenuPage() {
     <Motion>
       <Header />
       <main className="min-h-svh">
-        <div className="h-[26rem] pt-16 sm:h-[31rem]">
-          <CircularCarousel
-            items={carouselItems}
-            cardWidth={200}
-            gap={25}
-            tilt={-5}
-            perspective={2500}
-            speed={14}
-            direction="left"
-            momentum={0.6}
-            depthFade={0.55}
-            cornerRadius={12}
-          />
+        <div className="relative isolate overflow-hidden pt-20 pb-10 text-center">
+          <div aria-hidden="true" className="absolute inset-0 -z-10">
+            <div className="smoke smoke-stage" />
+          </div>
+          <div className="absolute inset-0 -z-10">
+            <Spotlight />
+          </div>
+          <div className="h-80 sm:h-96">
+            <CircularCarousel
+              items={carouselItems}
+              cardWidth={200}
+              gap={25}
+              tilt={-5}
+              perspective={2500}
+              speed={14}
+              direction="left"
+              momentum={0.6}
+              depthFade={0.55}
+              cornerRadius={12}
+            />
+          </div>
+          <h1 className="mt-6 text-6xl md:text-8xl">Меню</h1>
+          <p className="mx-auto mt-4 max-w-md px-5 text-lg text-haze">
+            Кухня до часу ночи, бар до последнего гостя. Цены в сумах.
+          </p>
         </div>
         <MenuSection />
       </main>
+      <footer className="px-5 pt-8 pb-24 text-center text-haze">
+        Nocturne, Ташкент
+      </footer>
+      <SecretCode />
+      <RadioButton />
       <Assistant />
     </Motion>
   );
