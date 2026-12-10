@@ -48,3 +48,11 @@
 
 Дальше этап 5: `/api/chat` поверх `src/lib/kb/search.ts`, small talk в сиде,
 Gemini и Groq (нужны ключи), сообщения гостей и аналитика в админке.
+
+## Этап 5: ассистент
+
+Готово: `/api/chat`, `src/lib/assistant/`, small talk (`src/data/small-talk.ts`,
+попадает в базу при сиде), `/admin/messages`, `/admin/analytics`. Gemini и Groq
+проверены только на заглушке: настоящих ключей ещё нет.
+
+Дальше этап 6: обратная связь в БД и Telegram, мини-приложение `/tg`.

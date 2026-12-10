@@ -8,6 +8,8 @@ const links = [
   { href: "/admin", label: "Обзор" },
   { href: "/admin/content", label: "Контент" },
   { href: "/admin/knowledge-base", label: "База знаний" },
+  { href: "/admin/messages", label: "Сообщения" },
+  { href: "/admin/analytics", label: "Аналитика" },
 ];
 
 export default async function PanelLayout({
