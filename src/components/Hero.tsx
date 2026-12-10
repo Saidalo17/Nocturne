@@ -1,19 +1,35 @@
 "use client";
 
-import { motion } from "motion/react";
-import { Strings } from "./Strings";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
 
 const letters = Array.from("Nocturne");
 
 export function Hero() {
+  const video = useRef<HTMLVideoElement>(null);
+  const reduced = useReducedMotion();
+
+  // Тем, кто отключил анимации, показываем неподвижный кадр.
+  useEffect(() => {
+    if (reduced) video.current?.pause();
+  }, [reduced]);
+
   return (
-    <section className="relative isolate flex min-h-svh flex-col justify-center overflow-hidden pt-24 pb-12">
-      <motion.div
+    <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden pt-24 pb-16">
+      <video
+        ref={video}
+        className="absolute inset-0 -z-20 size-full object-cover"
+        src="/video/stage.mp4"
+        poster="/photos/sax.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
         aria-hidden="true"
-        className="absolute -top-[12vmin] -right-[18vmin] -z-10 size-[75vmin] rounded-full bg-velvet"
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ type: "spring", damping: 18, stiffness: 70 }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-night)_4%,rgb(16_13_13/0.55)_45%,rgb(104_45_50/0.3))]"
       />
       <div className="mx-auto w-full max-w-6xl px-5">
         <h1
@@ -33,26 +49,25 @@ export function Hero() {
             </motion.span>
           ))}
         </h1>
-      </div>
-      <Strings />
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 md:flex-row md:items-end md:justify-between">
-        <p className="max-w-md text-xl leading-relaxed text-haze">
-          Джаз-бар и ресторан в Ташкенте. Живая музыка по вечерам, кухня до часу
-          ночи.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <a
-            href="#booking"
-            className="rounded-full bg-brass px-7 py-3 font-semibold text-night transition-transform hover:-translate-y-0.5"
-          >
-            Забронировать стол
-          </a>
-          <a
-            href="#events"
-            className="rounded-full border border-paper/40 px-7 py-3 font-semibold transition-colors hover:border-brass"
-          >
-            Смотреть афишу
-          </a>
+        <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-md text-xl leading-relaxed">
+            Джаз-бар и ресторан в Ташкенте. Живая музыка по вечерам, кухня до
+            часу ночи.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="#booking"
+              className="rounded-full bg-brass px-7 py-3 font-semibold text-night transition-transform hover:-translate-y-0.5"
+            >
+              Забронировать стол
+            </a>
+            <a
+              href="#events"
+              className="rounded-full border border-paper/40 px-7 py-3 font-semibold transition-colors hover:border-brass"
+            >
+              Смотреть афишу
+            </a>
+          </div>
         </div>
       </div>
     </section>
