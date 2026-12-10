@@ -23,7 +23,7 @@ export function normalize(input: string): string {
 const uzCyrillicWords =
   /(^| )(салом|ассалому|рахмат|раҳмат|хайр|қанча|канча|борми|қаерда|каерда|соат|нечада|яхшимисиз)( |$)/;
 const uzLatinWords =
-  /(^| )(salom|assalomu|rahmat|xayr|qancha|bormi|qayerda|qachon|soat|nechada|yaxshimisiz|menyu|narxi|joy|kerak)( |$)/;
+  /(^| )(salom|assalomu|rahmat|xayr|qancha|bormi|qayerda|qachon|soat|nechada|yaxshimisiz|menyu|narxi|joy|kerak|qanday|vaqti|manzil|stol|bor)( |$)/;
 
 export function detectLanguage(input: string): Lang {
   const text = normalize(input);

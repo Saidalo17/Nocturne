@@ -3,6 +3,7 @@
 import { config } from "dotenv";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { contacts, events, faq, menuItems, texts } from "../src/data/demo";
+import { knowledge, knowledgeCategories } from "../src/data/knowledge";
 import { smallTalk } from "../src/data/small-talk";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { normalize } from "../src/lib/kb/text";
@@ -49,8 +50,52 @@ async function seedSmallTalk() {
   }
 }
 
+/** Добавляет только те вопросы, которых в базе ещё нет. */
+async function seedKnowledge() {
+  for (const item of knowledge) {
+    const normalizedQuestion = normalize(item.question);
+    const exists = await db.knowledgeBaseEntry.findFirst({
+      where: { normalizedQuestion, language: item.language },
+    });
+    if (exists) continue;
+
+    await db.knowledgeBaseEntry.create({
+      data: {
+        question: item.question,
+        normalizedQuestion,
+        answer: item.answer,
+        language: item.language,
+        status: "PUBLISHED",
+        category: {
+          connectOrCreate: {
+            where: { slug: item.category },
+            create: {
+              slug: item.category,
+              name: knowledgeCategories[item.category],
+            },
+          },
+        },
+        variants: {
+          create: item.variants.map((text) => ({
+            text,
+            normalizedText: normalize(text),
+          })),
+        },
+        keywords: { create: item.keywords.map((value) => ({ value })) },
+        tags: {
+          connectOrCreate: item.tags.map((name) => ({
+            where: { name },
+            create: { name },
+          })),
+        },
+      },
+    });
+  }
+}
+
 async function main() {
   await seedSmallTalk();
+  await seedKnowledge();
   if ((await db.menuItem.count()) === 0) {
     await db.menuItem.createMany({
       data: menuItems.map((item, position) => ({ ...item, position })),
