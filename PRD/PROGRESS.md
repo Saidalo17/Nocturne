@@ -65,6 +65,5 @@ Neon: проект `nocturne` (`still-tooth-43337631`, Франкфурт), ми
 ## Этап 6: заявки и Telegram
 
 Готово в коде: `/api/requests`, `/admin/feedback`, `/tg`, `npm run tg:menu`.
-Осталось: доставка в бота не проверена (getChat: chat not found, владелец не
-нажал Start или неверный TELEGRAM_CHAT_ID); кнопка меню требует публичный
-HTTPS-адрес (деплой).
+Доставка в @NocturneJazzBar_bot проверена. Осталось: деплой на публичный
+HTTPS-адрес и `npm run tg:menu -- <адрес>` для кнопки меню бота.
