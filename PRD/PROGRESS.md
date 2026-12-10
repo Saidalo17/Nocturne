@@ -67,3 +67,11 @@ Neon: проект `nocturne` (`still-tooth-43337631`, Франкфурт), ми
 Готово в коде: `/api/requests`, `/admin/feedback`, `/tg`, `npm run tg:menu`.
 Доставка в @NocturneJazzBar_bot проверена. Осталось: деплой на публичный
 HTTPS-адрес и `npm run tg:menu -- <адрес>` для кнопки меню бота.
+
+## Деплой (10.12.2026)
+
+Vercel: проект `myhood/nocturne`, https://nocturne-beta-six.vercel.app, регион
+fra1. Переменные окружения заданы в production. Выкладка:
+`npx vercel deploy --prod`. Кнопка меню бота ведёт на `/tg`.
+
+Дальше этап 7: unit-тесты и E2E.
