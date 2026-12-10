@@ -16,17 +16,14 @@ const principles = [
   },
 ];
 
-export function About() {
+export function About({ text }: { text: string }) {
   return (
     <section
       id="about"
       className="deco mx-auto grid max-w-6xl scroll-mt-20 items-center gap-12 px-5 py-24 md:grid-cols-2"
     >
       <div>
-        <SectionTitle
-          title="О нас"
-          lead="Nocturne начался с простой мысли: в Ташкенте должно быть место, где джаз слушают за ужином, вполголоса и до самой ночи. Небольшой зал, сцена в двух шагах от столиков и бармены, которые знают, когда говорить тише."
-        />
+        <SectionTitle title="О нас" lead={text} />
         <ul className="mt-8 space-y-5">
           {principles.map((item) => (
             <li key={item.title} className="border-l-2 border-brass pl-4">

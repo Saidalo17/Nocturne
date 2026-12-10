@@ -18,22 +18,26 @@ import { Faq } from "@/components/Faq";
 import { MenuTeaser } from "@/components/MenuTeaser";
 import { Motion } from "@/components/Motion";
 import Link from "next/link";
-import { getContacts, getEvents } from "@/lib/content";
+import { getContacts, getEvents, getTexts } from "@/lib/content";
 
 // Страница пересобирается раз в минуту, чтобы правки из базы появлялись сами.
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [events, contacts] = await Promise.all([getEvents(), getContacts()]);
+  const [texts, events, contacts] = await Promise.all([
+    getTexts(),
+    getEvents(),
+    getContacts(),
+  ]);
 
   return (
     <Motion>
       <Intro />
       <Header />
       <main>
-        <Hero />
+        <Hero text={texts.hero} />
         <Tonight events={events} />
-        <About />
+        <About text={texts.about} />
         <Music />
         <Events />
         <Cocktails />

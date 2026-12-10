@@ -8,7 +8,7 @@ import { Spotlight } from "./Spotlight";
 
 const letters = Array.from("Nocturne");
 
-export function Hero() {
+export function Hero({ text }: { text: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const reduced = useReducedMotion();
 
@@ -68,10 +68,7 @@ export function Hero() {
           ))}
         </h1>
         <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <p className="max-w-md text-xl leading-relaxed">
-            Джаз-бар и ресторан в Ташкенте. Живая музыка по вечерам, кухня до
-            часу ночи.
-          </p>
+          <p className="max-w-md text-xl leading-relaxed">{text}</p>
           <div className="flex flex-wrap gap-3">
             <a
               href="#booking"

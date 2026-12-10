@@ -2,7 +2,7 @@
 // чтобы повторный запуск не затёр правки из админки.
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { contacts, events, faq, menuItems } from "../src/data/demo";
+import { contacts, events, faq, menuItems, texts } from "../src/data/demo";
 import { PrismaClient } from "../src/generated/prisma/client";
 
 const db = new PrismaClient({
@@ -23,7 +23,7 @@ async function main() {
       })),
     });
   }
-  for (const [key, value] of Object.entries({ contacts, faq })) {
+  for (const [key, value] of Object.entries({ contacts, faq, texts })) {
     await db.siteContent.upsert({
       where: { key_locale: { key, locale: "RU" } },
       create: { key, value },

@@ -45,4 +45,6 @@ async function readContent<T>(key: string, fallback: T): Promise<T> {
 
 export const getContacts = cache(() => readContent("contacts", demo.contacts));
 
+export const getTexts = cache(() => readContent("texts", demo.texts));
+
 export const getFaq = cache(() => readContent("faq", demo.faq));
