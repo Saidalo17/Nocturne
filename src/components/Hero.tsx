@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
+import { Spotlight } from "./Spotlight";
 
 const letters = Array.from("Nocturne");
 
@@ -31,6 +32,15 @@ export function Hero() {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-night)_4%,rgb(16_13_13/0.55)_45%,rgb(104_45_50/0.3))]"
       />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 overflow-hidden"
+      >
+        <div className="smoke smoke-stage" />
+      </div>
+      <div className="absolute inset-0 -z-10">
+        <Spotlight />
+      </div>
       <div className="mx-auto w-full max-w-6xl px-5">
         <h1
           aria-label="Nocturne"

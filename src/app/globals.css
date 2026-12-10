@@ -116,6 +116,41 @@ h3 {
   }
 }
 
+/* Прожектор: узкий конус света из-под потолка, качается из стороны в сторону. */
+.spotlight {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  width: 55vmax;
+  height: 130%;
+  margin-left: -27.5vmax;
+  transform-origin: 50% 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(232 205 145 / 0.42),
+    rgb(197 164 109 / 0.1) 60%,
+    transparent 90%
+  );
+  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+  filter: blur(28px);
+  animation: sweep 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes sweep {
+  from {
+    transform: rotate(28deg);
+  }
+
+  to {
+    transform: rotate(-28deg);
+  }
+}
+
+.smoke-stage {
+  opacity: 0.2;
+}
+
 /* Веерный узор ар-деко, растворяющийся к краям секции. */
 .deco {
   position: relative;
@@ -135,7 +170,8 @@ h3 {
 
 @media (prefers-reduced-motion: reduce) {
   .glow,
-  .smoke {
+  .smoke,
+  .spotlight {
     animation: none;
   }
 
