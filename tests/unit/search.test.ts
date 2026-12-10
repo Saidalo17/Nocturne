@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { knowledge } from "@/data/knowledge";
+import { knowledgeIntl } from "@/data/knowledge-intl";
 import { smallTalk } from "@/data/small-talk";
 import { search, type SearchEntry } from "@/lib/kb/search";
 import { detectLanguage } from "@/lib/kb/text";
 
 const entries: SearchEntry[] = [
-  ...knowledge.map((item, index) => ({ ...item, id: index + 1 })),
+  ...[...knowledge, ...knowledgeIntl].map((item, index) => ({
+    ...item,
+    id: index + 1,
+  })),
   ...smallTalk.map((item, index) => ({
     id: 1000 + index,
     question: item.phrases[0],
@@ -81,6 +85,12 @@ describe("поиск в базе знаний", () => {
     ["ish vaqti qanday", "UZ_LATN"],
     ["манзилингиз қаерда", "UZ_CYRL"],
     ["где вы находитесь", "RU"],
+    ["where are you located", "EN"],
+    ["what are your opening hours", "EN"],
+    ["I want to book a table", "EN"],
+    ["how are you", "EN"],
+    ["kirish qancha turadi", "UZ_LATN"],
+    ["qanday kokteyllar bor", "UZ_LATN"],
   ])("отвечает на языке сообщения: «%s»", (message, language) => {
     expect(search(message, entries)?.entry.language).toBe(language);
   });

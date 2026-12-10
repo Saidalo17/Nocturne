@@ -155,3 +155,10 @@ model Feedback {
 
   @@index([createdAt])
 }
+
+// Язык, который гость выбрал в боте.
+model TelegramUser {
+  chatId    String   @id
+  language  String   @default("ru")
+  updatedAt DateTime @updatedAt
+}

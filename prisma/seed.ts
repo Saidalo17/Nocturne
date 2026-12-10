@@ -4,6 +4,7 @@ import { config } from "dotenv";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { contacts, events, faq, menuItems, texts } from "../src/data/demo";
 import { knowledge, knowledgeCategories } from "../src/data/knowledge";
+import { knowledgeIntl } from "../src/data/knowledge-intl";
 import { smallTalk } from "../src/data/small-talk";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { normalize } from "../src/lib/kb/text";
@@ -20,11 +21,15 @@ async function seedSmallTalk() {
     create: { slug: "small-talk", name: "small_talk" },
     update: {},
   });
-  if (await db.knowledgeBaseEntry.count({ where: { categoryId: category.id } }))
-    return;
-
   for (const item of smallTalk) {
     const [question, ...variants] = item.phrases;
+    const exists = await db.knowledgeBaseEntry.findFirst({
+      where: {
+        normalizedQuestion: normalize(question),
+        language: item.language,
+      },
+    });
+    if (exists) continue;
     await db.knowledgeBaseEntry.create({
       data: {
         question,
@@ -52,7 +57,7 @@ async function seedSmallTalk() {
 
 /** Добавляет только те вопросы, которых в базе ещё нет. */
 async function seedKnowledge() {
-  for (const item of knowledge) {
+  for (const item of [...knowledge, ...knowledgeIntl]) {
     const normalizedQuestion = normalize(item.question);
     const exists = await db.knowledgeBaseEntry.findFirst({
       where: { normalizedQuestion, language: item.language },

@@ -1,11 +1,19 @@
+import type { Locale } from "@/i18n";
+
 const NBSP = " ";
 
+const currency: Record<Locale, string> = {
+  ru: "сум",
+  uz: "so‘m",
+  en: "UZS",
+};
+
 /** 85000 -> "85 000 сум" */
-export function formatSum(amount: number): string {
+export function formatSum(amount: number, locale: Locale = "ru"): string {
   const digits = Math.round(amount)
     .toString()
     .replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
-  return `${digits}${NBSP}сум`;
+  return `${digits}${NBSP}${currency[locale]}`;
 }
 
 /** Оставляет до 9 цифр номера после кода страны 998. */
@@ -29,20 +37,58 @@ export function isFullPhone(input: string): boolean {
   return localDigits(input).length === 9;
 }
 
-const eventDate = new Intl.DateTimeFormat("ru-RU", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  timeZone: "Asia/Tashkent",
-});
+const TIME_ZONE = "Asia/Tashkent";
+
+// Узбекские названия заданы вручную: не во всех браузерах они есть в Intl.
+const uzWeekdays = [
+  "yakshanba",
+  "dushanba",
+  "seshanba",
+  "chorshanba",
+  "payshanba",
+  "juma",
+  "shanba",
+];
+const uzMonths = [
+  "yanvar",
+  "fevral",
+  "mart",
+  "aprel",
+  "may",
+  "iyun",
+  "iyul",
+  "avgust",
+  "sentabr",
+  "oktabr",
+  "noyabr",
+  "dekabr",
+];
+
+/** "пятница, 18 декабря" на нужном языке. */
+export function formatDay(value: Date, locale: Locale = "ru"): string {
+  if (locale === "uz") {
+    // Ташкент всегда UTC+5, перевода часов нет.
+    const local = new Date(value.getTime() + 5 * 60 * 60 * 1000);
+    return `${uzWeekdays[local.getUTCDay()]}, ${local.getUTCDate()}-${uzMonths[local.getUTCMonth()]}`;
+  }
+  return new Intl.DateTimeFormat(locale === "ru" ? "ru-RU" : "en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: TIME_ZONE,
+  }).format(value);
+}
 
 const eventTime = new Intl.DateTimeFormat("ru-RU", {
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "Asia/Tashkent",
+  timeZone: TIME_ZONE,
 });
 
-export function formatEventDate(iso: string): { date: string; time: string } {
+export function formatEventDate(
+  iso: string,
+  locale: Locale = "ru",
+): { date: string; time: string } {
   const value = new Date(iso);
-  return { date: eventDate.format(value), time: eventTime.format(value) };
+  return { date: formatDay(value, locale), time: eventTime.format(value) };
 }

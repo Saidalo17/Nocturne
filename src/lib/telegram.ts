@@ -3,27 +3,41 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 const DAY_SECONDS = 24 * 60 * 60;
 
-/** Отправляет сообщение владельцу. false, если не настроено или не дошло. */
-export async function sendToTelegram(text: string): Promise<boolean> {
+/** Вызывает метод Bot API. false, если не настроено или не получилось. */
+export async function callTelegram(
+  method: string,
+  body: object,
+): Promise<boolean> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) return false;
+  if (!token) return false;
   try {
     const response = await fetch(
-      `https://api.telegram.org/bot${token}/sendMessage`,
+      `https://api.telegram.org/bot${token}/${method}`,
       {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ chat_id: chatId, text }),
+        body: JSON.stringify(body),
         signal: AbortSignal.timeout(10_000),
       },
     );
-    if (!response.ok) console.error("Telegram: HTTP", response.status);
+    if (!response.ok) console.error("Telegram:", method, response.status);
     return response.ok;
   } catch (error) {
-    console.error("Telegram:", (error as Error).message);
+    console.error("Telegram:", method, (error as Error).message);
     return false;
   }
+}
+
+/** Отправляет сообщение владельцу. false, если не настроено или не дошло. */
+export async function sendToTelegram(text: string): Promise<boolean> {
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!chatId) return false;
+  return callTelegram("sendMessage", { chat_id: chatId, text });
+}
+
+/** Секрет, по которому сервер узнаёт, что сообщение прислал Telegram. */
+export function webhookSecret(token: string): string {
+  return createHmac("sha256", token).update("webhook").digest("hex");
 }
 
 /**

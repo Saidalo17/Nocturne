@@ -7,7 +7,7 @@
     "dev": "next dev",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate deploy",
-    "tg:menu": "tsx scripts/telegram-menu.ts",
+    "tg:setup": "tsx scripts/telegram-setup.ts",
     "db:seed": "prisma db seed",
     "build": "next build",
     "start": "next start",

@@ -1,6 +1,8 @@
 // Порядок ответа: база знаний, затем AI, затем честное «не знаю».
+import { knowledge } from "@/data/knowledge";
+import { knowledgeIntl } from "@/data/knowledge-intl";
 import { smallTalk } from "@/data/small-talk";
-import { getContacts, getFaq } from "@/lib/content";
+import { getContacts } from "@/lib/content";
 import { getDb } from "@/lib/db";
 import { formatPhone } from "@/lib/format";
 import { search, type SearchEntry } from "@/lib/kb/search";
@@ -23,28 +25,22 @@ const dontKnow: Record<Lang, (phone: string) => string> = {
   EN: (phone) => `I don't know that yet. Please call us: ${phone}`,
 };
 
-/** Без базы данных отвечаем на приветствия и частые вопросы с сайта. */
-async function builtInEntries(): Promise<SearchEntry[]> {
-  const faq = await getFaq();
-  const base = { tags: [], category: null };
+/** Без базы данных отвечаем стартовым набором вопросов. */
+function builtInEntries(): SearchEntry[] {
   return [
     ...smallTalk.map((item, index) => ({
-      ...base,
       id: -index - 1,
       question: item.phrases[0],
       variants: item.phrases.slice(1),
       keywords: [],
+      tags: [],
+      category: null,
       language: item.language,
       answer: item.answers.join("\n---\n"),
     })),
-    ...faq.map((item, index) => ({
-      ...base,
+    ...[...knowledge, ...knowledgeIntl].map((item, index) => ({
+      ...item,
       id: -1000 - index,
-      question: item.question,
-      variants: [],
-      keywords: [],
-      language: "RU" as const,
-      answer: item.answer,
     })),
   ];
 }
@@ -58,7 +54,7 @@ function pickVariant(answer: string): string {
 export async function answerMessage(message: string): Promise<Reply> {
   const db = getDb();
   const language = detectLanguage(message);
-  const entries = db ? await publishedEntries(db) : await builtInEntries();
+  const entries = db ? await publishedEntries(db) : builtInEntries();
   const found = search(message, entries);
 
   if (found) {

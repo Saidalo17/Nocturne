@@ -204,4 +204,32 @@ export const smallTalk: SmallTalk[] = [
     phrases: ["Thank you", "Thanks"],
     answers: ["You're very welcome!"],
   },
+  {
+    kind: "how_are_you",
+    language: "EN",
+    phrases: ["How are you?", "How are you doing?", "How is it going?"],
+    answers: ["Great, the room is swinging tonight. How are you?"],
+  },
+  {
+    kind: "goodbye",
+    language: "EN",
+    phrases: ["Bye", "Goodbye", "See you"],
+    answers: ["See you at Nocturne!"],
+  },
+  {
+    kind: "assistant_capabilities",
+    language: "EN",
+    phrases: ["What can you do?", "Help", "How can you help?"],
+    answers: [
+      "I can tell you about the menu and prices, events, our address, opening hours and booking.",
+    ],
+  },
+  {
+    kind: "assistant_capabilities",
+    language: "UZ_CYRL",
+    phrases: ["Нима қила оласиз?", "Қандай ёрдам бера оласиз?"],
+    answers: [
+      "Меню ва нархлар, афиша, манзил, иш вақти ва стол банд қилиш ҳақида айтиб бераман.",
+    ],
+  },
 ];
