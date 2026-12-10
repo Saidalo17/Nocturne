@@ -1,6 +1,7 @@
 // Демонстрационный контент. На этапе 3 переедет в базу данных.
 
-export type MenuSectionId = "kitchen" | "bar" | "wine" | "dessert";
+export type MenuSectionId =
+  "kitchen" | "bar" | "wine" | "shots" | "lemonade" | "dessert";
 
 export type MenuItem = {
   name: string;
@@ -14,6 +15,8 @@ export const menuSections: { id: MenuSectionId; title: string }[] = [
   { id: "kitchen", title: "Кухня" },
   { id: "bar", title: "Бар" },
   { id: "wine", title: "Вино" },
+  { id: "shots", title: "Шоты" },
+  { id: "lemonade", title: "Лимонады" },
   { id: "dessert", title: "Десерты" },
 ];
 
@@ -165,6 +168,62 @@ export const menuItems: MenuItem[] = [
     description: "Ваниль, малина, мята",
     priceSum: 55000,
   },
+  {
+    section: "shots",
+    name: "Текила с лаймом",
+    image: "/menu/shot-tequila.jpg",
+    description: "Серебряная текила, соль, лайм, 40 мл",
+    priceSum: 55000,
+  },
+  {
+    section: "shots",
+    name: "Лимонный сет",
+    image: "/menu/shot-lemon.jpg",
+    description: "Три шота с лимоном и солёной кромкой",
+    priceSum: 135000,
+  },
+  {
+    section: "shots",
+    name: "Сет настоек",
+    image: "/menu/shot-set.jpg",
+    description: "Три домашние настойки на выбор бармена",
+    priceSum: 120000,
+  },
+  {
+    section: "shots",
+    name: "Слоёный сет",
+    image: "/menu/shot-orange.jpg",
+    description: "Три разноцветных коктейля с апельсином",
+    priceSum: 150000,
+  },
+  {
+    section: "lemonade",
+    name: "Классический лимонад",
+    image: "/menu/lemonade-classic.jpg",
+    description: "Лимон, сахарный сироп, содовая, 400 мл",
+    priceSum: 38000,
+  },
+  {
+    section: "lemonade",
+    name: "Клубничный лимонад",
+    image: "/menu/lemonade-strawberry.jpg",
+    description: "Свежая клубника и мята, 400 мл",
+    priceSum: 45000,
+  },
+  {
+    section: "lemonade",
+    name: "Мята и лайм",
+    image: "/menu/lemonade-mint.jpg",
+    description: "Лайм, мята, содовая, 400 мл",
+    priceSum: 42000,
+  },
+  {
+    section: "lemonade",
+    name: "Манговый лимонад",
+    image: "/menu/lemonade-mango.jpg",
+    description: "Манго, лайм, колотый лёд, 400 мл",
+    priceSum: 48000,
+  },
 ];
 
 export type BarEvent = {
@@ -224,7 +283,7 @@ export const faq: { question: string; answer: string }[] = [
   },
   {
     question: "Есть ли напитки без алкоголя?",
-    answer: "Да, например гранатовый тоник с розмарином.",
+    answer: "Да: четыре вида лимонада и гранатовый тоник с розмарином.",
   },
   {
     question: "Можно ли прийти поиграть на джеме?",
