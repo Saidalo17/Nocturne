@@ -3,13 +3,52 @@
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { contacts, events, faq, menuItems, texts } from "../src/data/demo";
+import { smallTalk } from "../src/data/small-talk";
 import { PrismaClient } from "../src/generated/prisma/client";
+import { normalize } from "../src/lib/kb/text";
 
 const db = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
 });
 
+async function seedSmallTalk() {
+  const category = await db.knowledgeBaseCategory.upsert({
+    where: { slug: "small-talk" },
+    create: { slug: "small-talk", name: "small_talk" },
+    update: {},
+  });
+  if (await db.knowledgeBaseEntry.count({ where: { categoryId: category.id } }))
+    return;
+
+  for (const item of smallTalk) {
+    const [question, ...variants] = item.phrases;
+    await db.knowledgeBaseEntry.create({
+      data: {
+        question,
+        normalizedQuestion: normalize(question),
+        answer: item.answers.join("\n---\n"),
+        language: item.language,
+        status: "PUBLISHED",
+        categoryId: category.id,
+        variants: {
+          create: variants.map((text) => ({
+            text,
+            normalizedText: normalize(text),
+          })),
+        },
+        tags: {
+          connectOrCreate: {
+            where: { name: item.kind },
+            create: { name: item.kind },
+          },
+        },
+      },
+    });
+  }
+}
+
 async function main() {
+  await seedSmallTalk();
   if ((await db.menuItem.count()) === 0) {
     await db.menuItem.createMany({
       data: menuItems.map((item, position) => ({ ...item, position })),

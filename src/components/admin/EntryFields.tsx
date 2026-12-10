@@ -30,7 +30,7 @@ export function EntryFields({ entry, categories }: Props) {
         required
       />
       <TextArea
-        label="Ответ"
+        label="Ответ (несколько вариантов разделяйте строкой ---)"
         name="answer"
         rows={5}
         defaultValue={entry?.answer}

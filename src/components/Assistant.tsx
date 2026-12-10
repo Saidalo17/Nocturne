@@ -12,30 +12,42 @@ const greeting: Message = {
   text: "Здравствуйте! Подскажу по меню, афише, адресу и брони.",
 };
 
-// Временный ответ: на этапе 5 заменяется запросом к /api/chat.
-const placeholder =
-  "Я ещё настраиваюсь и пока не отвечаю на вопросы. Загляните в меню и афишу на этой странице.";
+async function requestReply(message: string): Promise<string> {
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ message }),
+    });
+    const data = await response.json();
+    return data.reply ?? data.error;
+  } catch {
+    return "Нет связи с сервером. Проверьте интернет и повторите.";
+  }
+}
 
 export function Assistant() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([greeting]);
   const [draft, setDraft] = useState("");
+  const [waiting, setWaiting] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
-  }, [messages, open]);
+  }, [messages, open, waiting]);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = draft.trim();
-    if (!text) return;
-    setMessages((list) => [
-      ...list,
-      { id: list.length, from: "guest", text },
-      { id: list.length + 1, from: "bot", text: placeholder },
-    ]);
+    if (!text || waiting) return;
+    const add = (from: Message["from"], value: string) =>
+      setMessages((list) => [...list, { id: list.length, from, text: value }]);
+    add("guest", text);
     setDraft("");
+    setWaiting(true);
+    add("bot", await requestReply(text));
+    setWaiting(false);
   }
 
   return (
@@ -71,6 +83,11 @@ export function Assistant() {
                   {message.text}
                 </p>
               ))}
+              {waiting && (
+                <p className="mr-8 animate-pulse rounded-2xl rounded-bl-sm bg-night/10 px-3 py-2">
+                  Печатает…
+                </p>
+              )}
             </div>
             <form onSubmit={handleSubmit} className="flex gap-2 p-3">
               <input
@@ -84,6 +101,7 @@ export function Assistant() {
               />
               <button
                 type="submit"
+                disabled={waiting}
                 className="rounded-full bg-night px-4 py-2 font-semibold text-paper"
               >
                 Спросить
