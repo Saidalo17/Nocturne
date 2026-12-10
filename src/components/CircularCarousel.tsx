@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import { useAnimationFrame, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useRef, type PointerEvent } from "react";
@@ -37,6 +38,7 @@ export function CircularCarousel({
   depthFade = 0.55,
   cornerRadius = 12,
 }: CircularCarouselProps) {
+  const { t } = useI18n();
   const ring = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLDivElement | null)[]>([]);
   const angle = useRef(0);
@@ -112,7 +114,7 @@ export function CircularCarousel({
   return (
     <div
       role="group"
-      aria-label="Фотографии блюд и напитков"
+      aria-label={t("Фотографии блюд и напитков")}
       className="relative flex size-full cursor-grab touch-pan-y items-center justify-center overflow-hidden select-none active:cursor-grabbing"
       style={{ perspective }}
       onPointerEnter={() => (hovered.current = true)}

@@ -1,25 +1,20 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import { useSyncExternalStore } from "react";
 import { weeklyProgram, type BarEvent } from "@/data/demo";
-import { formatEventDate } from "@/lib/format";
+import { formatDay, formatEventDate } from "@/lib/format";
 import { BookButton } from "./BookButton";
 
 const dayFormat = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Tashkent",
 });
-const labelFormat = new Intl.DateTimeFormat("ru-RU", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  timeZone: "Asia/Tashkent",
-});
-
 const subscribe = () => () => {};
 const getToday = () => dayFormat.format(new Date());
 
 /** Программа на сегодня по ташкентскому времени. */
 export function Tonight({ events }: { events: BarEvent[] }) {
+  const { locale, t } = useI18n();
   // На сервере даты нет: страница собирается заранее, а «сегодня» у гостя своё.
   const today = useSyncExternalStore(subscribe, getToday, () => "");
 
@@ -43,19 +38,19 @@ export function Tonight({ events }: { events: BarEvent[] }) {
           <h2 id="tonight-title" lang="en" className="text-2xl text-brass">
             Tonight at Nocturne
           </h2>
-          <p className="mt-1 text-haze">{noon && labelFormat.format(noon)}</p>
+          <p className="mt-1 text-haze">{noon && formatDay(noon, locale)}</p>
         </div>
         {program && (
           <>
             <div className="md:max-w-md">
               <p className="font-display text-3xl">
-                {program.time} · {program.title}
+                {program.time} · {t(program.title)}
               </p>
-              <p className="mt-1 text-haze">{program.description}</p>
+              <p className="mt-1 text-haze">{t(program.description)}</p>
             </div>
             <BookButton
-              note={`Сегодня: «${program.title}»`}
-              label="Прийти сегодня"
+              note={t("Сегодня: «{title}»", { title: t(program.title) })}
+              label={t("Прийти сегодня")}
               className="self-start md:self-auto"
             />
           </>

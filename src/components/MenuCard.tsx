@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import { motion } from "motion/react";
 import Image from "next/image";
 import type { MenuItem } from "@/data/demo";
@@ -9,6 +10,7 @@ type Props = { item: MenuItem; index: number; eager: boolean };
 
 /** Блюдо в золотой рамке-арке, как афиша в стиле ар-деко. */
 export function MenuCard({ item, index, eager }: Props) {
+  const { locale, t } = useI18n();
   return (
     <motion.li
       className="group flex flex-col rounded-t-[10rem] rounded-b-2xl border border-brass/50 bg-night/70 p-3 transition-colors hover:border-brass hover:shadow-[0_0_40px_-8px_rgb(197_164_109/0.55)]"
@@ -20,7 +22,7 @@ export function MenuCard({ item, index, eager }: Props) {
       <div className="relative aspect-square overflow-hidden rounded-t-[9.25rem] rounded-b-lg">
         <Image
           src={item.image}
-          alt={item.name}
+          alt={t(item.name)}
           fill
           loading={eager ? "eager" : "lazy"}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -28,12 +30,12 @@ export function MenuCard({ item, index, eager }: Props) {
         />
       </div>
       <div className="flex flex-1 flex-col items-center px-3 pt-5 pb-3 text-center">
-        <h3 className="text-2xl">{item.name}</h3>
-        <p className="mt-2 text-haze">{item.description}</p>
+        <h3 className="text-2xl">{t(item.name)}</h3>
+        <p className="mt-2 text-haze">{t(item.description)}</p>
         <div className="mt-auto flex w-full items-center gap-3 pt-4">
           <span aria-hidden="true" className="h-px flex-1 bg-brass/50" />
           <p className="font-display text-xl text-brass tabular-nums">
-            {formatSum(item.priceSum)}
+            {formatSum(item.priceSum, locale)}
           </p>
           <span aria-hidden="true" className="h-px flex-1 bg-brass/50" />
         </div>

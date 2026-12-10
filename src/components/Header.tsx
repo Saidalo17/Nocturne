@@ -1,3 +1,5 @@
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { getI18n } from "@/i18n/server";
 import Link from "next/link";
 
 const links = [
@@ -10,23 +12,28 @@ const links = [
 ];
 
 export function Header() {
+  const { t } = getI18n();
   return (
     <header className="fixed inset-x-0 top-0 z-30 bg-night/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
-        <Link href="/" className="font-display text-2xl max-sm:sr-only">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 sm:flex-nowrap sm:py-4">
+        <Link href="/" className="font-display text-2xl">
           Nocturne
         </Link>
-        <nav aria-label="Разделы сайта" className="overflow-x-auto">
-          <ul className="flex gap-2.5 text-xs whitespace-nowrap sm:gap-8 sm:text-base">
+        <nav
+          aria-label={t("Разделы сайта")}
+          className="min-w-0 overflow-x-auto [scrollbar-width:none] max-sm:order-last max-sm:w-full"
+        >
+          <ul className="flex gap-2.5 text-xs whitespace-nowrap sm:gap-4 sm:text-sm lg:gap-6 lg:text-base">
             {links.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:text-brass">
-                  {link.label}
+                  {t(link.label)}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
+        <LanguageSwitcher />
       </div>
     </header>
   );

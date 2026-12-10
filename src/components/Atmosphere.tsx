@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { useRef, useState } from "react";
@@ -8,6 +9,7 @@ import { SectionTitle } from "./SectionTitle";
 
 /** Фотогалерея зала. Нажатие открывает снимок крупно. */
 export function Atmosphere() {
+  const { t } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState(gallery[0]);
 
@@ -20,8 +22,10 @@ export function Atmosphere() {
     <section id="atmosphere" className="scroll-mt-16 bg-night/70 py-24">
       <div className="mx-auto max-w-6xl px-5">
         <SectionTitle
-          title="Атмосфера"
-          lead="Зал, сцена, свечи на столиках и вечера, которые заканчиваются позже, чем планировали."
+          title={t("Атмосфера")}
+          lead={t(
+            "Зал, сцена, свечи на столиках и вечера, которые заканчиваются позже, чем планировали.",
+          )}
         />
         <ul className="mt-12 grid auto-rows-44 grid-cols-2 gap-4 md:auto-rows-56 md:grid-cols-4">
           {gallery.map((photo, index) => (
@@ -36,7 +40,9 @@ export function Atmosphere() {
               <button
                 type="button"
                 onClick={() => open(photo)}
-                aria-label={`Открыть фото: ${photo.caption}`}
+                aria-label={t("Открыть фото: {name}", {
+                  name: t(photo.caption),
+                })}
                 className="group relative block size-full overflow-hidden rounded-lg"
               >
                 <Image
@@ -54,22 +60,22 @@ export function Atmosphere() {
       <dialog
         ref={dialog}
         onClick={() => dialog.current?.close()}
-        aria-label={selected.caption}
+        aria-label={t(selected.caption)}
         className="m-auto w-[min(56rem,92vw)] rounded-xl bg-night p-3 text-paper backdrop:bg-night/90"
       >
         <div className="relative aspect-4/3">
           <Image
             src={selected.image}
-            alt={selected.caption}
+            alt={t(selected.caption)}
             fill
             sizes="900px"
             className="rounded-lg object-cover"
           />
         </div>
         <div className="flex items-center justify-between gap-4 px-2 pt-3">
-          <p>{selected.caption}</p>
+          <p>{t(selected.caption)}</p>
           <button type="button" className="font-semibold text-brass">
-            Закрыть
+            {t("Закрыть")}
           </button>
         </div>
       </dialog>

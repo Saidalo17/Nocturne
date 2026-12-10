@@ -1,3 +1,4 @@
+import { getI18n } from "@/i18n/server";
 import { menuSections } from "@/data/demo";
 import { getMenuItems } from "@/lib/content";
 import { MenuCard } from "./MenuCard";
@@ -6,6 +7,7 @@ import { SectionTitle } from "./SectionTitle";
 
 /** Полное меню с фотографиями. Фон разделов чередуется, как на главной. */
 export async function MenuSection() {
+  const { t } = getI18n();
   const menuItems = await getMenuItems();
 
   return (
@@ -20,7 +22,7 @@ export async function MenuSection() {
           }`}
         >
           <div className="mx-auto max-w-6xl px-5">
-            <SectionTitle title={section.title} lead={section.lead} />
+            <SectionTitle title={t(section.title)} lead={t(section.lead)} />
             <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {menuItems
                 .filter((item) => item.section === section.id)

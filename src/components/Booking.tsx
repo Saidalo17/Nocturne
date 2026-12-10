@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import { AnimatePresence, motion } from "motion/react";
 import {
   useEffect,
@@ -9,7 +10,7 @@ import {
 } from "react";
 import { tables } from "@/data/demo";
 import { BOOK_EVENT } from "@/lib/booking";
-import { formatPhone, isFullPhone } from "@/lib/format";
+import { formatDay, formatPhone, isFullPhone } from "@/lib/format";
 import { sendRequest } from "@/lib/send-request";
 import { FloorPlan } from "./FloorPlan";
 import { SectionTitle } from "./SectionTitle";
@@ -24,12 +25,6 @@ type Ticket = {
 
 const times = ["18:00", "19:00", "20:00", "21:00", "22:00", "23:00"];
 
-const dateLabel = new Intl.DateTimeFormat("ru-RU", {
-  day: "numeric",
-  month: "long",
-  timeZone: "UTC",
-});
-
 const subscribe = () => () => {};
 const getToday = () =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tashkent" }).format(
@@ -37,6 +32,7 @@ const getToday = () =>
   );
 
 export function Booking({ phone: barPhone }: { phone: string }) {
+  const { locale, t } = useI18n();
   // Нельзя бронировать на прошедшую дату.
   const today = useSyncExternalStore(subscribe, getToday, () => "");
   const [table, setTable] = useState<number | null>(null);
@@ -86,8 +82,8 @@ export function Booking({ phone: barPhone }: { phone: string }) {
     <section id="booking" className="deco scroll-mt-16 bg-stage/80 py-24">
       <div className="mx-auto max-w-6xl px-5">
         <SectionTitle
-          title="Бронь столика"
-          lead="Выберите место на схеме и расскажите, когда вас ждать."
+          title={t("Бронь столика")}
+          lead={t("Выберите место на схеме и расскажите, когда вас ждать.")}
         />
         <div className="mt-12 grid items-start gap-12 md:grid-cols-2">
           <div>
@@ -101,8 +97,12 @@ export function Booking({ phone: barPhone }: { phone: string }) {
             />
             <p aria-live="polite" className="mt-4 min-h-6 text-haze">
               {chosen
-                ? `Стол ${chosen.id}: мест ${chosen.seats}, ${chosen.zone}.`
-                : "Столик пока не выбран."}
+                ? t("Стол {id}: мест {seats}, {zone}.", {
+                    id: chosen.id,
+                    seats: chosen.seats,
+                    zone: t(chosen.zone),
+                  })
+                : t("Столик пока не выбран.")}
             </p>
           </div>
 
@@ -138,15 +138,20 @@ export function Booking({ phone: barPhone }: { phone: string }) {
                   />
                 </svg>
                 <h3 className="mt-5 text-3xl text-velvet">
-                  {ticket.name}, заявка принята
+                  {t("{name}, заявка принята", { name: ticket.name })}
                 </h3>
                 <p className="mt-3 text-lg">
-                  {dateLabel.format(new Date(ticket.date))} в {ticket.time},
-                  стол {ticket.table}, гостей: {ticket.guests}
+                  {t("{date} в {time}, стол {table}, гостей: {guests}", {
+                    date: formatDay(new Date(ticket.date), locale),
+                    time: ticket.time,
+                    table: ticket.table,
+                    guests: ticket.guests,
+                  })}
                 </p>
                 <p className="mt-5 border-t border-dashed border-night/40 pt-5">
-                  Мы перезвоним и подтвердим бронь. Если планы изменятся,
-                  позвоните нам:
+                  {t(
+                    "Мы перезвоним и подтвердим бронь. Если планы изменятся, позвоните нам:",
+                  )}
                 </p>
                 <a
                   href={`tel:${barPhone}`}
@@ -159,7 +164,7 @@ export function Booking({ phone: barPhone }: { phone: string }) {
                   onClick={() => setTicket(null)}
                   className="mt-4 block w-full font-semibold underline"
                 >
-                  Новая бронь
+                  {t("Новая бронь")}
                 </button>
               </motion.div>
             ) : (
@@ -172,7 +177,7 @@ export function Booking({ phone: barPhone }: { phone: string }) {
                 exit={{ opacity: 0 }}
               >
                 <label className="col-span-2 block sm:col-span-1">
-                  <span className="mb-1 block">Дата</span>
+                  <span className="mb-1 block">{t("Дата")}</span>
                   <input
                     name="date"
                     type="date"
@@ -182,7 +187,7 @@ export function Booking({ phone: barPhone }: { phone: string }) {
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block">Время</span>
+                  <span className="mb-1 block">{t("Время")}</span>
                   <select
                     name="time"
                     defaultValue="20:00"
@@ -194,7 +199,7 @@ export function Booking({ phone: barPhone }: { phone: string }) {
                   </select>
                 </label>
                 <label className="block sm:col-span-2">
-                  <span className="mb-1 block">Гостей</span>
+                  <span className="mb-1 block">{t("Гостей")}</span>
                   <input
                     name="guests"
                     type="number"
@@ -206,7 +211,7 @@ export function Booking({ phone: barPhone }: { phone: string }) {
                   />
                 </label>
                 <label className="col-span-2 block sm:col-span-1">
-                  <span className="mb-1 block">Имя</span>
+                  <span className="mb-1 block">{t("Имя")}</span>
                   <input
                     name="name"
                     required
@@ -215,7 +220,7 @@ export function Booking({ phone: barPhone }: { phone: string }) {
                   />
                 </label>
                 <label className="col-span-2 block sm:col-span-1">
-                  <span className="mb-1 block">Телефон</span>
+                  <span className="mb-1 block">{t("Телефон")}</span>
                   <input
                     name="phone"
                     type="tel"
@@ -227,14 +232,14 @@ export function Booking({ phone: barPhone }: { phone: string }) {
                   />
                 </label>
                 <label className="col-span-2 block">
-                  <span className="mb-1 block">Комментарий</span>
+                  <span className="mb-1 block">{t("Комментарий")}</span>
                   <textarea
                     name="comment"
                     rows={3}
                     maxLength={1000}
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
-                    placeholder="День рождения, нужен тихий угол"
+                    placeholder={t("День рождения, нужен тихий угол")}
                     className="field"
                   />
                 </label>
@@ -243,10 +248,10 @@ export function Booking({ phone: barPhone }: { phone: string }) {
                   disabled={sending}
                   className="col-span-2 rounded-full bg-brass px-8 py-3 font-semibold text-night disabled:opacity-60"
                 >
-                  {sending ? "Отправляем…" : "Забронировать"}
+                  {t(sending ? "Отправляем…" : "Забронировать")}
                 </button>
                 <p role="alert" className="col-span-2 min-h-6 text-brass">
-                  {error}
+                  {t(error)}
                 </p>
               </motion.form>
             )}

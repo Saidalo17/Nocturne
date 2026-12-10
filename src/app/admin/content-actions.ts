@@ -16,8 +16,8 @@ async function adminDb() {
 }
 
 function publish() {
-  revalidatePath("/");
-  revalidatePath("/menu");
+  // Все языковые версии страниц.
+  revalidatePath("/[lang]", "layout");
   revalidatePath("/admin/content");
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useState } from "react";
@@ -9,6 +10,7 @@ import { Strings } from "./Strings";
 
 /** Музыкальная концепция: три инструмента, направления джаза и струны. */
 export function Music() {
+  const { t } = useI18n();
   const [active, setActive] = useState(0);
   const style = jazzStyles[active];
 
@@ -16,8 +18,8 @@ export function Music() {
     <section id="music" className="scroll-mt-16 bg-night/60 pt-24 pb-12">
       <div className="mx-auto max-w-6xl px-5">
         <SectionTitle
-          title="Наш джаз"
-          lead="Три голоса, на которых держится вечер в Nocturne."
+          title={t("Наш джаз")}
+          lead={t("Три голоса, на которых держится вечер в Nocturne.")}
         />
         <ul className="mt-12 grid gap-6 md:grid-cols-3">
           {instruments.map((item, index) => (
@@ -31,20 +33,20 @@ export function Music() {
             >
               <Image
                 src={item.image}
-                alt={item.name}
+                alt={t(item.name)}
                 fill
                 sizes="(max-width: 768px) 100vw, 360px"
                 className="object-cover transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-night via-night/85 to-transparent p-5 pt-20">
-                <h3 className="text-3xl text-brass">{item.name}</h3>
-                <p className="mt-2 text-paper/90">{item.text}</p>
+                <h3 className="text-3xl text-brass">{t(item.name)}</h3>
+                <p className="mt-2 text-paper/90">{t(item.text)}</p>
               </div>
             </motion.li>
           ))}
         </ul>
 
-        <h3 className="mt-16 text-3xl">Что у нас звучит</h3>
+        <h3 className="mt-16 text-3xl">{t("Что у нас звучит")}</h3>
         <div className="mt-5 flex flex-wrap gap-3">
           {jazzStyles.map((item, index) => (
             <button
@@ -54,7 +56,7 @@ export function Music() {
               onClick={() => setActive(index)}
               className="rounded-full border border-brass/60 px-5 py-2 font-semibold transition-colors aria-pressed:bg-brass aria-pressed:text-night"
             >
-              {item.name}
+              {t(item.name)}
             </button>
           ))}
         </div>
@@ -67,7 +69,8 @@ export function Music() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -16 }}
             >
-              {style.text} <span className="text-brass">{style.when}</span>
+              {t(style.text)}{" "}
+              <span className="text-brass">{t(style.when)}</span>
             </motion.p>
           </AnimatePresence>
         </div>

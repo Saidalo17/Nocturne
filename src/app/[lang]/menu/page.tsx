@@ -1,3 +1,5 @@
+import { initLocale } from "@/i18n/server";
+import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";
 import { Assistant } from "@/components/Assistant";
 import { CircularCarousel } from "@/components/CircularCarousel";
@@ -10,17 +12,23 @@ import { SecretCode } from "@/components/SecretCode";
 import { Spotlight } from "@/components/Spotlight";
 import { getMenuItems } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Меню | Nocturne",
-  description: "Кухня, коктейли и десерты Nocturne с ценами в сумах.",
-};
+type Props = { params: Promise<{ lang: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { t } = await initLocale(params);
+  return {
+    title: `${t("Меню")} | Nocturne`,
+    description: t("Кухня, коктейли и десерты Nocturne с ценами в сумах."),
+  };
+}
 
 export const revalidate = 60;
 
-export default async function MenuPage() {
+export default async function MenuPage({ params }: Props) {
+  const { t } = await initLocale(params);
   const carouselItems = (await getMenuItems()).map((item) => ({
     src: item.image,
-    alt: item.name,
+    alt: t(item.name),
   }));
 
   return (
@@ -51,17 +59,15 @@ export default async function MenuPage() {
               cornerRadius={12}
             />
           </div>
-          <h1 className="mt-6 text-6xl md:text-8xl">Меню</h1>
+          <h1 className="mt-6 text-6xl md:text-8xl">{t("Меню")}</h1>
           <p className="mx-auto mt-4 max-w-md px-5 text-lg text-haze">
-            Кухня до часу ночи, бар до последнего гостя. Цены в сумах.
+            {t("Кухня до часу ночи, бар до последнего гостя. Цены в сумах.")}
           </p>
         </div>
         <div aria-hidden="true" className="bulbs" />
         <MenuSection />
       </main>
-      <footer className="px-5 pt-8 pb-24 text-center text-haze">
-        Nocturne, Ташкент
-      </footer>
+      <Footer />
       <SecretCode />
       <RadioButton />
       <Assistant />

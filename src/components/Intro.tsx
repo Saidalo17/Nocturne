@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
@@ -14,6 +15,7 @@ const wasEntered = () => sessionStorage.getItem(KEY) === "1";
  * видео сцены и появляется кнопка входа. Повторно в той же вкладке не видна.
  */
 export function Intro() {
+  const { t } = useI18n();
   const seen = useSyncExternalStore(subscribe, wasEntered, () => false);
   const [entered, setEntered] = useState(false);
   const visible = !seen && !entered;
@@ -37,7 +39,7 @@ export function Intro() {
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label="Вход на сайт Nocturne"
+          aria-label={t("Вход на сайт Nocturne")}
           className="fixed inset-0 z-[60]"
           exit={{ opacity: 0 }}
           transition={{ duration: 0.9 }}

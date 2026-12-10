@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { Curtains } from "./Curtains";
@@ -9,6 +10,7 @@ import { Spotlight } from "./Spotlight";
 const letters = Array.from("Nocturne");
 
 export function Hero({ text }: { text: string }) {
+  const { t } = useI18n();
   const video = useRef<HTMLVideoElement>(null);
   const reduced = useReducedMotion();
 
@@ -68,19 +70,19 @@ export function Hero({ text }: { text: string }) {
           ))}
         </h1>
         <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <p className="max-w-md text-xl leading-relaxed">{text}</p>
+          <p className="max-w-md text-xl leading-relaxed">{t(text)}</p>
           <div className="flex flex-wrap gap-3">
             <a
               href="#booking"
               className="rounded-full bg-brass px-7 py-3 font-semibold text-night transition-transform hover:-translate-y-0.5"
             >
-              Забронировать стол
+              {t("Забронировать стол")}
             </a>
             <a
               href="#events"
               className="rounded-full border border-brass px-7 py-3 font-semibold transition-colors hover:border-brass"
             >
-              Смотреть афишу
+              {t("Смотреть афишу")}
             </a>
           </div>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import {
   animate,
   motion,
@@ -75,6 +76,7 @@ function BassString({ y, thickness, delay, ref }: StringProps) {
 }
 
 export function Strings() {
+  const { t } = useI18n();
   const handles = useRef<(Handle | null)[]>([]);
   const lastY = useRef<number | null>(null);
   const [soundOn, setSoundOn] = useState(false);
@@ -138,9 +140,11 @@ export function Strings() {
         ))}
       </svg>
       <p className="mx-auto mb-4 w-full max-w-6xl px-5 text-right text-sm text-haze">
-        {soundOn
-          ? "Проведите по струнам"
-          : "Нажмите на струну, чтобы включить звук"}
+        {t(
+          soundOn
+            ? "Проведите по струнам"
+            : "Нажмите на струну, чтобы включить звук",
+        )}
       </p>
     </div>
   );

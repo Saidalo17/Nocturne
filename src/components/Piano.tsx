@@ -1,9 +1,11 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import { useEffect, useRef, useState } from "react";
 
 /** 3D-рояль. Three.js загружается, только когда гость подходит к разделу. */
 export function Piano() {
+  const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
 
@@ -39,13 +41,15 @@ export function Piano() {
       <div
         ref={ref}
         role="img"
-        aria-label="Рояль на сцене Nocturne"
+        aria-label={t("Рояль на сцене Nocturne")}
         className="mx-auto aspect-square w-full max-w-xl"
       />
       <figcaption className="text-center text-haze">
-        {failed
-          ? "Не удалось показать 3D-рояль в этом браузере."
-          : "Нажмите на клавишу, чтобы услышать ноту."}
+        {t(
+          failed
+            ? "Не удалось показать 3D-рояль в этом браузере."
+            : "Нажмите на клавишу, чтобы услышать ноту.",
+        )}
       </figcaption>
     </figure>
   );

@@ -1,16 +1,13 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 type Message = { id: number; from: "guest" | "bot"; text: string };
 
-const greeting: Message = {
-  id: 0,
-  from: "bot",
-  text: "Здравствуйте! Подскажу по меню, афише, адресу и брони.",
-};
+const greeting = "Здравствуйте! Подскажу по меню, афише, адресу и брони.";
 
 async function requestReply(message: string): Promise<string> {
   try {
@@ -27,8 +24,11 @@ async function requestReply(message: string): Promise<string> {
 }
 
 export function Assistant() {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([greeting]);
+  const [messages, setMessages] = useState<Message[]>([
+    { id: 0, from: "bot", text: greeting },
+  ]);
   const [draft, setDraft] = useState("");
   const [waiting, setWaiting] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
@@ -56,7 +56,7 @@ export function Assistant() {
         {open && (
           <motion.div
             role="dialog"
-            aria-label="Ассистент Nocturne"
+            aria-label={t("Ассистент Nocturne")}
             onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
             className="flex h-[min(28rem,70svh)] w-[min(22rem,calc(100vw-2rem))] origin-bottom-right flex-col overflow-hidden rounded-2xl bg-paper text-night shadow-2xl"
             initial={{ opacity: 0, scale: 0.6, y: 20 }}
@@ -64,7 +64,7 @@ export function Assistant() {
             exit={{ opacity: 0, scale: 0.6, y: 20 }}
           >
             <p className="bg-velvet px-4 py-3 font-display text-lg text-paper">
-              Ассистент Nocturne
+              {t("Ассистент Nocturne")}
             </p>
             <div
               ref={listRef}
@@ -80,12 +80,12 @@ export function Assistant() {
                       : "ml-8 rounded-2xl rounded-br-sm bg-night px-3 py-2 text-paper"
                   }
                 >
-                  {message.text}
+                  {message.from === "bot" ? t(message.text) : message.text}
                 </p>
               ))}
               {waiting && (
                 <p className="mr-8 animate-pulse rounded-2xl rounded-bl-sm bg-night/10 px-3 py-2">
-                  Печатает…
+                  {t("Печатает…")}
                 </p>
               )}
             </div>
@@ -95,8 +95,8 @@ export function Assistant() {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 maxLength={500}
-                aria-label="Ваш вопрос"
-                placeholder="Ваш вопрос"
+                aria-label={t("Ваш вопрос")}
+                placeholder={t("Ваш вопрос")}
                 className="min-w-0 flex-1 rounded-full border border-night/30 bg-white px-4 py-2"
               />
               <button
@@ -104,7 +104,7 @@ export function Assistant() {
                 disabled={waiting}
                 className="rounded-full bg-night px-4 py-2 font-semibold text-paper"
               >
-                Спросить
+                {t("Спросить")}
               </button>
             </form>
           </motion.div>
@@ -114,8 +114,8 @@ export function Assistant() {
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        aria-label={open ? "Закрыть чат" : "Задать вопрос"}
-        title={open ? "Закрыть чат" : "Задать вопрос"}
+        aria-label={t(open ? "Закрыть чат" : "Задать вопрос")}
+        title={t(open ? "Закрыть чат" : "Задать вопрос")}
         className="relative size-20 overflow-hidden rounded-full border-2 border-brass shadow-xl"
         whileHover={{ scale: 1.08, rotate: -6 }}
         whileTap={{ scale: 0.94 }}

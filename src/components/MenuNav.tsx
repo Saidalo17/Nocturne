@@ -1,10 +1,12 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import { useEffect, useState } from "react";
 import { menuSections } from "@/data/demo";
 
 /** Липкая панель разделов: подсвечивает тот, что сейчас на экране. */
 export function MenuNav() {
+  const { t } = useI18n();
   const [active, setActive] = useState<string>(menuSections[0].id);
 
   useEffect(() => {
@@ -26,8 +28,8 @@ export function MenuNav() {
 
   return (
     <nav
-      aria-label="Разделы меню"
-      className="sticky top-13 z-20 border-y border-brass/40 bg-night/90 backdrop-blur sm:top-16"
+      aria-label={t("Разделы меню")}
+      className="sticky top-20 z-20 border-y border-brass/40 bg-night/90 backdrop-blur sm:top-16"
     >
       <ul className="mx-auto flex max-w-6xl gap-3 overflow-x-auto px-5 py-3 whitespace-nowrap md:justify-center">
         {menuSections.map((section) => (
@@ -37,7 +39,7 @@ export function MenuNav() {
               aria-current={section.id === active ? "true" : undefined}
               className="block rounded-full border border-brass/60 px-5 py-2 font-semibold transition-colors hover:border-brass aria-current:bg-brass aria-current:text-night"
             >
-              {section.title}
+              {t(section.title)}
             </a>
           </li>
         ))}

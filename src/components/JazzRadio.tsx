@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import Image from "next/image";
 import { playlist } from "@/data/demo";
 import { toggleRadio } from "@/lib/radio";
@@ -11,6 +12,7 @@ const spotify = (query: string) =>
 
 /** Музыкальный блок: вращающаяся пластинка, плеер и плейлист заведения. */
 export function JazzRadio() {
+  const { t } = useI18n();
   const playing = useRadio();
 
   return (
@@ -19,7 +21,9 @@ export function JazzRadio() {
         <div>
           <SectionTitle
             title="Jazz Radio"
-            lead="Включите фон, пока листаете сайт. Импровизация рождается прямо в браузере и не повторяется."
+            lead={t(
+              "Включите фон, пока листаете сайт. Импровизация рождается прямо в браузере и не повторяется.",
+            )}
           />
 
           <div className="relative mx-auto mt-10 aspect-square w-full max-w-80">
@@ -52,7 +56,7 @@ export function JazzRadio() {
             onClick={toggleRadio}
             className="mx-auto mt-8 block rounded-full bg-brass px-8 py-3 font-semibold text-night"
           >
-            {playing ? "Поставить на паузу" : "Включить радио"}
+            {t(playing ? "Поставить на паузу" : "Включить радио")}
           </button>
         </div>
 
@@ -61,7 +65,7 @@ export function JazzRadio() {
             Our Playlist
           </h3>
           <p className="mt-2 text-haze">
-            Пластинки, которые звучат у нас между выступлениями.
+            {t("Пластинки, которые звучат у нас между выступлениями.")}
           </p>
           <ol className="mt-6">
             {playlist.map((track) => (
