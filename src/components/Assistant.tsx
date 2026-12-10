@@ -1,0 +1,106 @@
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+
+type Message = { id: number; from: "guest" | "bot"; text: string };
+
+const greeting: Message = {
+  id: 0,
+  from: "bot",
+  text: "Здравствуйте! Подскажу по меню, афише, адресу и брони.",
+};
+
+// Временный ответ: на этапе 5 заменяется запросом к /api/chat.
+const placeholder =
+  "Я ещё настраиваюсь и пока не отвечаю на вопросы. Загляните в меню и афишу на этой странице.";
+
+export function Assistant() {
+  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([greeting]);
+  const [draft, setDraft] = useState("");
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
+  }, [messages, open]);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const text = draft.trim();
+    if (!text) return;
+    setMessages((list) => [
+      ...list,
+      { id: list.length, from: "guest", text },
+      { id: list.length + 1, from: "bot", text: placeholder },
+    ]);
+    setDraft("");
+  }
+
+  return (
+    <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3">
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            role="dialog"
+            aria-label="Ассистент Nocturne"
+            onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+            className="flex h-[min(28rem,70svh)] w-[min(22rem,calc(100vw-2rem))] origin-bottom-right flex-col overflow-hidden rounded-2xl bg-paper text-night shadow-2xl"
+            initial={{ opacity: 0, scale: 0.6, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.6, y: 20 }}
+          >
+            <p className="bg-velvet px-4 py-3 font-display text-lg text-paper">
+              Ассистент Nocturne
+            </p>
+            <div
+              ref={listRef}
+              aria-live="polite"
+              className="flex-1 space-y-2 overflow-y-auto p-4"
+            >
+              {messages.map((message) => (
+                <p
+                  key={message.id}
+                  className={
+                    message.from === "bot"
+                      ? "mr-8 rounded-2xl rounded-bl-sm bg-night/10 px-3 py-2"
+                      : "ml-8 rounded-2xl rounded-br-sm bg-night px-3 py-2 text-paper"
+                  }
+                >
+                  {message.text}
+                </p>
+              ))}
+            </div>
+            <form onSubmit={handleSubmit} className="flex gap-2 p-3">
+              <input
+                autoFocus
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                maxLength={500}
+                aria-label="Ваш вопрос"
+                placeholder="Ваш вопрос"
+                className="min-w-0 flex-1 rounded-full border border-night/30 bg-white px-4 py-2"
+              />
+              <button
+                type="submit"
+                className="rounded-full bg-night px-4 py-2 font-semibold text-paper"
+              >
+                Спросить
+              </button>
+            </form>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <motion.button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        className="rounded-full bg-brass px-5 py-4 font-semibold text-night shadow-xl"
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.94 }}
+      >
+        {open ? "Закрыть чат" : "Задать вопрос"}
+      </motion.button>
+    </div>
+  );
+}
