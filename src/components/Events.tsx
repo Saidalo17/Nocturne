@@ -1,10 +1,12 @@
 import Image from "next/image";
-import { events } from "@/data/demo";
+import { getEvents } from "@/lib/content";
 import { formatEventDate, formatSum } from "@/lib/format";
 import { BookButton } from "./BookButton";
 import { SectionTitle } from "./SectionTitle";
 
-export function Events() {
+export async function Events() {
+  const events = await getEvents();
+
   return (
     <section id="events" className="deco scroll-mt-16 bg-velvet/85 py-24">
       <div className="mx-auto max-w-6xl px-5">

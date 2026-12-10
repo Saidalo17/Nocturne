@@ -1,0 +1,48 @@
+// Контент сайта: из базы, а пока она не подключена, из демо-данных.
+import { cache } from "react";
+import * as demo from "@/data/demo";
+import type { BarEvent, MenuItem, MenuSectionId } from "@/data/demo";
+import { getDb } from "./db";
+
+export const getMenuItems = cache(async (): Promise<MenuItem[]> => {
+  const db = getDb();
+  if (!db) return demo.menuItems;
+  const rows = await db.menuItem.findMany({
+    where: { isVisible: true },
+    orderBy: { position: "asc" },
+  });
+  return rows.map((row) => ({
+    name: row.name,
+    description: row.description,
+    priceSum: row.priceSum,
+    section: row.section as MenuSectionId,
+    image: row.image,
+  }));
+});
+
+export const getEvents = cache(async (): Promise<BarEvent[]> => {
+  const db = getDb();
+  if (!db) return demo.events;
+  const rows = await db.event.findMany({
+    where: { isVisible: true },
+    orderBy: { startsAt: "asc" },
+  });
+  return rows.map((row) => ({
+    title: row.title,
+    description: row.description,
+    startsAt: row.startsAt.toISOString(),
+    coverSum: row.coverSum,
+    image: row.image,
+  }));
+});
+
+async function readContent<T>(key: string, fallback: T): Promise<T> {
+  const row = await getDb()?.siteContent.findUnique({
+    where: { key_locale: { key, locale: "RU" } },
+  });
+  return row ? (row.value as T) : fallback;
+}
+
+export const getContacts = cache(() => readContent("contacts", demo.contacts));
+
+export const getFaq = cache(() => readContent("faq", demo.faq));

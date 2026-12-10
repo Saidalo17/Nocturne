@@ -18,15 +18,21 @@ import { Faq } from "@/components/Faq";
 import { MenuTeaser } from "@/components/MenuTeaser";
 import { Motion } from "@/components/Motion";
 import Link from "next/link";
+import { getContacts, getEvents } from "@/lib/content";
 
-export default function HomePage() {
+// Страница пересобирается раз в минуту, чтобы правки из базы появлялись сами.
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const [events, contacts] = await Promise.all([getEvents(), getContacts()]);
+
   return (
     <Motion>
       <Intro />
       <Header />
       <main>
         <Hero />
-        <Tonight />
+        <Tonight events={events} />
         <About />
         <Music />
         <Events />
@@ -35,7 +41,7 @@ export default function HomePage() {
         <Atmosphere />
         <JazzRadio />
         <PrivateEvents />
-        <Booking />
+        <Booking phone={contacts.phone} />
         <Faq />
         <Address />
       </main>

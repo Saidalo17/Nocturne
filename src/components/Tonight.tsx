@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { events, weeklyProgram } from "@/data/demo";
+import { weeklyProgram, type BarEvent } from "@/data/demo";
 import { formatEventDate } from "@/lib/format";
 import { BookButton } from "./BookButton";
 
@@ -19,7 +19,7 @@ const subscribe = () => () => {};
 const getToday = () => dayFormat.format(new Date());
 
 /** Программа на сегодня по ташкентскому времени. */
-export function Tonight() {
+export function Tonight({ events }: { events: BarEvent[] }) {
   // На сервере даты нет: страница собирается заранее, а «сегодня» у гостя своё.
   const today = useSyncExternalStore(subscribe, getToday, () => "");
 

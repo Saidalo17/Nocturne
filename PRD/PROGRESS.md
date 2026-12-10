@@ -32,3 +32,10 @@
 Дальше по `SPEC/TASKS.md`: этап 3 (Neon + Prisma). Туда же перенести новые
 данные из `src/data/demo.ts`; бронь подключить на этапе 6 (сейчас форма никуда
 не отправляется и просит позвонить).
+
+## Этап 3: база данных
+
+Готов код: `prisma/` (схема, миграция, сид), `src/lib/db.ts`, `src/lib/content.ts`.
+Проверено на `npx prisma dev`. Осталось: проект в Neon (нужен вход
+`neonctl auth`), затем `.env` с `DATABASE_URL` и `DIRECT_URL`,
+`npm run db:migrate`, `npm run db:seed`.

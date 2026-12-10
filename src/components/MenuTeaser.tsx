@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { menuItems, menuSections } from "@/data/demo";
+import { menuSections } from "@/data/demo";
+import { getMenuItems } from "@/lib/content";
 import { formatSum } from "@/lib/format";
 import { SectionTitle } from "./SectionTitle";
 
 /** На главной только часть меню: по три позиции из раздела, без фото. */
-export function MenuTeaser() {
+export async function MenuTeaser() {
+  const menuItems = await getMenuItems();
+
   return (
     <section id="menu" className="deco scroll-mt-16 bg-stage/80 py-24">
       <div className="mx-auto max-w-6xl px-5">

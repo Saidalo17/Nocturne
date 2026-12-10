@@ -7,7 +7,7 @@ import {
   useSyncExternalStore,
   type FormEvent,
 } from "react";
-import { contacts, tables } from "@/data/demo";
+import { tables } from "@/data/demo";
 import { BOOK_EVENT } from "@/lib/booking";
 import { formatPhone, isFullPhone } from "@/lib/format";
 import { FloorPlan } from "./FloorPlan";
@@ -35,7 +35,7 @@ const getToday = () =>
     new Date(),
   );
 
-export function Booking() {
+export function Booking({ phone: barPhone }: { phone: string }) {
   // Нельзя бронировать на прошедшую дату.
   const today = useSyncExternalStore(subscribe, getToday, () => "");
   const [table, setTable] = useState<number | null>(null);
@@ -139,10 +139,10 @@ export function Booking() {
                   вами, позвоните и назовите эти данные:
                 </p>
                 <a
-                  href={`tel:${contacts.phone}`}
+                  href={`tel:${barPhone}`}
                   className="mt-4 inline-block rounded-full bg-night px-7 py-3 font-semibold text-paper"
                 >
-                  {formatPhone(contacts.phone)}
+                  {formatPhone(barPhone)}
                 </a>
                 <button
                   type="button"

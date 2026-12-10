@@ -1,11 +1,12 @@
-import { contacts } from "@/data/demo";
+import { getContacts } from "@/lib/content";
 import { formatPhone } from "@/lib/format";
 
-const query = encodeURIComponent(contacts.address);
-const mapUrl = `https://yandex.uz/maps/?text=${query}`;
-const widgetUrl = `https://yandex.uz/map-widget/v1/?text=${query}&z=16`;
+export async function Address() {
+  const contacts = await getContacts();
+  const query = encodeURIComponent(contacts.address);
+  const mapUrl = `https://yandex.uz/maps/?text=${query}`;
+  const widgetUrl = `https://yandex.uz/map-widget/v1/?text=${query}&z=16`;
 
-export function Address() {
   return (
     <section id="address" className="scroll-mt-16 bg-brass py-24 text-stage">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2">

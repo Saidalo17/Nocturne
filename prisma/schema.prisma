@@ -1,0 +1,157 @@
+// Схема по PRD/DATABASE_SCHEMA.md
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Language {
+  RU
+  UZ_LATN
+  UZ_CYRL
+  EN
+}
+
+enum EntryStatus {
+  DRAFT
+  PENDING
+  PUBLISHED
+}
+
+enum AnswerSource {
+  ADMIN
+  AI
+}
+
+enum MatchType {
+  EXACT
+  VARIANT
+  KEYWORD
+  SEMANTIC
+  AI
+  NONE
+}
+
+enum FeedbackKind {
+  FEEDBACK
+  BOOKING
+}
+
+model SiteContent {
+  key       String
+  locale    Language @default(RU)
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@unique([key, locale])
+}
+
+model MenuItem {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String
+  priceSum    Int
+  section     String
+  image       String
+  position    Int     @default(0)
+  isVisible   Boolean @default(true)
+
+  @@index([section, position])
+}
+
+model Event {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  startsAt    DateTime
+  coverSum    Int      @default(0)
+  image       String
+  isVisible   Boolean  @default(true)
+
+  @@index([startsAt])
+}
+
+model KnowledgeBaseCategory {
+  id      Int                  @id @default(autoincrement())
+  slug    String               @unique
+  name    String
+  entries KnowledgeBaseEntry[]
+}
+
+model KnowledgeBaseEntry {
+  id                 Int                      @id @default(autoincrement())
+  question           String
+  normalizedQuestion String
+  answer             String
+  language           Language                 @default(RU)
+  status             EntryStatus              @default(DRAFT)
+  source             AnswerSource             @default(ADMIN)
+  categoryId         Int?
+  category           KnowledgeBaseCategory?   @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  variants           KnowledgeBaseVariant[]
+  keywords           KnowledgeBaseKeyword[]
+  tags               KnowledgeBaseTag[]
+  analytics          KnowledgeBaseAnalytics[]
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime                 @updatedAt
+
+  @@index([status, language])
+  @@index([normalizedQuestion])
+}
+
+model KnowledgeBaseVariant {
+  id             Int                @id @default(autoincrement())
+  entryId        Int
+  entry          KnowledgeBaseEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  text           String
+  normalizedText String
+
+  @@index([normalizedText])
+  @@index([entryId])
+}
+
+model KnowledgeBaseKeyword {
+  id      Int                @id @default(autoincrement())
+  entryId Int
+  entry   KnowledgeBaseEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  value   String
+
+  @@index([value])
+  @@index([entryId])
+}
+
+model KnowledgeBaseTag {
+  id      Int                  @id @default(autoincrement())
+  name    String               @unique
+  entries KnowledgeBaseEntry[]
+}
+
+model KnowledgeBaseAnalytics {
+  id         Int                 @id @default(autoincrement())
+  message    String
+  language   Language
+  matchType  MatchType
+  confidence Float               @default(0)
+  entryId    Int?
+  entry      KnowledgeBaseEntry? @relation(fields: [entryId], references: [id], onDelete: SetNull)
+  createdAt  DateTime            @default(now())
+
+  @@index([createdAt])
+  @@index([matchType])
+}
+
+model Feedback {
+  id             Int          @id @default(autoincrement())
+  kind           FeedbackKind
+  name           String
+  phone          String
+  text           String
+  sentToTelegram Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+
+  @@index([createdAt])
+}

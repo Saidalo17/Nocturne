@@ -1,10 +1,13 @@
-import { menuItems, menuSections } from "@/data/demo";
+import { menuSections } from "@/data/demo";
+import { getMenuItems } from "@/lib/content";
 import { MenuCard } from "./MenuCard";
 import { MenuNav } from "./MenuNav";
 import { SectionTitle } from "./SectionTitle";
 
 /** Полное меню с фотографиями. Фон разделов чередуется, как на главной. */
-export function MenuSection() {
+export async function MenuSection() {
+  const menuItems = await getMenuItems();
+
   return (
     <>
       <MenuNav />

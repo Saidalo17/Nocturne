@@ -8,19 +8,21 @@ import { Motion } from "@/components/Motion";
 import { RadioButton } from "@/components/RadioButton";
 import { SecretCode } from "@/components/SecretCode";
 import { Spotlight } from "@/components/Spotlight";
-import { menuItems } from "@/data/demo";
+import { getMenuItems } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Меню | Nocturne",
   description: "Кухня, коктейли и десерты Nocturne с ценами в сумах.",
 };
 
-const carouselItems = menuItems.map((item) => ({
-  src: item.image,
-  alt: item.name,
-}));
+export const revalidate = 60;
 
-export default function MenuPage() {
+export default async function MenuPage() {
+  const carouselItems = (await getMenuItems()).map((item) => ({
+    src: item.image,
+    alt: item.name,
+  }));
+
   return (
     <Motion>
       <Header />

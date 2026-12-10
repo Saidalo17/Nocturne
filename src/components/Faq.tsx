@@ -1,6 +1,8 @@
-import { faq } from "@/data/demo";
+import { getFaq } from "@/lib/content";
 
-export function Faq() {
+export async function Faq() {
+  const faq = await getFaq();
+
   return (
     <section
       id="faq"
