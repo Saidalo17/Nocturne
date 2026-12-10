@@ -29,3 +29,19 @@
 - Форма обратной связи появляется в админке.
 
 AI и Telegram в тестах подменяются заглушками.
+
+## Запуск
+
+```powershell
+npm test
+```
+
+E2E идут на локальной базе и используют установленный Edge:
+
+```powershell
+npx prisma dev start nocturne
+npm run test:e2e
+```
+
+На новом компьютере базу сначала создают: `npx prisma dev --name nocturne --detach`
+(порт базы указан в `playwright.config.ts`).

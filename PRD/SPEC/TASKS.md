@@ -52,6 +52,6 @@
 
 ## Этап 7. Проверка
 
-- [ ] Unit-тесты поиска и форматирования
-- [ ] E2E на Playwright по `PRD/TESTING_STRATEGY.md`
-- [ ] Линтер, типы, сборка, финальный push
+- [x] Unit-тесты поиска и форматирования
+- [x] E2E на Playwright по `PRD/TESTING_STRATEGY.md`
+- [x] Линтер, типы, сборка, финальный push
