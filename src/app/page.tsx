@@ -1,6 +1,10 @@
 import { About } from "@/components/About";
 import { Assistant } from "@/components/Assistant";
+import { Atmosphere } from "@/components/Atmosphere";
 import { Booking } from "@/components/Booking";
+import { Cocktails } from "@/components/Cocktails";
+import { JazzRadio } from "@/components/JazzRadio";
+import { RadioButton } from "@/components/RadioButton";
 import { Events } from "@/components/Events";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -23,7 +27,10 @@ export default function HomePage() {
         <About />
         <Music />
         <Events />
+        <Cocktails />
         <MenuTeaser />
+        <Atmosphere />
+        <JazzRadio />
         <Address />
         <Faq />
         <Booking />
@@ -31,6 +38,7 @@ export default function HomePage() {
       <footer className="px-5 pt-8 pb-24 text-center text-haze">
         Nocturne, Ташкент
       </footer>
+      <RadioButton />
       <Assistant />
     </Motion>
   );

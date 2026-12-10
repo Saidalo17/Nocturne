@@ -151,6 +151,27 @@ h3 {
   opacity: 0.2;
 }
 
+/* Виниловая пластинка: бороздки и блик, по которому видно вращение. */
+.vinyl {
+  background:
+    conic-gradient(
+      transparent 0 40deg,
+      rgb(232 221 201 / 0.16) 60deg,
+      transparent 80deg 220deg,
+      rgb(232 221 201 / 0.1) 240deg,
+      transparent 260deg
+    ),
+    repeating-radial-gradient(circle, #151111 0 2px, #050404 3px 4px);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+  animation: spin-vinyl 5s linear infinite;
+}
+
+@keyframes spin-vinyl {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Веерный узор ар-деко, растворяющийся к краям секции. */
 .deco {
   position: relative;
@@ -171,7 +192,8 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .glow,
   .smoke,
-  .spotlight {
+  .spotlight,
+  .vinyl {
     animation: none;
   }
 

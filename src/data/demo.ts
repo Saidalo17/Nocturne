@@ -375,3 +375,70 @@ export const weeklyProgram = [
     description: "Большая программа, а после полуночи джем",
   },
 ];
+
+export const cocktails = [
+  {
+    name: "Blue in Green",
+    image: "/menu/blue-in-green.jpg",
+    taste: "Свежий и травяной: джин, базилик, лайм и зелёный шартрез.",
+    notes: [
+      { label: "Крепость", level: 3 },
+      { label: "Сладость", level: 2 },
+      { label: "Кислинка", level: 4 },
+    ],
+    priceSum: 95000,
+  },
+  {
+    name: "Round Midnight",
+    image: "/menu/round-midnight.jpg",
+    taste: "Тёмный и глубокий: бурбон, кофейный ликёр и апельсиновый биттер.",
+    notes: [
+      { label: "Крепость", level: 5 },
+      { label: "Сладость", level: 3 },
+      { label: "Кислинка", level: 1 },
+    ],
+    priceSum: 105000,
+  },
+  {
+    name: "Take Five",
+    image: "/menu/take-five.jpg",
+    taste: "Тёплый и пряный: ром, ананас и пять специй.",
+    notes: [
+      { label: "Крепость", level: 3 },
+      { label: "Сладость", level: 4 },
+      { label: "Кислинка", level: 2 },
+    ],
+    priceSum: 89000,
+  },
+  {
+    name: "Гранатовый тоник",
+    image: "/menu/pomegranate.jpg",
+    taste: "Без алкоголя: терпкий гранат, розмарин и горчинка тоника.",
+    notes: [
+      { label: "Крепость", level: 0 },
+      { label: "Сладость", level: 2 },
+      { label: "Кислинка", level: 3 },
+    ],
+    priceSum: 45000,
+  },
+];
+
+export const gallery = [
+  { image: "/photos/band.jpg", caption: "Большой концерт", wide: true },
+  { image: "/photos/candle.jpg", caption: "Свет у бара", wide: false },
+  { image: "/photos/neon.jpg", caption: "Вход в клуб", wide: false },
+  { image: "/photos/table.jpg", caption: "Столик в углу", wide: false },
+  { image: "/photos/stage.jpg", caption: "Камерная сцена", wide: true },
+  { image: "/photos/flowers.jpg", caption: "Вечер на двоих", wide: false },
+  { image: "/photos/lights.jpg", caption: "Сцена перед выходом", wide: true },
+  { image: "/photos/singer.jpg", caption: "Вечер вокала", wide: true },
+];
+
+export const playlist = [
+  { title: "So What", artist: "Miles Davis" },
+  { title: "Take Five", artist: "The Dave Brubeck Quartet" },
+  { title: "Round Midnight", artist: "Thelonious Monk" },
+  { title: "My Favorite Things", artist: "John Coltrane" },
+  { title: "The Girl from Ipanema", artist: "Stan Getz, João Gilberto" },
+  { title: "Feeling Good", artist: "Nina Simone" },
+];
