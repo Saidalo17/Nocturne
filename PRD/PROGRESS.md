@@ -61,3 +61,10 @@ Gemini и Groq (нужны ключи), сообщения гостей и ан�
 
 Neon: проект `nocturne` (`still-tooth-43337631`, Франкфурт), миграция и сид
 применены. GitHub: `main` отправляется в `Saidalo17/Nocturne`.
+
+## Этап 6: заявки и Telegram
+
+Готово в коде: `/api/requests`, `/admin/feedback`, `/tg`, `npm run tg:menu`.
+Осталось: доставка в бота не проверена (getChat: chat not found, владелец не
+нажал Start или неверный TELEGRAM_CHAT_ID); кнопка меню требует публичный
+HTTPS-адрес (деплой).

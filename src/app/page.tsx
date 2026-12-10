@@ -15,6 +15,7 @@ import { SecretCode } from "@/components/SecretCode";
 import { Tonight } from "@/components/Tonight";
 import { Address } from "@/components/Address";
 import { Faq } from "@/components/Faq";
+import { Feedback } from "@/components/Feedback";
 import { MenuTeaser } from "@/components/MenuTeaser";
 import { Motion } from "@/components/Motion";
 import Link from "next/link";
@@ -47,6 +48,7 @@ export default async function HomePage() {
         <PrivateEvents />
         <Booking phone={contacts.phone} />
         <Faq />
+        <Feedback />
         <Address />
       </main>
       <footer className="px-5 pt-8 pb-24 text-center text-haze">

@@ -10,6 +10,7 @@ import {
 import { tables } from "@/data/demo";
 import { BOOK_EVENT } from "@/lib/booking";
 import { formatPhone, isFullPhone } from "@/lib/format";
+import { sendRequest } from "@/lib/send-request";
 import { FloorPlan } from "./FloorPlan";
 import { SectionTitle } from "./SectionTitle";
 
@@ -42,6 +43,7 @@ export function Booking({ phone: barPhone }: { phone: string }) {
   const [phone, setPhone] = useState("+998");
   const [comment, setComment] = useState("");
   const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
   const [ticket, setTicket] = useState<Ticket | null>(null);
   const chosen = tables.find((item) => item.id === table);
 
@@ -55,7 +57,7 @@ export function Booking({ phone: barPhone }: { phone: string }) {
     return () => window.removeEventListener(BOOK_EVENT, prefill);
   }, []);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (table === null) return setError("Выберите столик на схеме зала.");
     if (!isFullPhone(phone)) {
@@ -63,6 +65,14 @@ export function Booking({ phone: barPhone }: { phone: string }) {
     }
     const data = new FormData(event.currentTarget);
     setError("");
+    setSending(true);
+    const problem = await sendRequest({
+      ...Object.fromEntries(data),
+      kind: "BOOKING",
+      table,
+    });
+    setSending(false);
+    if (problem) return setError(problem);
     setTicket({
       name: String(data.get("name")),
       date: String(data.get("date")),
@@ -128,15 +138,15 @@ export function Booking({ phone: barPhone }: { phone: string }) {
                   />
                 </svg>
                 <h3 className="mt-5 text-3xl text-velvet">
-                  {ticket.name}, остался звонок
+                  {ticket.name}, заявка принята
                 </h3>
                 <p className="mt-3 text-lg">
                   {dateLabel.format(new Date(ticket.date))} в {ticket.time},
                   стол {ticket.table}, гостей: {ticket.guests}
                 </p>
                 <p className="mt-5 border-t border-dashed border-night/40 pt-5">
-                  Онлайн-отправка ещё не подключена. Чтобы стол закрепили за
-                  вами, позвоните и назовите эти данные:
+                  Мы перезвоним и подтвердим бронь. Если планы изменятся,
+                  позвоните нам:
                 </p>
                 <a
                   href={`tel:${barPhone}`}
@@ -149,7 +159,7 @@ export function Booking({ phone: barPhone }: { phone: string }) {
                   onClick={() => setTicket(null)}
                   className="mt-4 block w-full font-semibold underline"
                 >
-                  Изменить бронь
+                  Новая бронь
                 </button>
               </motion.div>
             ) : (
@@ -230,9 +240,10 @@ export function Booking({ phone: barPhone }: { phone: string }) {
                 </label>
                 <button
                   type="submit"
-                  className="col-span-2 rounded-full bg-brass px-8 py-3 font-semibold text-night"
+                  disabled={sending}
+                  className="col-span-2 rounded-full bg-brass px-8 py-3 font-semibold text-night disabled:opacity-60"
                 >
-                  Забронировать
+                  {sending ? "Отправляем…" : "Забронировать"}
                 </button>
                 <p role="alert" className="col-span-2 min-h-6 text-brass">
                   {error}

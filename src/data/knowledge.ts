@@ -103,7 +103,7 @@ export const knowledge: Knowledge[] = [
     ],
     tags: ["бронь", "столик"],
     answer:
-      "Выберите стол и время в разделе «Бронь» на сайте, а затем подтвердите по телефону +998 90 123-45-67.",
+      "Отправьте заявку в разделе «Бронь» на сайте — мы перезвоним и подтвердим. Или позвоните: +998 90 123-45-67.",
   },
   {
     category: "booking",
@@ -321,7 +321,7 @@ export const knowledge: Knowledge[] = [
     keywords: ["band qilish", "stol band", "joy band", "bron"],
     tags: ["stol"],
     answer:
-      "Saytdagi bron bo‘limida stolni tanlang va +998 90 123-45-67 raqamiga qo‘ng‘iroq qilib tasdiqlang.",
+      "Saytdagi bron bo‘limida ariza qoldiring, biz qo‘ng‘iroq qilib tasdiqlaymiz. Telefon: +998 90 123-45-67.",
   },
   {
     category: "menu",

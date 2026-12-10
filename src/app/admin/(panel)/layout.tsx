@@ -6,6 +6,7 @@ import { logout } from "../auth-actions";
 
 const links = [
   { href: "/admin", label: "Обзор" },
+  { href: "/admin/feedback", label: "Заявки" },
   { href: "/admin/content", label: "Контент" },
   { href: "/admin/knowledge-base", label: "База знаний" },
   { href: "/admin/messages", label: "Сообщения" },
