@@ -7,7 +7,14 @@ const letters = Array.from("Nocturne");
 
 export function Hero() {
   return (
-    <section className="flex min-h-svh flex-col justify-center overflow-hidden pt-24 pb-12">
+    <section className="relative isolate flex min-h-svh flex-col justify-center overflow-hidden pt-24 pb-12">
+      <motion.div
+        aria-hidden="true"
+        className="absolute -top-[12vmin] -right-[18vmin] -z-10 size-[75vmin] rounded-full bg-flame"
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ type: "spring", damping: 18, stiffness: 70 }}
+      />
       <div className="mx-auto w-full max-w-6xl px-5">
         <h1
           aria-label="Nocturne"

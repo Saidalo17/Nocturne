@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-night: #141a4a;
-  --color-stage: #1f2866;
-  --color-brass: #e5ab3c;
-  --color-paper: #f3ead8;
-  --color-haze: #b3b9e0;
-  --color-velvet: #7d2440;
+  --color-night: #1233b0;
+  --color-stage: #0b1f78;
+  --color-brass: #ffc42e;
+  --color-paper: #fff5df;
+  --color-haze: #dbe2ff;
+  --color-velvet: #a9142f;
+  --color-flame: #e8412c;
   --font-display: var(--font-yeseva), serif;
   --font-body: var(--font-golos), sans-serif;
 }
@@ -19,6 +20,18 @@ body {
   background: var(--color-night);
   color: var(--color-paper);
   font-family: var(--font-body);
+}
+
+/* Плёночное зерно поверх всей страницы, как на печатной обложке пластинки. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 h1,
@@ -37,7 +50,7 @@ h3 {
   width: 100%;
   border-radius: 0.5rem;
   border: 1px solid rgb(243 234 216 / 0.35);
-  background: rgb(20 26 74 / 0.55);
+  background: rgb(18 51 176 / 0.45);
   padding: 0.75rem 1rem;
   color: var(--color-paper);
 }
