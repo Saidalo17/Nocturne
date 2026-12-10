@@ -39,3 +39,12 @@
 Проверено на `npx prisma dev`. Осталось: проект в Neon (нужен вход
 `neonctl auth`), затем `.env` с `DATABASE_URL` и `DIRECT_URL`,
 `npm run db:migrate`, `npm run db:seed`.
+
+## Этап 4: админка
+
+Готово: `/admin/login` (пароль `ADMIN_PASSWORD`), `/admin/content`,
+`/admin/knowledge-base` с проверкой поиска. Поиск: `src/lib/kb/`.
+Проверено на локальной базе `npx prisma dev`.
+
+Дальше этап 5: `/api/chat` поверх `src/lib/kb/search.ts`, small talk в сиде,
+Gemini и Groq (нужны ключи), сообщения гостей и аналитика в админке.
