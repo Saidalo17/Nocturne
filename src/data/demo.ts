@@ -1,6 +1,6 @@
 // Демонстрационный контент. На этапе 3 переедет в базу данных.
 
-export type MenuSectionId = "kitchen" | "bar" | "dessert";
+export type MenuSectionId = "kitchen" | "bar" | "wine" | "dessert";
 
 export type MenuItem = {
   name: string;
@@ -13,6 +13,7 @@ export type MenuItem = {
 export const menuSections: { id: MenuSectionId; title: string }[] = [
   { id: "kitchen", title: "Кухня" },
   { id: "bar", title: "Бар" },
+  { id: "wine", title: "Вино" },
   { id: "dessert", title: "Десерты" },
 ];
 
@@ -86,6 +87,83 @@ export const menuItems: MenuItem[] = [
     image: "/menu/tart.jpg",
     description: "Морская соль, сливки",
     priceSum: 58000,
+  },
+  {
+    section: "kitchen",
+    name: "Стейк рибай",
+    image: "/menu/steak.jpg",
+    description: "Спаржа, морковь, перечный соус",
+    priceSum: 245000,
+  },
+  {
+    section: "kitchen",
+    name: "Паста с креветками",
+    image: "/menu/pasta.jpg",
+    description: "Томаты черри, чеснок, петрушка",
+    priceSum: 125000,
+  },
+  {
+    section: "kitchen",
+    name: "Салат с бурратой",
+    image: "/menu/burrata.jpg",
+    description: "Спелые томаты, базилик, оливковое масло",
+    priceSum: 92000,
+  },
+  {
+    section: "kitchen",
+    name: "Брускетта с томатами",
+    image: "/menu/bruschetta.jpg",
+    description: "Хлеб на закваске, моцарелла, базилик",
+    priceSum: 62000,
+  },
+  {
+    section: "wine",
+    name: "Каберне Совиньон",
+    image: "/menu/cabernet.jpg",
+    description: "Красное сухое, бокал 150 мл",
+    priceSum: 85000,
+  },
+  {
+    section: "wine",
+    name: "Пино Нуар",
+    image: "/menu/pinot-noir.jpg",
+    description: "Красное сухое, бокал 150 мл",
+    priceSum: 95000,
+  },
+  {
+    section: "wine",
+    name: "Шардоне",
+    image: "/menu/chardonnay.jpg",
+    description: "Белое сухое, бокал 150 мл",
+    priceSum: 80000,
+  },
+  {
+    section: "wine",
+    name: "Розе",
+    image: "/menu/rose-wine.jpg",
+    description: "Розовое сухое, бокал 150 мл",
+    priceSum: 75000,
+  },
+  {
+    section: "wine",
+    name: "Просекко",
+    image: "/menu/prosecco.jpg",
+    description: "Игристое брют, бокал 125 мл",
+    priceSum: 78000,
+  },
+  {
+    section: "dessert",
+    name: "Тирамису",
+    image: "/menu/tiramisu.jpg",
+    description: "Маскарпоне, эспрессо, какао",
+    priceSum: 60000,
+  },
+  {
+    section: "dessert",
+    name: "Крем-брюле",
+    image: "/menu/creme-brulee.jpg",
+    description: "Ваниль, малина, мята",
+    priceSum: 55000,
   },
 ];
 

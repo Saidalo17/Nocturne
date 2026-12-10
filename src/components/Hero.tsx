@@ -7,7 +7,7 @@ const letters = Array.from("Nocturne");
 
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-svh flex-col justify-center overflow-hidden pt-24 pb-12">
+    <section className="relative isolate flex flex-col overflow-hidden pt-8 pb-20">
       <motion.div
         aria-hidden="true"
         className="absolute -top-[12vmin] -right-[18vmin] -z-10 size-[75vmin] rounded-full bg-velvet"

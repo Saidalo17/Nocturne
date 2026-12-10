@@ -7,7 +7,7 @@ export function MenuTeaser() {
   return (
     <section id="menu" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
       <h2 className="text-5xl md:text-6xl">Меню</h2>
-      <div className="mt-10 grid gap-12 md:grid-cols-3">
+      <div className="mt-10 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
         {menuSections.map((section) => (
           <div key={section.id}>
             <h3 className="text-3xl text-brass">{section.title}</h3>
