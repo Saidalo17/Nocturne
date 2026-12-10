@@ -1,11 +1,13 @@
 // Переносит демо-контент в пустую базу. Существующие записи не трогает,
 // чтобы повторный запуск не затёр правки из админки.
-import "dotenv/config";
+import { config } from "dotenv";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { contacts, events, faq, menuItems, texts } from "../src/data/demo";
 import { smallTalk } from "../src/data/small-talk";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { normalize } from "../src/lib/kb/text";
+
+config({ path: [".env.local", ".env"], quiet: true });
 
 const db = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),

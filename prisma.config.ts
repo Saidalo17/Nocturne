@@ -1,5 +1,8 @@
-import "dotenv/config";
+import { config } from "dotenv";
 import { defineConfig } from "prisma/config";
+
+// Те же файлы, что читает Next.js: .env.local главнее .env.
+config({ path: [".env.local", ".env"], quiet: true });
 
 // Для миграций Neon нужен прямой адрес (без пула соединений).
 const url =
