@@ -265,7 +265,6 @@ export function mountPiano(container: HTMLElement): () => void {
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
-  let tilt = 0;
 
   function keyUnder(event: PointerEvent): Key | undefined {
     const box = renderer.domElement.getBoundingClientRect();
@@ -290,7 +289,6 @@ export function mountPiano(container: HTMLElement): () => void {
 
   function handleMove(event: PointerEvent) {
     renderer.domElement.style.cursor = keyUnder(event) ? "pointer" : "default";
-    tilt = pointer.x;
   }
 
   renderer.domElement.addEventListener("pointerdown", handleDown);
@@ -305,9 +303,8 @@ export function mountPiano(container: HTMLElement): () => void {
   resize.observe(container);
 
   let progress = reduced ? 1 : 0;
-  let turn = 0;
 
-  function frame(time: number) {
+  function frame() {
     const box = container.getBoundingClientRect();
     // 0 — блок только показался снизу, 1 — он в центре экрана.
     const target = reduced
@@ -340,9 +337,6 @@ export function mountPiano(container: HTMLElement): () => void {
       }
     }
 
-    const sway = reduced ? 0 : Math.sin(time / 3500) * 0.06;
-    turn += (tilt * 0.18 - turn) * 0.05;
-    piano.rotation.y = 0.75 - progress * 0.35 + sway + turn;
     renderer.render(scene, camera);
   }
 
