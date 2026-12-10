@@ -33,6 +33,16 @@ test("ссылка с ?lang= открывает нужный язык", async ({
   ).toBeAttached();
 });
 
+test("мини-приложение показывает весь сайт и открывает бронь", async ({
+  page,
+}) => {
+  await page.goto("/tg?to=booking");
+  for (const id of ["about", "events", "menu", "atmosphere", "address"]) {
+    await expect(page.locator(`#${id}`)).toBeAttached();
+  }
+  await expect(page.locator("#booking")).toBeInViewport();
+});
+
 test("в футере есть переход в Telegram-бота", async ({ page }) => {
   await page.goto("/");
   await expect(

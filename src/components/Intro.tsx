@@ -8,7 +8,10 @@ const KEY = "nocturne:entered";
 const lines = ["The night is young.", "The jazz is alive."];
 
 const subscribe = () => () => {};
-const wasEntered = () => sessionStorage.getItem(KEY) === "1";
+// Заставка не нужна, если гостя ведут сразу к разделу (?to= из бота).
+const wasEntered = () =>
+  sessionStorage.getItem(KEY) === "1" ||
+  new URLSearchParams(window.location.search).has("to");
 
 /**
  * Заставка при первом заходе: фраза на чёрном, затем сквозь неё проступает

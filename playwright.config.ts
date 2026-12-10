@@ -21,6 +21,7 @@ export default defineConfig({
     timeout: 300_000,
     reuseExistingServer: false,
     env: {
+      E2E: "1",
       DATABASE_URL: database,
       DIRECT_URL: database,
       ADMIN_PASSWORD: testPassword,

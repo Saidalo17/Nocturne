@@ -10,6 +10,10 @@ export function TelegramInit() {
       onReady={() => {
         window.Telegram?.WebApp.ready();
         window.Telegram?.WebApp.expand();
+        // Кнопка бота «Забронировать» открывает сразу нужный раздел. Якорь в
+        // адресе не годится: после # Telegram передаёт свои данные.
+        const to = new URLSearchParams(window.location.search).get("to");
+        if (to) document.getElementById(to)?.scrollIntoView();
       }}
     />
   );

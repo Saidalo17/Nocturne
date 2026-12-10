@@ -128,7 +128,7 @@ async function showSection(
         [
           {
             text: words.bookingButton,
-            web_app: { url: `${site}/tg?lang=${locale}#booking` },
+            web_app: { url: `${site}/tg?lang=${locale}&to=booking` },
           },
         ],
       ],

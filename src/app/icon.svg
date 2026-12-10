@@ -9,10 +9,18 @@
       <circle cx="240" cy="262" r="150" fill="#fff"/>
       <circle cx="304" cy="224" r="136" fill="#000"/>
     </mask>
+    <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe1d6"/>
+      <stop offset="1" stop-color="#ff6a48"/>
+    </linearGradient>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1500" height="1300">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ff6a48"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="13" flood-color="#ff6a48" flood-opacity="0.75"/>
+    </filter>
   </defs>
   <circle cx="256" cy="256" r="256" fill="#100d0d"/>
   <g transform="translate(256 256) scale(1.28) translate(-262 -262)"><rect x="60" y="80" width="360" height="360" fill="url(#gold)" mask="url(#moon)"/>
-  <g fill="url(#gold)">
+  <g fill="url(#tube)" filter="url(#glow)">
     <ellipse cx="270" cy="304" rx="40" ry="29" transform="rotate(-22 270 304)"/>
     <path d="M296 296V138h13c6 34 62 42 62 98 0 17-5 30-13 41 5-42-17-62-49-69v88z"/>
     <path d="M384 132l6 17 17 6-17 6-6 17-6-17-17-6 17-6z"/>
