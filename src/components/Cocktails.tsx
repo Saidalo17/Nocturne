@@ -21,10 +21,7 @@ export function Cocktails() {
           lead="Названы в честь джазовых стандартов."
         />
         <div className="mt-12 grid items-center gap-10 md:grid-cols-2">
-          <div
-            data-explore
-            className="relative aspect-square overflow-hidden rounded-full border-2 border-brass/70"
-          >
+          <div className="relative aspect-square overflow-hidden rounded-full border-2 border-brass/70">
             <AnimatePresence initial={false}>
               <motion.div
                 key={drink.name}

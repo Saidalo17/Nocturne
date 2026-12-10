@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Golos_Text, Yeseva_One } from "next/font/google";
 import type { ReactNode } from "react";
 import { Backdrop } from "@/components/Backdrop";
-import { Cursor } from "@/components/Cursor";
 import "./globals.css";
 
 const display = Yeseva_One({
@@ -32,7 +31,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="antialiased">
         <Backdrop />
         {children}
-        <Cursor />
       </body>
     </html>
   );

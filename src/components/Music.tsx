@@ -23,7 +23,6 @@ export function Music() {
           {instruments.map((item, index) => (
             <motion.li
               key={item.name}
-              data-explore
               className="group relative aspect-3/4 overflow-hidden rounded-xl"
               initial={{ opacity: 0, y: 48 }}
               whileInView={{ opacity: 1, y: 0 }}

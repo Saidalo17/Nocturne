@@ -35,7 +35,6 @@ export function Atmosphere() {
             >
               <button
                 type="button"
-                data-explore
                 onClick={() => open(photo)}
                 aria-label={`Открыть фото: ${photo.caption}`}
                 className="group relative block size-full overflow-hidden rounded-lg"

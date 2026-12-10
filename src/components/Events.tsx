@@ -14,10 +14,7 @@ export function Events() {
             const { date, time } = formatEventDate(event.startsAt);
             return (
               <li key={event.startsAt} className="flex flex-col">
-                <div
-                  data-explore
-                  className="group relative aspect-4/5 overflow-hidden rounded-t-full border border-brass/60"
-                >
+                <div className="group relative aspect-4/5 overflow-hidden rounded-t-full border border-brass/60">
                   <Image
                     src={event.image}
                     alt={event.title}
