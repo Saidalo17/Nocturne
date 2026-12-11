@@ -2,6 +2,7 @@
 import { cache } from "react";
 import * as demo from "@/data/demo";
 import type { BarEvent, MenuItem, MenuSectionId } from "@/data/demo";
+import { menuExtras } from "@/data/menu-extras";
 import { menuInfo } from "@/data/menu-info";
 import { getDb } from "./db";
 import { sections, type SectionKey, type SectionRow } from "./sections";
@@ -9,7 +10,11 @@ import { sections, type SectionKey, type SectionRow } from "./sections";
 export const getMenuItems = cache(async (): Promise<MenuItem[]> => {
   const db = getDb();
   if (!db) {
-    return demo.menuItems.map((item) => ({ ...item, ...menuInfo[item.name] }));
+    return demo.menuItems.map((item) => ({
+      ...item,
+      ...menuInfo[item.name],
+      ...menuExtras[item.name],
+    }));
   }
   const rows = await db.menuItem.findMany({
     where: { isVisible: true },
@@ -21,6 +26,10 @@ export const getMenuItems = cache(async (): Promise<MenuItem[]> => {
     priceSum: row.priceSum,
     composition: row.composition,
     allergens: row.allergens,
+    portion: row.portion,
+    tags: row.tags,
+    pairing: row.pairing,
+    isAvailable: row.isAvailable,
     section: row.section as MenuSectionId,
     image: row.image,
   }));

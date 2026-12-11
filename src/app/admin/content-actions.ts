@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { menuSections } from "@/data/demo";
+import { tagNames } from "@/data/menu-extras";
 import { allergenNames } from "@/data/menu-info";
 import { requireAdmin } from "@/lib/auth";
 import { getDb } from "@/lib/db";
@@ -69,6 +70,17 @@ export async function saveMenuItem(
         .getAll("allergens")
         .map(String)
         .filter((id) => id in allergenNames),
+      portion: String(data.get("portion") ?? "")
+        .trim()
+        .slice(0, 30),
+      pairing: String(data.get("pairing") ?? "")
+        .trim()
+        .slice(0, 80),
+      tags: data
+        .getAll("tags")
+        .map(String)
+        .filter((tag) => tag in tagNames),
+      isAvailable: data.get("isAvailable") === "on",
       image: await image(data),
       isVisible: data.get("isVisible") === "on",
     };

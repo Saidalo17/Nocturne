@@ -21,7 +21,29 @@ const wine: Info = [
   "Grape wine",
 ];
 
+const stillZero: Info = [
+  "sulphites",
+  "Виноградное вино, из которого убрали алкоголь (остаётся не больше 0,5%)",
+  "Alkogoli chiqarilgan uzum vinosi (0,5% dan oshmaydi)",
+  "Grape wine with the alcohol removed (no more than 0.5% left)",
+];
+
+const sparklingZero: Info = [
+  "sulphites",
+  "Игристое виноградное вино без алкоголя (не больше 0,5%)",
+  "Alkogolsiz gazli uzum vinosi (0,5% dan oshmaydi)",
+  "Alcohol-free sparkling grape wine (no more than 0.5%)",
+];
+
 const items: Record<string, Info> = {
+  "French Bloom Le Blanc": sparklingZero,
+  "Noughty Sparkling Chardonnay": sparklingZero,
+  "Freixenet 0.0 Sparkling Rosé": sparklingZero,
+  "Pierre Zéro Sparkling Muscat": sparklingZero,
+  "Lussory Premium Tempranillo": stillZero,
+  "Ariel Cabernet Sauvignon": stillZero,
+  "McGuigan Zero Sauvignon Blanc": stillZero,
+  "Lautus Rosé": stillZero,
   "Тартар из говядины": [
     "gluten milk eggs mustard",
     "Говяжья вырезка, каперсы, лук-шалот, горчица, яичный желток, хлеб, сливочное масло",

@@ -399,6 +399,27 @@ a.bg-brass {
   }
 }
 
+/* Пока открыто окно с блюдом, страница под ним не прокручивается. */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Печать страницы меню: остаётся только текстовое меню на белом листе. */
+@media print {
+  body:has(.print-menu) {
+    background: white;
+    color: black;
+  }
+
+  body:has(.print-menu)::after {
+    display: none;
+  }
+
+  body:has(.print-menu) *:not(:has(.print-menu), .print-menu, .print-menu *) {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glow,
   .smoke,

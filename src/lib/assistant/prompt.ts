@@ -18,13 +18,15 @@ const replyIn: Record<Lang, string> = {
 
 /** Инструкция для AI вместе с актуальными данными заведения. */
 export async function buildPrompt(language: Lang): Promise<string> {
-  const [contacts, events, faq, menu, privateEvents] = await Promise.all([
-    getContacts(),
-    getEvents(),
-    getFaq(),
-    getMenuItems(),
-    getSection("private"),
-  ]);
+  const [contacts, events, faq, menu, privateEvents, [happyHour]] =
+    await Promise.all([
+      getContacts(),
+      getEvents(),
+      getFaq(),
+      getMenuItems(),
+      getSection("private"),
+      getSection("happyhour"),
+    ]);
   const lines = [
     "Ты ассистент джаз-бара и ресторана Nocturne в Ташкенте.",
     `Отвечай на языке сообщения гостя (скорее всего ${replyIn[language]}), тепло и коротко: не больше трёх предложений, без разметки.`,
@@ -40,10 +42,15 @@ export async function buildPrompt(language: Lang): Promise<string> {
       const allergens = item.allergens
         ?.map((id) => allergenNames[id] ?? id)
         .join(", ");
-      return `- ${item.name} (${item.composition || item.description}${
+      const soldOut = item.isAvailable === false ? " [временно нет]" : "";
+      return `- ${item.name}${soldOut} (${item.composition || item.description}${
         allergens ? `; аллергены: ${allergens}` : ""
       }): ${formatSum(item.priceSum)}`;
     }),
+    "",
+    happyHour?.enabled
+      ? `Happy Hour каждый день с ${happyHour.from} до ${happyHour.to}: ${happyHour.text}.`
+      : "",
     "",
     "Частные вечера:",
     ...privateEvents.map(

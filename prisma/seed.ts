@@ -5,7 +5,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { contacts, events, faq, menuItems, texts } from "../src/data/demo";
 import { knowledge, knowledgeCategories } from "../src/data/knowledge";
 import { knowledgeIntl } from "../src/data/knowledge-intl";
-import { menuInfo } from "../src/data/menu-info";
+import { syncMenu } from "./sync-menu";
 import { smallTalk } from "../src/data/small-talk";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { normalize } from "../src/lib/kb/text";
@@ -107,13 +107,7 @@ async function main() {
       data: menuItems.map((item, position) => ({ ...item, position })),
     });
   }
-  // Состав и аллергены дописываются только туда, где их ещё никто не заполнил.
-  for (const [name, info] of Object.entries(menuInfo)) {
-    await db.menuItem.updateMany({
-      where: { name, composition: "", allergens: { isEmpty: true } },
-      data: info,
-    });
-  }
+  await syncMenu(db);
   if ((await db.event.count()) === 0) {
     await db.event.createMany({
       data: events.map((event) => ({

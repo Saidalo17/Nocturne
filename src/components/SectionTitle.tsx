@@ -39,7 +39,7 @@ export function SectionTitle({ title, lead }: Props) {
         ))}
       </svg>
       <motion.h2
-        className="text-5xl md:text-6xl"
+        className="text-[clamp(1.8rem,9vw,3rem)] md:text-6xl"
         variants={{
           hidden: { opacity: 0, y: 28 },
           visible: { opacity: 1, y: 0 },

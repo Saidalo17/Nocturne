@@ -35,6 +35,17 @@ const description: SectionField = {
 };
 
 export const sections = {
+  happyhour: {
+    title: "Happy Hour в меню",
+    hint: "Время пишите в виде 18:00. Снимите галочку, чтобы убрать предложение.",
+    fields: [
+      { path: "enabled", label: "Показывать на сайте", kind: "check" },
+      { path: "from", label: "С какого времени" },
+      { path: "to", label: "До какого времени" },
+      { path: "text", label: "Что предлагаем" },
+    ],
+    defaults: demo.happyHour,
+  },
   weekly: {
     title: "Программа по дням недели",
     hint: "Показывается в блоке «Сегодня», если на этот день нет концерта в афише.",

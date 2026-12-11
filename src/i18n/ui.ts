@@ -262,6 +262,95 @@ export const ui: Record<string, [string, string]> = {
   Разделы: ["Bo‘limlar", "Sections"],
   Написать: ["Yozish", "Write"],
   занят: ["band", "taken"],
+  "Органическое игристое из Шардоне, Франция": [
+    "Shardonedan organik gazli vino, Fransiya",
+    "Organic sparkling Chardonnay, France",
+  ],
+  "Сухое игристое: зелёное яблоко и цитрус": [
+    "Quruq gazli vino: yashil olma va sitrus",
+    "Dry sparkling: green apple and citrus",
+  ],
+  "Розовое игристое из Испании с красными ягодами": [
+    "Ispaniyaning qizil rezavorli pushti gazli vinosi",
+    "Spanish sparkling rosé with red berries",
+  ],
+  "Мягкое сладкое игристое: персик и цветы": [
+    "Yumshoq shirin gazli vino: shaftoli va gullar",
+    "Soft sweet sparkling: peach and blossom",
+  ],
+  "Красное из Темпранильо, Испания: спелая вишня": [
+    "Tempranilyodan qizil vino, Ispaniya: pishgan gilos",
+    "Red Tempranillo from Spain: ripe cherry",
+  ],
+  "Красное из Каберне с нотами дуба и смородины": [
+    "Eman va qorag‘at ifori bor Kaberne qizil vinosi",
+    "Red Cabernet with oak and blackcurrant",
+  ],
+  "Белое из Австралии: лайм и маракуйя": [
+    "Avstraliyaning oq vinosi: laym va marakuyya",
+    "Australian white: lime and passion fruit",
+  ],
+  "Розовое из Южной Африки: клубника и арбуз": [
+    "Janubiy Afrikaning pushti vinosi: qulupnay va tarvuz",
+    "South African rosé: strawberry and watermelon",
+  ],
+  "Безалкогольное игристое": [
+    "Alkogolsiz gazli vino",
+    "Alcohol-free sparkling",
+  ],
+  "Пузырьки шампанского без алкоголя.": [
+    "Shampan pufakchalari, alkogolsiz.",
+    "Champagne bubbles, no alcohol.",
+  ],
+  "Безалкогольное вино": ["Alkogolsiz vino", "Alcohol-free wine"],
+  "Всё от вина, кроме градуса.": [
+    "Vinoning hamma narsasi, darajasidan tashqari.",
+    "Everything about wine except the proof.",
+  ],
+  Сезонное: ["Mavsumiy", "Seasonal"],
+  Хит: ["Xit", "Best seller"],
+  Подробнее: ["Batafsil", "Details"],
+  "Временно нет": ["Vaqtincha yo‘q", "Temporarily unavailable"],
+  Порция: ["Porsiya", "Serving"],
+  "Шеф советует к этому": [
+    "Oshpaz bunga tavsiya qiladi",
+    "The chef pairs it with",
+  ],
+  "Поиск по меню": ["Menyudan qidirish", "Search the menu"],
+  "Название, ингредиент или раздел": [
+    "Nomi, masalliq yoki bo‘lim",
+    "Name, ingredient or section",
+  ],
+  "Фильтры меню": ["Menyu filtrlari", "Menu filters"],
+  "Всё меню": ["Butun menyu", "Everything"],
+  "Ничего не нашлось. Попробуйте другое слово.": [
+    "Hech narsa topilmadi. Boshqa so‘z bilan urinib ko‘ring.",
+    "Nothing found. Try another word.",
+  ],
+  "Найдено позиций: {count}": ["Topildi: {count}", "Items found: {count}"],
+  "Сейчас действует": ["Hozir amal qilmoqda", "On right now"],
+  "Каждый день с {from} до {to}": [
+    "Har kuni {from} dan {to} gacha",
+    "Every day from {from} to {to}",
+  ],
+  "Второй лимонад или коктейль в подарок": [
+    "Ikkinchi limonad yoki kokteyl sovg‘a",
+    "A second lemonade or cocktail on the house",
+  ],
+  "Меню с собой": ["Menyu o‘zingiz bilan", "Take the menu with you"],
+  "Наведите камеру телефона на код, чтобы открыть меню.": [
+    "Menyuni ochish uchun telefon kamerasini kodga qarating.",
+    "Point your phone camera at the code to open the menu.",
+  ],
+  "QR-код меню": ["Menyu QR-kodi", "Menu QR code"],
+  "Скачать меню в PDF": ["Menyuni PDF yuklab olish", "Download menu as PDF"],
+  "Скачать QR-код": ["QR-kodni yuklab olish", "Download QR code"],
+  "В окне печати выберите «Сохранить как PDF».": [
+    "Chop etish oynasida «PDF sifatida saqlash»ni tanlang.",
+    "In the print window choose “Save as PDF”.",
+  ],
+  г: ["g", "g"],
+  мл: ["ml", "ml"],
   "у окна": ["deraza yonida", "by the window"],
   "у бара": ["bar yonida", "by the bar"],
   "Квинтет на сцене": ["Sahnada kvintet", "The quintet on stage"],

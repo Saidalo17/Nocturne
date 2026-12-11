@@ -1,7 +1,14 @@
 // Демонстрационный контент. На этапе 3 переедет в базу данных.
 
 export type MenuSectionId =
-  "kitchen" | "bar" | "wine" | "shots" | "lemonade" | "dessert";
+  | "kitchen"
+  | "bar"
+  | "wine"
+  | "sparkling-zero"
+  | "wine-zero"
+  | "shots"
+  | "lemonade"
+  | "dessert";
 
 export type MenuItem = {
   name: string;
@@ -11,6 +18,11 @@ export type MenuItem = {
   image: string;
   composition?: string;
   allergens?: string[];
+  portion?: string;
+  tags?: string[];
+  /** Название напитка, который шеф советует к блюду. */
+  pairing?: string;
+  isAvailable?: boolean;
 };
 
 export const menuSections: {
@@ -21,6 +33,16 @@ export const menuSections: {
   { id: "kitchen", title: "Кухня", lead: "Ужин, который не мешает слушать." },
   { id: "bar", title: "Бар", lead: "Коктейли с именами джазовых стандартов." },
   { id: "wine", title: "Вино", lead: "Бокалами, чтобы попробовать разное." },
+  {
+    id: "sparkling-zero",
+    title: "Безалкогольное игристое",
+    lead: "Пузырьки шампанского без алкоголя.",
+  },
+  {
+    id: "wine-zero",
+    title: "Безалкогольное вино",
+    lead: "Всё от вина, кроме градуса.",
+  },
   { id: "shots", title: "Шоты", lead: "Для тостов между отделениями." },
   { id: "lemonade", title: "Лимонады", lead: "Холодные и без алкоголя." },
   { id: "dessert", title: "Десерты", lead: "На бис." },
@@ -229,6 +251,62 @@ export const menuItems: MenuItem[] = [
     image: "/menu/lemonade-mango.jpg",
     description: "Манго, лайм, колотый лёд, 400 мл",
     priceSum: 48000,
+  },
+  {
+    section: "sparkling-zero",
+    name: "French Bloom Le Blanc",
+    image: "/menu/noir/french-bloom.webp",
+    description: "Органическое игристое из Шардоне, Франция",
+    priceSum: 120000,
+  },
+  {
+    section: "sparkling-zero",
+    name: "Noughty Sparkling Chardonnay",
+    image: "/menu/noir/noughty.webp",
+    description: "Сухое игристое: зелёное яблоко и цитрус",
+    priceSum: 85000,
+  },
+  {
+    section: "sparkling-zero",
+    name: "Freixenet 0.0 Sparkling Rosé",
+    image: "/menu/noir/freixenet.webp",
+    description: "Розовое игристое из Испании с красными ягодами",
+    priceSum: 70000,
+  },
+  {
+    section: "sparkling-zero",
+    name: "Pierre Zéro Sparkling Muscat",
+    image: "/menu/noir/pierre-zero.webp",
+    description: "Мягкое сладкое игристое: персик и цветы",
+    priceSum: 65000,
+  },
+  {
+    section: "wine-zero",
+    name: "Lussory Premium Tempranillo",
+    image: "/menu/noir/lussory.webp",
+    description: "Красное из Темпранильо, Испания: спелая вишня",
+    priceSum: 75000,
+  },
+  {
+    section: "wine-zero",
+    name: "Ariel Cabernet Sauvignon",
+    image: "/menu/noir/ariel.webp",
+    description: "Красное из Каберне с нотами дуба и смородины",
+    priceSum: 80000,
+  },
+  {
+    section: "wine-zero",
+    name: "McGuigan Zero Sauvignon Blanc",
+    image: "/menu/noir/mcguigan.webp",
+    description: "Белое из Австралии: лайм и маракуйя",
+    priceSum: 60000,
+  },
+  {
+    section: "wine-zero",
+    name: "Lautus Rosé",
+    image: "/menu/noir/lautus.webp",
+    description: "Розовое из Южной Африки: клубника и арбуз",
+    priceSum: 78000,
   },
 ];
 
@@ -524,3 +602,13 @@ export const texts = {
 };
 
 export const BOT_URL = "https://t.me/NocturneJazzBar_bot";
+
+/** Предложение по времени на странице меню. */
+export const happyHour = [
+  {
+    enabled: true,
+    from: "18:00",
+    to: "20:00",
+    text: "Второй лимонад или коктейль в подарок",
+  },
+];

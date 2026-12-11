@@ -57,6 +57,10 @@ model MenuItem {
   priceSum    Int
   composition String   @default("")
   allergens   String[] @default([])
+  portion     String   @default("")
+  tags        String[] @default([])
+  pairing     String   @default("")
+  isAvailable Boolean  @default(true)
   section     String
   image       String
   position    Int     @default(0)
