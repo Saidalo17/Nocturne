@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Backdrop } from "@/components/Backdrop";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
+import "./backdrop.css";
 
 const display = Yeseva_One({
   weight: "400",

@@ -11,7 +11,7 @@ export async function Events() {
   const events = await getEvents();
 
   return (
-    <section id="events" className="deco scroll-mt-16 bg-velvet/85 py-24">
+    <section id="events" className="deco scroll-mt-16 bg-velvet/55 py-24">
       <div className="mx-auto max-w-6xl px-5">
         <SectionTitle
           title={t("Афиша")}

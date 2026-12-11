@@ -20,7 +20,7 @@ export function Music({ instruments, jazzStyles }: Props) {
   const style = jazzStyles[active] ?? jazzStyles[0];
 
   return (
-    <section id="music" className="scroll-mt-16 bg-night/60 pt-24 pb-12">
+    <section id="music" className="scroll-mt-16 bg-night/35 pt-24 pb-12">
       <div className="mx-auto max-w-6xl px-5">
         <SectionTitle
           title={t("Наш джаз")}

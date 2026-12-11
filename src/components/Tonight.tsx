@@ -32,7 +32,7 @@ export function Tonight({ events, weekly }: Props) {
     <section
       id="tonight"
       aria-labelledby="tonight-title"
-      className="bg-stage/90"
+      className="bg-stage/70"
     >
       <div aria-hidden="true" className="bulbs" />
       <div className="mx-auto flex min-h-40 max-w-6xl flex-col gap-5 px-5 py-8 md:flex-row md:items-center md:justify-between">

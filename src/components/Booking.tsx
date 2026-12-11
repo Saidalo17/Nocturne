@@ -107,7 +107,7 @@ export function Booking({ phone: barPhone, visit }: Props) {
   }
 
   return (
-    <section id="booking" className="deco scroll-mt-16 bg-stage/80 py-24">
+    <section id="booking" className="deco scroll-mt-16 bg-stage/60 py-24">
       <div className="mx-auto max-w-6xl px-5">
         <SectionTitle
           title={t("Бронь столика")}

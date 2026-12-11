@@ -19,7 +19,7 @@ export function Atmosphere({ gallery }: { gallery: typeof defaultGallery }) {
   }
 
   return (
-    <section id="atmosphere" className="scroll-mt-16 bg-night/70 py-24">
+    <section id="atmosphere" className="scroll-mt-16 bg-night/40 py-24">
       <div className="mx-auto max-w-6xl px-5">
         <SectionTitle
           title={t("Атмосфера")}

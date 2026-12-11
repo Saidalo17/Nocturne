@@ -17,7 +17,7 @@ export function JazzRadio({ playlist }: { playlist: typeof defaultPlaylist }) {
   const playing = useRadio();
 
   return (
-    <section id="radio" className="deco scroll-mt-16 bg-stage/85 py-24">
+    <section id="radio" className="deco scroll-mt-16 bg-stage/60 py-24">
       <div className="mx-auto grid max-w-6xl gap-14 px-5 md:grid-cols-2">
         <div>
           <SectionTitle

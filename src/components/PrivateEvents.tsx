@@ -8,7 +8,7 @@ export async function PrivateEvents() {
   const { locale, t } = getI18n();
   const privateEvents = await getSection("private");
   return (
-    <section id="private" className="deco scroll-mt-16 bg-velvet/85 py-24">
+    <section id="private" className="deco scroll-mt-16 bg-velvet/55 py-24">
       <div className="mx-auto max-w-6xl px-5">
         <SectionTitle
           title={t("Частные вечера")}

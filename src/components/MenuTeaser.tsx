@@ -11,7 +11,7 @@ export async function MenuTeaser() {
   const menuItems = await getMenuItems();
 
   return (
-    <section id="menu" className="deco scroll-mt-16 bg-stage/80 py-24">
+    <section id="menu" className="deco scroll-mt-16 bg-stage/55 py-24">
       <div className="mx-auto max-w-6xl px-5">
         <SectionTitle
           title={t("Меню")}

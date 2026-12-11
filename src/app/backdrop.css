@@ -1,0 +1,161 @@
+/* Основа: почти чёрный с переходами в бордо. */
+.backdrop-scene {
+  background:
+    radial-gradient(70rem 45rem at 50% -10%, rgb(104 45 50 / 0.5), transparent),
+    linear-gradient(#100d0d, #1a1011 45%, #271719 75%, #100d0d);
+}
+
+/* Зал. Приглушён настолько, чтобы текст поверх читался без усилий. */
+.lounge {
+  position: absolute;
+  inset: 0 0 -12%;
+  opacity: 0.34;
+  background: url("/art/lounge-hall.webp") center 38% / cover;
+}
+
+.arches {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 108%;
+  opacity: 0.16;
+  mask-image: linear-gradient(black 45%, transparent 92%);
+}
+
+/* Отсветы люстры и настольных ламп, едва заметно «дышат». */
+.lamp {
+  position: absolute;
+  width: 36vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 205 130 / 0.2),
+    rgb(197 164 109 / 0.07) 45%,
+    transparent
+  );
+  animation: breathe 9s ease-in-out infinite alternate;
+}
+
+.lamp-top {
+  top: -18vmax;
+  left: calc(50% - 18vmax);
+}
+
+.lamp-left {
+  top: 48%;
+  left: -20vmax;
+  animation-delay: -3s;
+}
+
+.lamp-right {
+  top: 62%;
+  right: -20vmax;
+  animation-delay: -6s;
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.55;
+  }
+}
+
+/* Лучи из-под потолка. Края смягчены маской, без дорогого размытия. */
+.beam {
+  position: absolute;
+  top: -12vh;
+  width: max(22vw, 11rem);
+  height: 110vh;
+  transform-origin: 50% 0;
+  background: linear-gradient(rgb(232 205 143 / 0.14), transparent 80%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  mask-image: linear-gradient(90deg, transparent, black 35% 65%, transparent);
+  animation: beam 24s ease-in-out infinite alternate;
+}
+
+.beam-left {
+  left: 10%;
+  --from: 26deg;
+  --to: 9deg;
+}
+
+.beam-right {
+  right: 10%;
+  --from: -26deg;
+  --to: -9deg;
+  animation-delay: -11s;
+}
+
+@keyframes beam {
+  from {
+    transform: rotate(var(--from));
+  }
+
+  to {
+    transform: rotate(var(--to));
+  }
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120% 90% at 50% 40%,
+    transparent 30%,
+    rgb(16 13 13 / 0.82)
+  );
+}
+
+@media (max-width: 640px) {
+  .lounge {
+    opacity: 0.28;
+  }
+
+  .beam-right {
+    display: none;
+  }
+}
+
+/* Параллакс: дальние слои чуть отстают от прокрутки. Там, где браузер этого
+   не умеет, фон просто стоит на месте. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lounge {
+      animation: parallax-far linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .arches {
+      animation: parallax-near linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes parallax-far {
+  to {
+    transform: translate3d(0, -9%, 0);
+  }
+}
+
+@keyframes parallax-near {
+  to {
+    transform: translate3d(0, -5%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp,
+  .beam {
+    animation: none;
+  }
+
+  .beam-left {
+    transform: rotate(18deg);
+  }
+
+  .beam-right {
+    transform: rotate(-18deg);
+  }
+}
