@@ -489,6 +489,11 @@ export const tables = [
   { id: 8, seats: 4, x: 88, y: 58, zone: "в центре зала" },
   { id: 9, seats: 8, x: 13, y: 84, zone: "диван в углу" },
   { id: 10, seats: 8, x: 87, y: 84, zone: "диван в углу" },
+  { id: 11, seats: 2, x: 9, y: 13, zone: "у окна" },
+  { id: 12, seats: 2, x: 91, y: 13, zone: "у окна" },
+  { id: 13, seats: 4, x: 28, y: 74, zone: "у бара" },
+  { id: 14, seats: 4, x: 50, y: 73, zone: "у бара" },
+  { id: 15, seats: 4, x: 72, y: 74, zone: "у бара" },
 ];
 
 export const secretItems = [

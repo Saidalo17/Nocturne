@@ -16,7 +16,7 @@ export function FloorPlan({ selected, busy, onSelect }: Props) {
     <div
       role="group"
       aria-label={t("Схема зала")}
-      className="relative aspect-4/3 w-full rounded-xl border border-brass/50 bg-night/70"
+      className="relative aspect-square w-full rounded-xl sm:aspect-4/3 border border-brass/50 bg-night/70"
     >
       <div className="absolute inset-x-[22%] top-0 rounded-b-full border border-t-0 border-brass bg-velvet pt-2 pb-5 text-center font-display text-lg">
         {t("Сцена")}
