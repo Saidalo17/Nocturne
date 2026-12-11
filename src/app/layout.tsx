@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Golos_Text, Yeseva_One } from "next/font/google";
 import type { ReactNode } from "react";
 import { Backdrop } from "@/components/Backdrop";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const display = Yeseva_One({
@@ -16,6 +17,7 @@ const body = Golos_Text({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Nocturne, джаз-бар и ресторан в Ташкенте",
   description:
     "Живой джаз по вечерам, кухня и коктейли. Меню, афиша и бронирование столов.",

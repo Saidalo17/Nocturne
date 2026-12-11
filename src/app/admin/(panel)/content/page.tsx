@@ -79,6 +79,10 @@ export default async function ContentPage() {
             name="hours"
             defaultValue={contacts.hours}
           />
+          <label className="flex items-center gap-2">
+            <input type="checkbox" name="demo" defaultChecked={contacts.demo} />
+            Данные демонстрационные (снимите, когда впишете настоящие)
+          </label>
         </ActionForm>
       </Block>
 

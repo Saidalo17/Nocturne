@@ -13,11 +13,21 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   const t = translator(isLocale(lang) ? lang : "ru");
+  const title = t("Nocturne, джаз-бар и ресторан в Ташкенте");
+  const description = t(
+    "Живой джаз по вечерам, кухня и коктейли. Меню, афиша и бронирование столов.",
+  );
   return {
-    title: t("Nocturne, джаз-бар и ресторан в Ташкенте"),
-    description: t(
-      "Живой джаз по вечерам, кухня и коктейли. Меню, афиша и бронирование столов.",
-    ),
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      siteName: "Nocturne",
+      images: ["/photos/band.jpg"],
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 

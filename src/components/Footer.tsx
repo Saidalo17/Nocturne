@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { BOT_URL } from "@/data/demo";
 import { getI18n } from "@/i18n/server";
+import { getContacts } from "@/lib/content";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
-export function Footer() {
+export async function Footer() {
   const { t } = getI18n();
+  const { demo } = await getContacts();
 
   return (
     <footer className="px-5 pt-16 pb-24 text-center text-haze">
@@ -46,6 +48,13 @@ export function Footer() {
           ♪
         </Link>
       </p>
+      {demo && (
+        <p className="mx-auto mt-4 max-w-md text-sm">
+          {t(
+            "Это демонстрационный проект: адрес, телефон, афиша и цены вымышленные.",
+          )}
+        </p>
+      )}
     </footer>
   );
 }

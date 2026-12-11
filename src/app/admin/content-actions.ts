@@ -146,6 +146,7 @@ export async function saveContacts(
       address: text(data, "address", "Адрес", 200),
       phone: formatPhone(phone).replace(/[^+\d]/g, ""),
       hours: text(data, "hours", "Часы работы", 100),
+      demo: data.get("demo") === "on",
     });
   });
 }

@@ -262,6 +262,10 @@ export const ui: Record<string, [string, string]> = {
   Разделы: ["Bo‘limlar", "Sections"],
   Написать: ["Yozish", "Write"],
   занят: ["band", "taken"],
+  "Это демонстрационный проект: адрес, телефон, афиша и цены вымышленные.": [
+    "Bu namoyish loyihasi: manzil, telefon, afisha va narxlar o‘ylab topilgan.",
+    "This is a demo project: the address, phone, events and prices are fictional.",
+  ],
   Очистить: ["Tozalash", "Clear"],
   Состав: ["Tarkibi", "Ingredients"],
   Аллергены: ["Allergenlar", "Allergens"],

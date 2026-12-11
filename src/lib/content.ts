@@ -59,7 +59,11 @@ async function readContent<T>(key: string, fallback: T): Promise<T> {
   return row ? (row.value as T) : fallback;
 }
 
-export const getContacts = cache(() => readContent("contacts", demo.contacts));
+export const getContacts = cache(async () => {
+  const saved = await readContent("contacts", demo.contacts);
+  // В старых записях отметки о демо-данных ещё нет.
+  return { ...demo.contacts, ...saved };
+});
 
 export const getTexts = cache(() => readContent("texts", demo.texts));
 

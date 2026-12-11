@@ -28,6 +28,7 @@ import {
   getSection,
   getTexts,
 } from "@/lib/content";
+import { jsonLd, restaurantData } from "@/lib/structured-data";
 
 /** Весь сайт: показывается на главной и в мини-приложении Telegram. */
 export async function HomeContent() {
@@ -49,6 +50,12 @@ export async function HomeContent() {
 
   return (
     <Motion>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(restaurantData(contacts, events)),
+        }}
+      />
       <Intro />
       <Header />
       <main>

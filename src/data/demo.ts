@@ -275,6 +275,8 @@ export const contacts = {
   address: "Ташкент, улица Тараса Шевченко, 21",
   phone: "+998901234567",
   hours: "Ежедневно с 18:00 до 02:00",
+  // Пока true, сайт предупреждает, что адрес, телефон и афиша вымышлены.
+  demo: true,
 };
 
 export const faq: { question: string; answer: string }[] = [

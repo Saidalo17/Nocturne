@@ -102,6 +102,22 @@ test("у концерта есть своя страница с заполнен
   );
 });
 
+test("поисковики получают описание ресторана и карту сайта", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  const data = await page
+    .locator('script[type="application/ld+json"]')
+    .textContent();
+  expect(JSON.parse(data ?? "{}").name).toBe("Nocturne");
+  await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+  await expect(page.getByText(/демонстрационный проект/)).toBeVisible();
+
+  expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap:");
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("/menu");
+});
+
 test("несуществующий концерт отдаёт 404", async ({ page }) => {
   const response = await page.goto("/events/999999");
   expect(response?.status()).toBe(404);
