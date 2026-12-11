@@ -9,6 +9,22 @@ type Message = { id: number; from: "guest" | "bot"; text: string };
 
 const greeting = "Здравствуйте! Подскажу по меню, афише, адресу и брони.";
 
+const hello: Message = { id: 0, from: "bot", text: greeting };
+
+// Переписка остаётся при переходе между страницами и после перезагрузки.
+const HISTORY = "nocturne:chat";
+
+const nextId = (list: Message[]) => (list.at(-1)?.id ?? 0) + 1;
+
+function readHistory(): Message[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem(HISTORY) ?? "null");
+    return Array.isArray(saved) && saved.length ? saved : [hello];
+  } catch {
+    return [hello];
+  }
+}
+
 async function requestReply(message: string): Promise<string> {
   try {
     const response = await fetch("/api/chat", {
@@ -28,12 +44,30 @@ type Question = { question: string; answer: string };
 export function Assistant({ faq }: { faq: Question[] }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([
-    { id: 0, from: "bot", text: greeting },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([hello]);
   const [draft, setDraft] = useState("");
   const [waiting, setWaiting] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
+  const restored = useRef(false);
+
+  useEffect(() => {
+    if (messages.length < 2) return;
+    // Хранятся только последние сообщения.
+    localStorage.setItem(HISTORY, JSON.stringify(messages.slice(-40)));
+  }, [messages]);
+
+  function toggle() {
+    if (!restored.current) {
+      restored.current = true;
+      setMessages(readHistory());
+    }
+    setOpen((value) => !value);
+  }
+
+  function clearHistory() {
+    localStorage.removeItem(HISTORY);
+    setMessages([hello]);
+  }
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
@@ -54,8 +88,8 @@ export function Assistant({ faq }: { faq: Question[] }) {
   function askCommon(item: Question) {
     setMessages((list) => [
       ...list,
-      { id: list.length, from: "guest", text: t(item.question) },
-      { id: list.length + 1, from: "bot", text: t(item.answer) },
+      { id: nextId(list), from: "guest", text: t(item.question) },
+      { id: nextId(list) + 1, from: "bot", text: t(item.answer) },
     ]);
   }
 
@@ -91,7 +125,7 @@ export function Assistant({ faq }: { faq: Question[] }) {
     const text = draft.trim();
     if (!text || waiting) return;
     const add = (from: Message["from"], value: string) =>
-      setMessages((list) => [...list, { id: list.length, from, text: value }]);
+      setMessages((list) => [...list, { id: nextId(list), from, text: value }]);
     add("guest", text);
     setDraft("");
     setWaiting(true);
@@ -112,9 +146,19 @@ export function Assistant({ faq }: { faq: Question[] }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.6, y: 20 }}
           >
-            <p className="bg-velvet px-4 py-3 font-display text-lg text-paper">
-              {t("Ассистент Nocturne")}
-            </p>
+            <div className="flex items-center justify-between gap-3 bg-velvet px-4 py-3 text-paper">
+              <p className="font-display text-lg">{t("Ассистент Nocturne")}</p>
+              {started && (
+                <button
+                  type="button"
+                  onClick={clearHistory}
+                  disabled={waiting}
+                  className="text-sm underline"
+                >
+                  {t("Очистить")}
+                </button>
+              )}
+            </div>
             <div
               ref={listRef}
               aria-live="polite"
@@ -163,7 +207,7 @@ export function Assistant({ faq }: { faq: Question[] }) {
       </AnimatePresence>
       <motion.button
         type="button"
-        onClick={() => setOpen((value) => !value)}
+        onClick={toggle}
         aria-expanded={open}
         aria-label={t(open ? "Закрыть чат" : "Задать вопрос")}
         title={t(open ? "Закрыть чат" : "Задать вопрос")}

@@ -7,6 +7,7 @@ const db = vi.hoisted(() => ({
 }));
 
 vi.mock("@/lib/db", () => ({ getDb: () => db }));
+vi.mock("@/lib/content", () => ({ getMenuItems: async () => [] }));
 vi.mock("@/lib/kb/store", () => ({ publishedEntries: async () => [] }));
 vi.mock("@/lib/assistant/prompt", () => ({ buildPrompt: async () => "" }));
 

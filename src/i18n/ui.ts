@@ -262,6 +262,7 @@ export const ui: Record<string, [string, string]> = {
   Разделы: ["Bo‘limlar", "Sections"],
   Написать: ["Yozish", "Write"],
   занят: ["band", "taken"],
+  Очистить: ["Tozalash", "Clear"],
   Состав: ["Tarkibi", "Ingredients"],
   Аллергены: ["Allergenlar", "Allergens"],
   глютен: ["gluten", "gluten"],

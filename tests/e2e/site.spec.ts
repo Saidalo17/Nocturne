@@ -51,6 +51,24 @@ test("в чате есть частые вопросы с ответами", asy
   await expect(chat.getByText(/Цена зависит от вечера/)).toBeVisible();
 });
 
+test("переписка сохраняется после перезагрузки", async ({ page }) => {
+  await page.goto("/");
+  const open = () =>
+    page.getByRole("button", { name: "Задать вопрос" }).click();
+  const chat = page.getByRole("dialog", { name: "Ассистент Nocturne" });
+  await open();
+  await chat.getByLabel("Ваш вопрос").fill("Сколько стоит тирамису?");
+  await chat.getByRole("button", { name: "Спросить" }).click();
+  await expect(chat.getByText(/Тирамису: 60.000 сум/)).toBeVisible();
+
+  await page.goto("/menu");
+  await open();
+  await expect(chat.getByText(/Тирамису: 60.000 сум/)).toBeVisible();
+
+  await chat.getByRole("button", { name: "Очистить" }).click();
+  await expect(chat.getByText(/Тирамису: 60.000 сум/)).toBeHidden();
+});
+
 test("прокрутка в открытом чате не двигает сайт", async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 600 });
   await page.goto("/");

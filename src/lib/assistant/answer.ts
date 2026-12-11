@@ -2,13 +2,14 @@
 import { knowledge } from "@/data/knowledge";
 import { knowledgeIntl } from "@/data/knowledge-intl";
 import { smallTalk } from "@/data/small-talk";
-import { getContacts } from "@/lib/content";
+import { getContacts, getMenuItems } from "@/lib/content";
 import { getDb } from "@/lib/db";
 import { formatPhone } from "@/lib/format";
 import { search, type SearchEntry } from "@/lib/kb/search";
 import { publishedEntries } from "@/lib/kb/store";
 import { detectLanguage, normalize, type Lang } from "@/lib/kb/text";
 import { askAI } from "./ai";
+import { priceAnswer, pricesAreKnown } from "./prices";
 import { buildPrompt } from "./prompt";
 
 export type Reply = {
@@ -54,6 +55,14 @@ function pickVariant(answer: string): string {
 export async function answerMessage(message: string): Promise<Reply> {
   const db = getDb();
   const language = detectLanguage(message);
+  const price = priceAnswer(message, await getMenuItems(), language);
+  if (price) {
+    await db?.knowledgeBaseAnalytics.create({
+      data: { message, language, matchType: "EXACT", confidence: 1 },
+    });
+    return { text: price, source: "knowledge" };
+  }
+
   const entries = db ? await publishedEntries(db) : builtInEntries();
   const found = search(message, entries);
 
@@ -70,7 +79,13 @@ export async function answerMessage(message: string): Promise<Reply> {
     return { text: pickVariant(found.entry.answer), source: "knowledge" };
   }
 
-  const generated = await askAI(await buildPrompt(language), message);
+  const prompt = await buildPrompt(language);
+  let generated = await askAI(prompt, message);
+  // Ответ с ценой, которой нет в данных, гостю не показываем.
+  if (generated && !pricesAreKnown(generated, prompt)) {
+    console.error("assistant: AI назвал неизвестную цену:", generated);
+    generated = null;
+  }
   let entryId: number | undefined;
 
   // Ответ AI сохраняется «на проверке» и не выдаётся из базы, пока
