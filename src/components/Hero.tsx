@@ -36,39 +36,29 @@ export function Hero({ text }: { text: string }) {
 
   return (
     <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden pt-24 pb-16">
-      {/* Видео вертикальное. На широком экране оно стоит целиком, а по бокам
-          тот же кадр, размытый и приглушённый. */}
+      {/* Видео вертикальное и заполняет весь экран. На широком экране видна
+          средняя полоса кадра, где музыканты и гости. */}
       <Image
         src="/video/hero-poster.webp"
         alt=""
         fill
+        priority
         sizes="100vw"
         quality={75}
-        className="-z-30 scale-110 object-cover opacity-45 blur-2xl max-md:hidden"
+        className="-z-20 object-cover md:object-[50%_48%]"
       />
-      <div className="absolute inset-0 -z-20 md:right-[8vw] md:left-auto md:aspect-9/16 md:mask-x-from-80%">
-        <Image
-          src="/video/hero-poster.webp"
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 768px) 60vw, 100vw"
-          quality={75}
-          className="object-cover"
-        />
-        <video
-          ref={video}
-          aria-hidden="true"
-          className={`absolute inset-0 size-full object-cover transition-opacity duration-1000 ${
-            playing ? "" : "opacity-0"
-          }`}
-          preload="none"
-          muted
-          loop
-          playsInline
-          onPlaying={() => setPlaying(true)}
-        />
-      </div>
+      <video
+        ref={video}
+        aria-hidden="true"
+        className={`absolute inset-0 -z-20 size-full object-cover transition-opacity duration-1000 md:object-[50%_48%] ${
+          playing ? "" : "opacity-0"
+        }`}
+        preload="none"
+        muted
+        loop
+        playsInline
+        onPlaying={() => setPlaying(true)}
+      />
       {/* Затемнение только внизу, под названием и кнопками. */}
       <div
         aria-hidden="true"
