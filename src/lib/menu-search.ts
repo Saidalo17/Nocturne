@@ -44,6 +44,15 @@ export function filterMenu(
   });
 }
 
+/**
+ * Сколько первых карточек раздела сделать крупными (по две в ряд), чтобы
+ * остальные встали по три без пустых мест.
+ */
+export function largeCards(count: number): number {
+  if (count === 1) return 1;
+  return [0, 4, 2][count % 3];
+}
+
 /** "180 г" -> "180 g" на нужном языке. */
 export function formatPortion(portion: string, t: Translate): string {
   return portion.replace(/(?<=\s)(г|мл)$/, (unit) => t(unit));

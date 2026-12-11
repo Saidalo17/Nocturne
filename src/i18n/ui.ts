@@ -262,6 +262,12 @@ export const ui: Record<string, [string, string]> = {
   Разделы: ["Bo‘limlar", "Sections"],
   Написать: ["Yozish", "Write"],
   занят: ["band", "taken"],
+  "Музыка к ужину, как в чёрно-белом кино.": [
+    "Kechki ovqatga musiqa, oq-qora kinodagidek.",
+    "Dinner music, like in a black-and-white film.",
+  ],
+  "Включить плейлист": ["Pleylistni yoqish", "Play the playlist"],
+  "Выключить плейлист": ["Pleylistni o‘chirish", "Stop the playlist"],
   "Органическое игристое из Шардоне, Франция": [
     "Shardonedan organik gazli vino, Fransiya",
     "Organic sparkling Chardonnay, France",

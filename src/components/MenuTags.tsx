@@ -8,11 +8,11 @@ export function MenuTags({ tags }: { tags?: string[] }) {
   const { t } = useI18n();
   if (!tags?.length) return null;
   return (
-    <ul className="flex flex-wrap justify-center gap-2">
+    <ul className="flex flex-wrap gap-x-4 gap-y-1">
       {tags.map((tag) => (
         <li
           key={tag}
-          className="rounded-full border border-copper px-3 py-0.5 text-xs font-semibold tracking-wide text-paper uppercase"
+          className="text-xs font-semibold tracking-[0.2em] text-copper uppercase"
         >
           {t(tagNames[tag] ?? tag)}
         </li>

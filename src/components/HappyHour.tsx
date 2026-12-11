@@ -25,7 +25,7 @@ export function HappyHour({ from, to, text }: Props) {
   return (
     <aside
       aria-label="Happy Hour"
-      className="mx-auto mt-8 max-w-2xl rounded-2xl border border-copper bg-velvet/60 px-6 py-5 text-center"
+      className="mt-8 border-y border-brass/40 py-5"
     >
       <p className="font-display text-2xl text-brass">Happy Hour</p>
       <p className="mt-1 text-lg">{t(text)}</p>

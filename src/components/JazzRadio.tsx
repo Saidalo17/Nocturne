@@ -6,6 +6,7 @@ import type { playlist as defaultPlaylist } from "@/data/demo";
 import { toggleRadio } from "@/lib/radio";
 import { useRadio } from "./RadioButton";
 import { SectionTitle } from "./SectionTitle";
+import { TrackPlayer } from "./TrackPlayer";
 
 const spotify = (query: string) =>
   `https://open.spotify.com/search/${encodeURIComponent(query)}`;
@@ -58,6 +59,7 @@ export function JazzRadio({ playlist }: { playlist: typeof defaultPlaylist }) {
           >
             {t(playing ? "Поставить на паузу" : "Включить радио")}
           </button>
+          <TrackPlayer />
         </div>
 
         <div>

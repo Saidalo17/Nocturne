@@ -1,13 +1,15 @@
 "use client";
 
 import { useI18n } from "@/i18n/client";
-import { useEffect, useState } from "react";
+import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import type { menuSections } from "@/data/demo";
 
-/** Липкая панель разделов: подсвечивает тот, что сейчас на экране. */
+/** Липкая панель разделов: золотая черта переезжает к тому, что на экране. */
 export function MenuNav({ sections }: { sections: typeof menuSections }) {
   const { t } = useI18n();
   const [active, setActive] = useState("");
+  const list = useRef<HTMLUListElement>(null);
   const ids = sections.map((section) => section.id).join(" ");
   const current = sections.some((section) => section.id === active)
     ? active
@@ -33,22 +35,43 @@ export function MenuNav({ sections }: { sections: typeof menuSections }) {
     return () => observer.disconnect();
   }, [ids]);
 
+  // На телефоне список сам подвигается, чтобы активный раздел был виден.
+  useEffect(() => {
+    const element = list.current;
+    const link = element?.querySelector<HTMLElement>("[aria-current]");
+    if (!element || !link) return;
+    element.scrollTo({
+      left: link.offsetLeft - (element.clientWidth - link.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [current]);
+
   if (!sections.length) return null;
 
   return (
     <nav
       aria-label={t("Разделы меню")}
-      className="sticky top-20 z-20 border-y border-brass/40 bg-night/90 backdrop-blur sm:top-16"
+      className="sticky top-20 z-20 border-y border-brass/30 bg-night/95 sm:top-16"
     >
-      <ul className="mx-auto flex max-w-6xl gap-3 overflow-x-auto px-5 py-3 whitespace-nowrap md:justify-center-safe">
+      <ul
+        ref={list}
+        className="relative mx-auto flex max-w-6xl gap-7 overflow-x-auto px-5 whitespace-nowrap md:justify-center-safe"
+      >
         {sections.map((section) => (
           <li key={section.id}>
             <a
               href={`#${section.id}`}
               aria-current={section.id === current ? "true" : undefined}
-              className="block rounded-full border border-brass/60 px-5 py-2 font-semibold transition-colors hover:border-brass aria-current:bg-brass aria-current:text-night"
+              className="relative block py-4 text-sm font-semibold tracking-widest text-haze uppercase transition-colors hover:text-paper aria-current:text-brass"
             >
               {t(section.title)}
+              {section.id === current && (
+                <motion.span
+                  layoutId="menu-underline"
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-1.5 h-px bg-brass"
+                />
+              )}
             </a>
           </li>
         ))}

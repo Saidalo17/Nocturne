@@ -42,10 +42,10 @@ export function QuickView({ item, pairing, onSelect, onClose }: Props) {
       onClick={(event) => {
         if (event.target === dialog.current) dialog.current.close();
       }}
-      className="m-auto max-h-[90svh] w-[min(56rem,calc(100%-2rem))] overflow-y-auto overscroll-contain rounded-2xl border border-brass bg-night text-paper backdrop:bg-black/80"
+      className="quick-view m-auto max-h-[90svh] w-[min(60rem,calc(100%-2rem))] overflow-y-auto overscroll-contain border border-brass/60 bg-night text-paper backdrop:bg-black/85"
     >
       <div className="grid md:grid-cols-2">
-        <div className="relative aspect-square">
+        <div className="relative aspect-square md:aspect-auto md:min-h-[30rem]">
           <Image
             src={item.image}
             alt={t(item.name)}
@@ -54,7 +54,7 @@ export function QuickView({ item, pairing, onSelect, onClose }: Props) {
             className="object-cover"
           />
         </div>
-        <div className="flex flex-col items-start gap-3 p-6">
+        <div className="flex flex-col items-start gap-3 p-6 md:p-9">
           <div className="flex w-full items-start justify-between gap-4">
             <h2 id="quick-view-title" className="text-3xl">
               {t(item.name)}

@@ -63,6 +63,21 @@ test("на странице есть безалкогольные вина, QR-�
   await expect(page.getByRole("searchbox")).toBeHidden();
 });
 
+test("нуарный плейлист включается и выключается", async ({ page }) => {
+  // Сам YouTube в тесте не нужен.
+  await page.route("**/*youtube*/**", (route) => route.abort());
+  await page.goto("/menu");
+  await expect(page.locator("nav [aria-current]").first()).toBeVisible();
+  const player = page.locator('iframe[title="1940\'s Noir Jazz"]');
+  await expect(player).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Включить плейлист" }).click();
+  await expect(player).toHaveAttribute("src", /youtube-nocookie/);
+
+  await page.getByRole("button", { name: "Выключить плейлист" }).click();
+  await expect(player).toHaveCount(0);
+});
+
 test("снимки меню", async ({ page }) => {
   test.skip(!process.env.SHOTS, "нужны только для просмотра глазами");
   const dir = process.env.SHOTS!;

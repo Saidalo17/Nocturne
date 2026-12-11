@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { menuSections, type MenuItem } from "@/data/demo";
 import { useI18n } from "@/i18n/client";
-import { filterMenu, menuFilters } from "@/lib/menu-search";
+import { filterMenu, largeCards, menuFilters } from "@/lib/menu-search";
 import { MenuCard } from "./MenuCard";
 import { MenuNav } from "./MenuNav";
 import { QuickView } from "./QuickView";
@@ -64,32 +64,33 @@ export function MenuBrowser({ items }: { items: MenuItem[] }) {
           "Если у вас аллергия, скажите официанту до заказа: на кухне и в баре используются орехи, молоко, яйца и глютен.",
         )}
       </p>
-      {sections.map((section, sectionIndex) => (
-        <section
-          key={section.id}
-          id={section.id}
-          className={`deco scroll-mt-32 py-20 ${
-            sectionIndex % 2 ? "bg-velvet/80" : "bg-night/50"
-          }`}
-        >
-          <div className="mx-auto max-w-6xl px-5">
-            <SectionTitle title={t(section.title)} lead={t(section.lead)} />
-            <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {found
-                .filter((item) => item.section === section.id)
-                .map((item, index) => (
+      {sections.map((section, sectionIndex) => {
+        const dishes = found.filter((item) => item.section === section.id);
+        const large = largeCards(dishes.length);
+        return (
+          <section
+            key={section.id}
+            id={section.id}
+            className="scroll-mt-32 py-20"
+          >
+            <div className="mx-auto max-w-6xl px-5">
+              <SectionTitle title={t(section.title)} lead={t(section.lead)} />
+              <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-6 lg:gap-8">
+                {dishes.map((item, index) => (
                   <MenuCard
                     key={item.name}
                     item={item}
                     index={index}
-                    eager={sectionIndex === 0 && index < 3}
+                    large={index < large}
+                    eager={sectionIndex === 0 && index < 2}
                     onOpen={() => setOpen(item.name)}
                   />
                 ))}
-            </ul>
-          </div>
-        </section>
-      ))}
+              </ul>
+            </div>
+          </section>
+        );
+      })}
       {selected && (
         <QuickView
           item={selected}
