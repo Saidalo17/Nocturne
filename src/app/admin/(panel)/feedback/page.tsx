@@ -3,13 +3,23 @@ import { DeleteButton } from "@/components/admin/DeleteButton";
 import { requireAdmin } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { formatPhone } from "@/lib/format";
-import { deleteFeedback, resendFeedback } from "../../feedback-actions";
+import {
+  deleteFeedback,
+  resendFeedback,
+  setBookingStatus,
+} from "../../feedback-actions";
 
 const date = new Intl.DateTimeFormat("ru-RU", {
   dateStyle: "medium",
   timeStyle: "short",
   timeZone: "Asia/Tashkent",
 });
+
+const statuses = {
+  NEW: "ждёт подтверждения",
+  CONFIRMED: "подтверждена",
+  CANCELLED: "отменена, стол свободен",
+};
 
 const filters = [
   { value: undefined, label: "Все" },
@@ -32,6 +42,7 @@ export default async function FeedbackPage({
     where: { kind: current },
     orderBy: { createdAt: "desc" },
     take: 100,
+    include: { booking: true },
   });
 
   return (
@@ -65,6 +76,37 @@ export default async function FeedbackPage({
                 ? "отправлено в Telegram"
                 : "в Telegram не дошло"}
             </p>
+            {item.booking && (
+              <div className="mt-2 flex flex-wrap items-center gap-4">
+                <span>Бронь {statuses[item.booking.status]}</span>
+                {item.booking.status === "NEW" && (
+                  <form
+                    action={setBookingStatus.bind(
+                      null,
+                      item.booking.id,
+                      "CONFIRMED",
+                    )}
+                  >
+                    <button type="submit" className="text-brass underline">
+                      Подтвердить
+                    </button>
+                  </form>
+                )}
+                {item.booking.status !== "CANCELLED" && (
+                  <form
+                    action={setBookingStatus.bind(
+                      null,
+                      item.booking.id,
+                      "CANCELLED",
+                    )}
+                  >
+                    <button type="submit" className="text-brass underline">
+                      Отменить бронь
+                    </button>
+                  </form>
+                )}
+              </div>
+            )}
             {!item.sentToTelegram && (
               <form action={resendFeedback.bind(null, item.id)}>
                 <button type="submit" className="mt-2 text-brass underline">

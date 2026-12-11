@@ -144,6 +144,12 @@ model KnowledgeBaseAnalytics {
   @@index([matchType])
 }
 
+enum BookingStatus {
+  NEW
+  CONFIRMED
+  CANCELLED
+}
+
 model Feedback {
   id             Int          @id @default(autoincrement())
   kind           FeedbackKind
@@ -152,8 +158,33 @@ model Feedback {
   text           String
   sentToTelegram Boolean      @default(false)
   createdAt      DateTime     @default(now())
+  booking        Booking?
 
   @@index([createdAt])
+}
+
+model Booking {
+  id         Int           @id @default(autoincrement())
+  feedbackId Int           @unique
+  feedback   Feedback      @relation(fields: [feedbackId], references: [id], onDelete: Cascade)
+  tableId    Int
+  date       String
+  time       String
+  status     BookingStatus @default(NEW)
+  slots      BookingSlot[]
+}
+
+// Занятый час стола. Составной ключ не даёт забронировать стол дважды,
+// даже если две заявки пришли одновременно. При отмене часы удаляются.
+model BookingSlot {
+  tableId   Int
+  date      String
+  hour      Int
+  bookingId Int
+  booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@id([date, hour, tableId])
+  @@index([bookingId])
 }
 
 // Язык, который гость выбрал в боте.

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   // Пропускаем заставку при входе.
@@ -71,14 +71,54 @@ test("прокрутка в открытом чате не двигает сай
     .toBeGreaterThan(0);
 });
 
-test("бронь столика отправляется", async ({ page }) => {
+// База между запусками не очищается, поэтому дата каждый раз новая.
+const bookingDate = new Date(
+  Date.UTC(2030, 0, 1) + Math.floor(Math.random() * 20_000) * 86_400_000,
+)
+  .toISOString()
+  .slice(0, 10);
+
+async function fillBooking(page: Page) {
   await page.goto("/");
   const booking = page.locator("#booking");
-  await booking.getByLabel("Дата").fill("2030-01-15");
+  await booking.getByLabel("Дата").fill(bookingDate);
   await booking.getByLabel("Имя").fill("E2E бронь");
   await booking.getByLabel("Телефон").fill("+998901112233");
-  await booking.getByRole("button", { name: /^Стол 3/ }).click();
-  await booking.getByRole("button", { name: "Забронировать" }).click();
+  return booking;
+}
 
+test("бронь столика отправляется, и стол становится занят", async ({
+  page,
+}) => {
+  const booking = await fillBooking(page);
+  await booking.getByRole("button", { name: /^Стол 3,/ }).click();
+  await booking.getByRole("button", { name: "Забронировать" }).click();
   await expect(booking.getByRole("status")).toContainText("заявка принята");
+
+  const again = await fillBooking(page);
+  await expect(again.getByRole("button", { name: /^Стол 3,/ })).toBeDisabled();
+  // Через час стол всё ещё занят, а соседний свободен.
+  await again.getByLabel("Время").selectOption("21:00");
+  await expect(again.getByRole("button", { name: /^Стол 3,/ })).toBeDisabled();
+  await expect(again.getByRole("button", { name: /^Стол 4,/ })).toBeEnabled();
+});
+
+test("сервер не даёт забронировать один стол дважды", async ({ request }) => {
+  const data = {
+    kind: "BOOKING",
+    name: "E2E гонка",
+    phone: "+998901112233",
+    date: bookingDate,
+    time: "18:00",
+    guests: 2,
+    table: 1,
+  };
+  const send = () =>
+    request.post("/api/requests", {
+      data,
+      headers: { "x-forwarded-for": "e2e-race" },
+    });
+  const statuses = (await Promise.all([send(), send()])).map((r) => r.status());
+
+  expect(statuses.sort()).toEqual([200, 409]);
 });

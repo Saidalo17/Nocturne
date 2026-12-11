@@ -19,6 +19,22 @@ export async function resendFeedback(id: number): Promise<void> {
   revalidatePath("/admin/feedback");
 }
 
+/** Отмена освобождает стол: его часы снова можно бронировать. */
+export async function setBookingStatus(
+  id: number,
+  status: "CONFIRMED" | "CANCELLED",
+): Promise<void> {
+  await requireAdmin();
+  await getDb()?.booking.update({
+    where: { id },
+    data: {
+      status,
+      ...(status === "CANCELLED" && { slots: { deleteMany: {} } }),
+    },
+  });
+  revalidatePath("/admin/feedback");
+}
+
 export async function deleteFeedback(id: number): Promise<void> {
   await requireAdmin();
   await getDb()?.feedback.delete({ where: { id } });

@@ -1,11 +1,14 @@
 // Разбор заявок с сайта: бронь столика и обратная связь.
+import { tables } from "@/data/demo";
 import { formatPhone, isFullPhone } from "./format";
+import { bookingTimes, tashkentToday } from "./reservations";
 
 export type GuestRequest = {
   kind: "BOOKING" | "FEEDBACK";
   name: string;
   phone: string;
   text: string;
+  booking?: { tableId: number; date: string; time: string };
 };
 
 function field(body: Record<string, unknown>, name: string, max: number) {
@@ -31,13 +34,18 @@ export function parseRequest(input: unknown): GuestRequest | string {
     const time = field(body, "time", 5);
     const guests = Number(field(body, "guests", 3));
     const table = Number(field(body, "table", 3));
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !bookingTimes.includes(time)) {
       return "Укажите дату и время.";
     }
+    if (date < tashkentToday()) return "Эта дата уже прошла.";
     if (!Number.isInteger(guests) || guests < 1 || guests > 40) {
       return "Гостей может быть от 1 до 40.";
     }
-    if (!Number.isInteger(table) || table < 1) return "Выберите столик.";
+    const seats = tables.find((item) => item.id === table)?.seats;
+    if (!seats) return "Выберите столик.";
+    if (guests > seats) {
+      return "За этим столом не хватит мест. Выберите стол побольше или позвоните нам.";
+    }
     const comment = field(body, "comment", 1000);
     const text = [
       `Дата: ${date.split("-").reverse().join(".")} в ${time}`,
@@ -46,7 +54,13 @@ export function parseRequest(input: unknown): GuestRequest | string {
     ]
       .filter(Boolean)
       .join("\n");
-    return { kind: "BOOKING", name, phone, text };
+    return {
+      kind: "BOOKING",
+      name,
+      phone,
+      text,
+      booking: { tableId: table, date, time },
+    };
   }
 
   if (body.kind === "FEEDBACK") {

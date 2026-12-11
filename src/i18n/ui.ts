@@ -261,4 +261,17 @@ export const ui: Record<string, [string, string]> = {
   "Вернуться в зал": ["Zalga qaytish", "Back to the room"],
   Разделы: ["Bo‘limlar", "Sections"],
   Написать: ["Yozish", "Write"],
+  занят: ["band", "taken"],
+  "Этот стол на это время уже занят. Выберите другой.": [
+    "Bu stol shu vaqtga band. Boshqasini tanlang.",
+    "This table is already taken at that time. Please pick another one.",
+  ],
+  "За этим столом не хватит мест. Выберите стол побольше или позвоните нам.": [
+    "Bu stolda joy yetmaydi. Kattaroq stol tanlang yoki bizga qo‘ng‘iroq qiling.",
+    "This table is too small. Pick a bigger one or give us a call.",
+  ],
+  "Эта дата уже прошла.": [
+    "Bu sana o‘tib ketgan.",
+    "That date has already passed.",
+  ],
 };

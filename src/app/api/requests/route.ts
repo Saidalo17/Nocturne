@@ -1,6 +1,8 @@
+import { Prisma } from "@/generated/prisma/client";
 import { getDb } from "@/lib/db";
 import { allowAttempt } from "@/lib/rate-limit";
 import { parseRequest, requestMessage } from "@/lib/requests";
+import { slotHours } from "@/lib/reservations";
 import { sendToTelegram, telegramUser } from "@/lib/telegram";
 
 const fail = (error: string, status: number) =>
@@ -29,9 +31,30 @@ export async function POST(request: Request) {
   // Сначала база, потом Telegram: сбой бота не должен терять заявку.
   const db = getDb();
   let id: number | undefined;
+  const { booking, ...data } = parsed;
   try {
-    id = (await db?.feedback.create({ data: parsed }))?.id;
+    const slots = booking && {
+      create: slotHours(booking.time).map((hour) => ({
+        tableId: booking.tableId,
+        date: booking.date,
+        hour,
+      })),
+    };
+    const row = await db?.feedback.create({
+      data: {
+        ...data,
+        ...(booking && { booking: { create: { ...booking, slots } } }),
+      },
+    });
+    id = row?.id;
   } catch (error) {
+    // P2002: эти часы стола уже кто-то занял.
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      return fail("Этот стол на это время уже занят. Выберите другой.", 409);
+    }
     console.error("requests:", error);
   }
   const sent = await sendToTelegram(requestMessage(parsed));

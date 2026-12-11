@@ -11,6 +11,7 @@ import {
 import { tables } from "@/data/demo";
 import { BOOK_EVENT } from "@/lib/booking";
 import { formatDay, formatPhone, isFullPhone } from "@/lib/format";
+import { bookingTimes, tashkentToday } from "@/lib/reservations";
 import { sendRequest } from "@/lib/send-request";
 import { FloorPlan } from "./FloorPlan";
 import { SectionTitle } from "./SectionTitle";
@@ -23,13 +24,8 @@ type Ticket = {
   table: number;
 };
 
-const times = ["18:00", "19:00", "20:00", "21:00", "22:00", "23:00"];
-
 const subscribe = () => () => {};
-const getToday = () =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tashkent" }).format(
-    new Date(),
-  );
+const getToday = () => tashkentToday();
 
 export function Booking({ phone: barPhone }: { phone: string }) {
   const { locale, t } = useI18n();
@@ -41,7 +37,29 @@ export function Booking({ phone: barPhone }: { phone: string }) {
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [ticket, setTicket] = useState<Ticket | null>(null);
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("20:00");
+  const [taken, setTaken] = useState({ when: "", tables: [] as number[] });
+  // Увеличивается после отправки, чтобы перечитать занятость.
+  const [version, setVersion] = useState(0);
   const chosen = tables.find((item) => item.id === table);
+  const busy = taken.when === `${date} ${time}` ? taken.tables : [];
+  const chosenBusy = table !== null && busy.includes(table);
+
+  useEffect(() => {
+    if (!date) return;
+    let stale = false;
+    fetch(`/api/availability?date=${date}&time=${time}`)
+      .then((response) => (response.ok ? response.json() : { busy: [] }))
+      .then((body: { busy: number[] }) => {
+        if (!stale) setTaken({ when: `${date} ${time}`, tables: body.busy });
+      })
+      // Без связи схема остаётся свободной: сервер всё равно проверит.
+      .catch(() => {});
+    return () => {
+      stale = true;
+    };
+  }, [date, time, version]);
 
   // Кнопки «Забронировать» в афише и других разделах подставляют повод.
   useEffect(() => {
@@ -56,6 +74,9 @@ export function Booking({ phone: barPhone }: { phone: string }) {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (table === null) return setError("Выберите столик на схеме зала.");
+    if (chosenBusy) {
+      return setError("Этот стол на это время уже занят. Выберите другой.");
+    }
     if (!isFullPhone(phone)) {
       return setError("Введите номер полностью: +998 и ещё 9 цифр.");
     }
@@ -68,6 +89,7 @@ export function Booking({ phone: barPhone }: { phone: string }) {
       table,
     });
     setSending(false);
+    setVersion((value) => value + 1);
     if (problem) return setError(problem);
     setTicket({
       name: String(data.get("name")),
@@ -88,7 +110,8 @@ export function Booking({ phone: barPhone }: { phone: string }) {
         <div className="mt-12 grid items-start gap-12 md:grid-cols-2">
           <div>
             <FloorPlan
-              selected={table}
+              selected={chosenBusy ? null : table}
+              busy={busy}
               onSelect={(id) => {
                 setTable(id);
                 setError("");
@@ -96,13 +119,15 @@ export function Booking({ phone: barPhone }: { phone: string }) {
               }}
             />
             <p aria-live="polite" className="mt-4 min-h-6 text-haze">
-              {chosen
-                ? t("Стол {id}: мест {seats}, {zone}.", {
-                    id: chosen.id,
-                    seats: chosen.seats,
-                    zone: t(chosen.zone),
-                  })
-                : t("Столик пока не выбран.")}
+              {chosenBusy
+                ? t("Этот стол на это время уже занят. Выберите другой.")
+                : chosen
+                  ? t("Стол {id}: мест {seats}, {zone}.", {
+                      id: chosen.id,
+                      seats: chosen.seats,
+                      zone: t(chosen.zone),
+                    })
+                  : t("Столик пока не выбран.")}
             </p>
           </div>
 
@@ -183,6 +208,8 @@ export function Booking({ phone: barPhone }: { phone: string }) {
                     type="date"
                     min={today}
                     required
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
                     className="field scheme-dark"
                   />
                 </label>
@@ -190,11 +217,12 @@ export function Booking({ phone: barPhone }: { phone: string }) {
                   <span className="mb-1 block">{t("Время")}</span>
                   <select
                     name="time"
-                    defaultValue="20:00"
+                    value={time}
+                    onChange={(e) => setTime(e.target.value)}
                     className="field scheme-dark"
                   >
-                    {times.map((time) => (
-                      <option key={time}>{time}</option>
+                    {bookingTimes.map((value) => (
+                      <option key={value}>{value}</option>
                     ))}
                   </select>
                 </label>
