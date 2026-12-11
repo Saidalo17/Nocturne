@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { menuSections } from "@/data/demo";
+import { allergenNames } from "@/data/menu-info";
 import { requireAdmin } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { FormError, sum, text } from "@/lib/form";
@@ -49,6 +50,13 @@ export async function saveMenuItem(
       name: text(data, "name", "Название", 80),
       description: text(data, "description", "Описание", 200),
       priceSum: sum(data, "priceSum", "Цена"),
+      composition: String(data.get("composition") ?? "")
+        .trim()
+        .slice(0, 500),
+      allergens: data
+        .getAll("allergens")
+        .map(String)
+        .filter((id) => id in allergenNames),
       image: text(data, "image", "Фото", 300),
       isVisible: data.get("isVisible") === "on",
     };

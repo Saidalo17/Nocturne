@@ -1,4 +1,5 @@
 // Три языка сайта и бота. Ключ перевода — русский текст.
+import { compositionTranslations } from "@/data/menu-info";
 import { content } from "./content";
 import { ui } from "./ui";
 
@@ -26,7 +27,10 @@ export type Translate = (
 /** Переводит текст и подставляет значения вместо {имя}. */
 export function translator(locale: Locale): Translate {
   return (text, values) => {
-    const pair = locale === "ru" ? undefined : (ui[text] ?? content[text]);
+    const pair =
+      locale === "ru"
+        ? undefined
+        : (ui[text] ?? content[text] ?? compositionTranslations[text]);
     const result = pair ? pair[locale === "uz" ? 0 : 1] : text;
     return values
       ? result.replace(/\{(\w+)\}/g, (match, key) =>

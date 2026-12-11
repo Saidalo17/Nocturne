@@ -55,6 +55,8 @@ model MenuItem {
   name        String
   description String
   priceSum    Int
+  composition String   @default("")
+  allergens   String[] @default([])
   section     String
   image       String
   position    Int     @default(0)

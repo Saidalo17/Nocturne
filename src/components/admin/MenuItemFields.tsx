@@ -1,4 +1,5 @@
 import { menuSections, type MenuItem } from "@/data/demo";
+import { allergenNames } from "@/data/menu-info";
 import { Field, TextArea } from "./Field";
 
 type Props = { item?: MenuItem & { isVisible: boolean } };
@@ -49,6 +50,27 @@ export function MenuItemFields({ item }: Props) {
         defaultValue={item?.description}
         required
       />
+      <TextArea
+        label="Состав"
+        name="composition"
+        defaultValue={item?.composition}
+      />
+      <fieldset>
+        <legend className="mb-2 text-sm text-haze">Аллергены</legend>
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
+          {Object.entries(allergenNames).map(([id, name]) => (
+            <label key={id} className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                name="allergens"
+                value={id}
+                defaultChecked={item?.allergens?.includes(id)}
+              />
+              {name}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <label className="flex items-center gap-2">
         <input
           type="checkbox"

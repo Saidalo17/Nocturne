@@ -9,6 +9,8 @@ export type MenuItem = {
   priceSum: number;
   section: MenuSectionId;
   image: string;
+  composition?: string;
+  allergens?: string[];
 };
 
 export const menuSections: {

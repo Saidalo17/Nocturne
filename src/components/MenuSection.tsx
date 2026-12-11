@@ -13,6 +13,11 @@ export async function MenuSection() {
   return (
     <>
       <MenuNav />
+      <p className="mx-auto max-w-2xl px-5 py-6 text-center text-haze">
+        {t(
+          "Если у вас аллергия, скажите официанту до заказа: на кухне и в баре используются орехи, молоко, яйца и глютен.",
+        )}
+      </p>
       {menuSections.map((section, sectionIndex) => (
         <section
           key={section.id}

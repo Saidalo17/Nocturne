@@ -262,6 +262,22 @@ export const ui: Record<string, [string, string]> = {
   Разделы: ["Bo‘limlar", "Sections"],
   Написать: ["Yozish", "Write"],
   занят: ["band", "taken"],
+  Состав: ["Tarkibi", "Ingredients"],
+  Аллергены: ["Allergenlar", "Allergens"],
+  глютен: ["gluten", "gluten"],
+  молоко: ["sut", "milk"],
+  яйца: ["tuxum", "eggs"],
+  рыба: ["baliq", "fish"],
+  морепродукты: ["dengiz mahsulotlari", "shellfish"],
+  орехи: ["yong‘oq", "nuts"],
+  сульфиты: ["sulfitlar", "sulphites"],
+  сельдерей: ["selderey", "celery"],
+  горчица: ["xantal", "mustard"],
+  "Если у вас аллергия, скажите официанту до заказа: на кухне и в баре используются орехи, молоко, яйца и глютен.":
+    [
+      "Allergiyangiz bo‘lsa, buyurtmadan oldin ofitsiantga ayting: oshxona va barda yong‘oq, sut, tuxum va gluten ishlatiladi.",
+      "If you have an allergy, tell your waiter before ordering: our kitchen and bar use nuts, milk, eggs and gluten.",
+    ],
   "Вся афиша": ["Butun afisha", "All events"],
   "Этот стол на это время уже занят. Выберите другой.": [
     "Bu stol shu vaqtga band. Boshqasini tanlang.",
