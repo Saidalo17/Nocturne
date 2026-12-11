@@ -20,7 +20,7 @@ export function restaurantData(contacts: Contacts, events: Show[]) {
     "@type": ["Restaurant", "BarOrPub"],
     name: "Nocturne",
     url: SITE_URL,
-    image: `${SITE_URL}/photos/band.jpg`,
+    image: `${SITE_URL}/art/saxophonist.webp`,
     logo: `${SITE_URL}/logo/avatar.png`,
     servesCuisine: "European",
     priceRange: "$$",

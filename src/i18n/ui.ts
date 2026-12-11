@@ -262,6 +262,13 @@ export const ui: Record<string, [string, string]> = {
   Разделы: ["Bo‘limlar", "Sections"],
   Написать: ["Yozish", "Write"],
   занят: ["band", "taken"],
+  "Квинтет на сцене": ["Sahnada kvintet", "The quintet on stage"],
+  "За барной стойкой": ["Bar peshtaxtasi ortida", "Behind the bar"],
+  "Кресла у окна": ["Deraza yonidagi kreslolar", "Armchairs by the window"],
+  "Терраса над городом": ["Shahar uzra ayvon", "A terrace above the city"],
+  "Контрабас в деле": ["Kontrabas ijroda", "The double bass at work"],
+  "Вечер в клубе": ["Klubdagi oqshom", "An evening at the club"],
+  "Соло на саксофоне": ["Saksofonda yakka ijro", "A saxophone solo"],
   "Это демонстрационный проект: адрес, телефон, афиша и цены вымышленные.": [
     "Bu namoyish loyihasi: manzil, telefon, afisha va narxlar o‘ylab topilgan.",
     "This is a demo project: the address, phone, events and prices are fictional.",

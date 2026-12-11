@@ -246,28 +246,28 @@ export const events: BarEvent[] = [
     description: "Хард-боп и темы узбекских композиторов",
     startsAt: "2026-12-18T20:00:00+05:00",
     coverSum: 120000,
-    image: "/photos/band.jpg",
+    image: "/art/event-band.webp",
   },
   {
     title: "Вечер вокала",
     description: "Стандарты из репертуара Эллы Фицджеральд",
     startsAt: "2026-12-19T20:30:00+05:00",
     coverSum: 100000,
-    image: "/photos/singer.jpg",
+    image: "/art/event-vocal.webp",
   },
   {
     title: "Открытый джем",
     description: "Приносите инструмент, ритм-секция уже на сцене",
     startsAt: "2026-12-23T21:00:00+05:00",
     coverSum: 0,
-    image: "/photos/bass.jpg",
+    image: "/art/event-jam.webp",
   },
   {
     title: "Новогодняя ночь",
     description: "Биг-бенд, ужин из пяти подач",
     startsAt: "2026-12-31T21:00:00+05:00",
     coverSum: 850000,
-    image: "/photos/sax.jpg",
+    image: "/art/event-night.webp",
   },
 ];
 
@@ -308,17 +308,17 @@ export const instruments = [
   {
     name: "Саксофон",
     text: "Ведёт мелодию и разговаривает с залом. Его слышно ещё с улицы.",
-    image: "/photos/sax.jpg",
+    image: "/art/card-sax.webp",
   },
   {
     name: "Фортепиано",
     text: "Задаёт гармонию. В тихие вечера играет в одиночку.",
-    image: "/photos/piano.jpg",
+    image: "/art/card-piano.webp",
   },
   {
     name: "Контрабас",
     text: "Держит ритм шагающим басом, под который хочется остаться ещё.",
-    image: "/photos/bass.jpg",
+    image: "/art/card-bass.webp",
   },
 ];
 
@@ -432,14 +432,13 @@ export const cocktails = [
 ];
 
 export const gallery = [
-  { image: "/photos/band.jpg", caption: "Большой концерт", wide: true },
-  { image: "/photos/candle.jpg", caption: "Свет у бара", wide: false },
-  { image: "/photos/neon.jpg", caption: "Вход в клуб", wide: false },
-  { image: "/photos/table.jpg", caption: "Столик в углу", wide: false },
-  { image: "/photos/stage.jpg", caption: "Камерная сцена", wide: true },
-  { image: "/photos/flowers.jpg", caption: "Вечер на двоих", wide: false },
-  { image: "/photos/lights.jpg", caption: "Сцена перед выходом", wide: true },
-  { image: "/photos/singer.jpg", caption: "Вечер вокала", wide: true },
+  { image: "/art/club.webp", caption: "Квинтет на сцене", wide: true },
+  { image: "/art/bar.webp", caption: "За барной стойкой", wide: true },
+  { image: "/art/lounge.webp", caption: "Кресла у окна", wide: true },
+  { image: "/art/rooftop.webp", caption: "Терраса над городом", wide: false },
+  { image: "/art/card-bass.webp", caption: "Контрабас в деле", wide: false },
+  { image: "/art/lady.webp", caption: "Вечер в клубе", wide: true },
+  { image: "/art/saxophonist.webp", caption: "Соло на саксофоне", wide: true },
 ];
 
 export const playlist = [

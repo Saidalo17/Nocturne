@@ -27,7 +27,7 @@ export function Atmosphere({ gallery }: { gallery: typeof defaultGallery }) {
             "Зал, сцена, свечи на столиках и вечера, которые заканчиваются позже, чем планировали.",
           )}
         />
-        <ul className="mt-12 grid grid-flow-row-dense auto-rows-44 grid-cols-2 gap-4 md:auto-rows-56 md:grid-cols-4">
+        <ul className="mt-12 grid grid-flow-row-dense auto-rows-44 grid-cols-2 gap-4 md:auto-rows-72 md:grid-cols-4">
           {gallery.map((photo, index) => (
             <motion.li
               key={photo.image}

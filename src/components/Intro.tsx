@@ -2,6 +2,7 @@
 
 import { useI18n } from "@/i18n/client";
 import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 const KEY = "nocturne:entered";
@@ -15,7 +16,7 @@ const wasEntered = () =>
 
 /**
  * Заставка при первом заходе: фраза на чёрном, затем сквозь неё проступает
- * видео сцены и появляется кнопка входа. Повторно в той же вкладке не видна.
+ * картина клуба и появляется кнопка входа. Повторно в той же вкладке не видна.
  */
 export function Intro() {
   const { t } = useI18n();
@@ -49,18 +50,21 @@ export function Intro() {
           onKeyDown={(e) => e.key === "Escape" && enter()}
         >
           <div aria-hidden="true" className="absolute inset-0 bg-night" />
-          <motion.video
+          <motion.div
             aria-hidden="true"
-            className="absolute inset-0 size-full object-cover"
-            src="/video/stage.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.4 }}
+            className="absolute inset-0 overflow-hidden"
+            initial={{ opacity: 0, scale: 1.12 }}
+            animate={{ opacity: 0.4, scale: 1 }}
             transition={{ delay: 2.4, duration: 2 }}
-          />
+          >
+            <Image
+              src="/art/club.webp"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          </motion.div>
           <p
             lang="en"
             className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center font-display text-[clamp(2.2rem,6.5vw,5.5rem)] leading-tight"

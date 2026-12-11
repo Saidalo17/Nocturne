@@ -1,67 +1,50 @@
 "use client";
 
 import { useI18n } from "@/i18n/client";
-import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef } from "react";
-import { Curtains } from "./Curtains";
+import { motion } from "motion/react";
+import { getImageProps } from "next/image";
 import { NeonSign } from "./NeonSign";
-import { Spotlight } from "./Spotlight";
 
 const letters = Array.from("Nocturne");
 
 export function Hero({ text }: { text: string }) {
   const { t } = useI18n();
-  const video = useRef<HTMLVideoElement>(null);
-  const reduced = useReducedMotion();
-
-  // Видео весит несколько мегабайт, поэтому грузится после самой страницы.
-  // Тем, кто отключил анимации или экономит трафик, остаётся кадр.
-  useEffect(() => {
-    const element = video.current;
-    if (!element) return;
-    const { connection } = navigator as { connection?: { saveData?: boolean } };
-    if (reduced || connection?.saveData) {
-      element.pause();
-      return;
-    }
-    const start = () => {
-      if (!element.getAttribute("src")) element.src = "/video/stage.mp4";
-      // Браузер может запретить автозапуск: тогда остаётся кадр.
-      element.play().catch(() => {});
-    };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-    return () => window.removeEventListener("load", start);
-  }, [reduced]);
+  // Широкому экрану нужна горизонтальная картина, телефону вертикальная.
+  const picture = { alt: "", sizes: "100vw", quality: 75 };
+  const wide = getImageProps({
+    ...picture,
+    src: "/art/saxophonist.webp",
+    width: 1280,
+    height: 853,
+  }).props;
+  const tall = getImageProps({
+    ...picture,
+    src: "/art/rooftop.webp",
+    width: 585,
+    height: 1280,
+  }).props;
 
   return (
     <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden pt-24 pb-16">
-      <video
-        ref={video}
-        className="absolute inset-0 -z-20 size-full object-cover contrast-115 saturate-125"
-        poster="/_next/image?url=%2Fphotos%2Fsax.jpg&w=1080&q=75"
-        preload="none"
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-      />
+      <picture>
+        <source
+          media="(min-width: 768px)"
+          srcSet={wide.srcSet}
+          sizes={wide.sizes}
+        />
+        <img
+          {...tall}
+          alt=""
+          loading="eager"
+          fetchPriority="high"
+          className="absolute inset-0 -z-20 size-full object-cover object-[50%_30%] md:object-top"
+        />
+      </picture>
+      {/* Затемнение только внизу, под названием и кнопками. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_35%,transparent_30%,rgb(16_13_13/0.65)),linear-gradient(to_top,var(--color-night)_4%,rgb(16_13_13/0.5)_45%,rgb(104_45_50/0.25))]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-night)_3%,rgb(16_13_13/0.8)_28%,rgb(16_13_13/0.1)_58%,transparent)]"
       />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="smoke smoke-stage opacity-50" />
-      </div>
-      <div className="absolute inset-0 -z-10">
-        <Spotlight />
-      </div>
-      <div className="absolute inset-0 -z-10">
-        <Curtains />
-      </div>
       <div className="absolute top-32 right-[10vw] sm:top-40">
         <NeonSign />
       </div>

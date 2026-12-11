@@ -133,6 +133,14 @@ const bookingDate = new Date(
 async function fillBooking(page: Page) {
   await page.goto("/");
   const booking = page.locator("#booking");
+  // Ждём, пока страница оживёт: до этого введённое в форму пропадает.
+  const probe = booking.getByRole("button", { name: /^Стол 4,/ });
+  await expect(async () => {
+    await probe.click();
+    await expect(probe).toHaveAttribute("aria-pressed", "true", {
+      timeout: 500,
+    });
+  }).toPass();
   await booking.getByLabel("Дата").fill(bookingDate);
   await booking.getByLabel("Имя").fill("E2E бронь");
   await booking.getByLabel("Телефон").fill("+998901112233");

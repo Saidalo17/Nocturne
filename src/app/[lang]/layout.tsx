@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: "website",
       siteName: "Nocturne",
-      images: ["/photos/band.jpg"],
+      images: ["/art/saxophonist.webp"],
     },
     twitter: { card: "summary_large_image" },
   };

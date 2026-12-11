@@ -49,7 +49,7 @@ export function EventFields({ event }: Props) {
         <ImageField
           label="Фото"
           name="image"
-          defaultValue={event?.image ?? "/photos/band.jpg"}
+          defaultValue={event?.image ?? "/art/event-band.webp"}
         />
       </div>
       <TextArea
