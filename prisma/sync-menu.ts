@@ -4,14 +4,31 @@ import { menuExtras } from "../src/data/menu-extras";
 import { menuInfo } from "../src/data/menu-info";
 import type { PrismaClient } from "../src/generated/prisma/client";
 
-const added = ["sparkling-zero", "wine-zero"];
+// То, что появилось в меню после первого заполнения базы.
+const addedSections = ["sparkling-zero", "wine-zero"];
+const addedNames = ["Шоколадно-фисташковый торт"];
 
 export async function syncMenu(db: PrismaClient): Promise<void> {
-  // Разделы, появившиеся позже, добавляются в уже заполненную базу.
   for (const [position, item] of menuItems.entries()) {
-    if (!added.includes(item.section)) continue;
+    if (
+      !addedSections.includes(item.section) &&
+      !addedNames.includes(item.name)
+    ) {
+      continue;
+    }
     const exists = await db.menuItem.findFirst({ where: { name: item.name } });
     if (!exists) await db.menuItem.create({ data: { ...item, position } });
+  }
+  // Старые стандартные фото заменяются новыми. Загруженные в админке остаются.
+  for (const { name, image } of menuItems) {
+    const file = image.split("/").pop()!.replace(".webp", "");
+    await db.menuItem.updateMany({
+      where: {
+        name,
+        image: { in: [`/menu/${file}.jpg`, `/menu/noir/${file}.webp`] },
+      },
+      data: { image },
+    });
   }
   // Подробности дописываются только туда, где их ещё никто не заполнил.
   for (const [name, info] of Object.entries(menuInfo)) {

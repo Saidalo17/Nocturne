@@ -111,6 +111,14 @@ export const content: Record<string, [string, string]> = {
     "Sparkling brut, 125 ml glass",
   ],
   Тирамису: ["Tiramisu", "Tiramisu"],
+  "Шоколадно-фисташковый торт": [
+    "Shokoladli pista torti",
+    "Chocolate pistachio cake",
+  ],
+  "Тёмный шоколад, фисташки, свежая малина": [
+    "Qora shokolad, pista, yangi malina",
+    "Dark chocolate, pistachios, fresh raspberries",
+  ],
   "Маскарпоне, эспрессо, какао": [
     "Maskarpone, espresso, kakao",
     "Mascarpone, espresso, cocoa",

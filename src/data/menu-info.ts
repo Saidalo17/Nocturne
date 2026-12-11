@@ -36,6 +36,12 @@ const sparklingZero: Info = [
 ];
 
 const items: Record<string, Info> = {
+  "Шоколадно-фисташковый торт": [
+    "gluten milk eggs nuts",
+    "Тёмный шоколад, сливки, яйца, мука, фисташки, малина, мята",
+    "Qora shokolad, qaymoq, tuxum, un, pista, malina, yalpiz",
+    "Dark chocolate, cream, eggs, flour, pistachios, raspberry, mint",
+  ],
   "French Bloom Le Blanc": sparklingZero,
   "Noughty Sparkling Chardonnay": sparklingZero,
   "Freixenet 0.0 Sparkling Rosé": sparklingZero,

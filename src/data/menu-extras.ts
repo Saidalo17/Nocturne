@@ -31,6 +31,11 @@ const items: Record<string, Extra> = {
   "Шоколадный тарт": ["120 г", "", "Lussory Premium Tempranillo"],
   Тирамису: ["150 г", "bestseller", "Round Midnight"],
   "Крем-брюле": ["130 г", "vegetarian", "French Bloom Le Blanc"],
+  "Шоколадно-фисташковый торт": [
+    "150 г",
+    "chef",
+    "Lussory Premium Tempranillo",
+  ],
   "Каберне Совиньон": ["150 мл"],
   "Пино Нуар": ["150 мл"],
   Шардоне: ["150 мл"],
