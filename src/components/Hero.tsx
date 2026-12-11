@@ -14,9 +14,24 @@ export function Hero({ text }: { text: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const reduced = useReducedMotion();
 
-  // Тем, кто отключил анимации, показываем неподвижный кадр.
+  // Видео весит несколько мегабайт, поэтому грузится после самой страницы.
+  // Тем, кто отключил анимации или экономит трафик, остаётся кадр.
   useEffect(() => {
-    if (reduced) video.current?.pause();
+    const element = video.current;
+    if (!element) return;
+    const { connection } = navigator as { connection?: { saveData?: boolean } };
+    if (reduced || connection?.saveData) {
+      element.pause();
+      return;
+    }
+    const start = () => {
+      if (!element.getAttribute("src")) element.src = "/video/stage.mp4";
+      // Браузер может запретить автозапуск: тогда остаётся кадр.
+      element.play().catch(() => {});
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
   }, [reduced]);
 
   return (
@@ -24,9 +39,8 @@ export function Hero({ text }: { text: string }) {
       <video
         ref={video}
         className="absolute inset-0 -z-20 size-full object-cover contrast-115 saturate-125"
-        src="/video/stage.mp4"
-        poster="/photos/sax.jpg"
-        autoPlay
+        poster="/_next/image?url=%2Fphotos%2Fsax.jpg&w=1080&q=75"
+        preload="none"
         muted
         loop
         playsInline
