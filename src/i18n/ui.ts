@@ -65,13 +65,10 @@ export const ui: Record<string, [string, string]> = {
     ],
   "Открыть фото: {name}": ["Rasmni ochish: {name}", "Open photo: {name}"],
   Закрыть: ["Yopish", "Close"],
-  "Включите фон, пока листаете сайт. Импровизация рождается прямо в браузере и не повторяется.":
-    [
-      "Saytni ko‘rayotganda musiqani yoqing. Improvizatsiya brauzerda tug‘iladi va takrorlanmaydi.",
-      "Put it on while you browse. The improvisation is generated in your browser and never repeats.",
-    ],
-  "Поставить на паузу": ["Pauza qilish", "Pause"],
-  "Включить радио": ["Radioni yoqish", "Play the radio"],
+  "Песня {artist}. Включите её, пока листаете сайт.": [
+    "{artist} qo‘shig‘i. Saytni ko‘rayotganda uni yoqing.",
+    "A song by {artist}. Put it on while you browse.",
+  ],
   "Пластинки, которые звучат у нас между выступлениями.": [
     "Chiqishlar orasida bizda yangraydigan plastinkalar.",
     "The records we play between sets.",

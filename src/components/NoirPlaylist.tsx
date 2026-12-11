@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useI18n } from "@/i18n/client";
-import { toggleRadio } from "@/lib/radio";
-import { useRadio } from "./RadioButton";
 
 const VIDEO =
   "https://www.youtube-nocookie.com/embed/Ln9WaL0HXHc?autoplay=1&rel=0";
@@ -15,21 +13,7 @@ const SPOTIFY = "https://open.spotify.com/playlist/7qQKMWOGstOYIxZ3BtVQbL";
  */
 export function NoirPlaylist() {
   const { t } = useI18n();
-  const radio = useRadio();
   const [open, setOpen] = useState(false);
-  const [radioBefore, setRadioBefore] = useState(radio);
-
-  // Включили радио — плейлист закрывается, чтобы музыка не смешивалась.
-  if (radio !== radioBefore) {
-    setRadioBefore(radio);
-    if (radio) setOpen(false);
-  }
-
-  useEffect(() => {
-    if (open && radio) toggleRadio();
-    // Только в момент открытия: дальше за радио следит проверка выше.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
 
   return (
     <section

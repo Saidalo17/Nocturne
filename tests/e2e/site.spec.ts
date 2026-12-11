@@ -191,3 +191,11 @@ test("сервер не даёт забронировать один стол д
 
   expect(statuses.sort()).toEqual([200, 409]);
 });
+
+test("на главной стоит плеер песни без всплывающих окон", async ({ page }) => {
+  await page.goto("/");
+  await expect(
+    page.locator('#radio iframe[title^="Spill Your Time"]'),
+  ).toHaveAttribute("src", /open\.spotify\.com\/embed\/track/);
+  await expect(page.locator('iframe[src*="youtube"]')).toHaveCount(0);
+});
