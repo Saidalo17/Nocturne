@@ -2,7 +2,7 @@
 
 import { useI18n } from "@/i18n/client";
 import { motion, useReducedMotion } from "motion/react";
-import { getImageProps } from "next/image";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { NeonSign } from "./NeonSign";
 
@@ -14,8 +14,8 @@ export function Hero({ text }: { text: string }) {
   const reduced = useReducedMotion();
   const [playing, setPlaying] = useState(false);
 
-  // Видео грузится после самой страницы, а до этого видна картина.
-  // Тем, кто отключил анимации или экономит трафик, она и остаётся.
+  // Видео грузится после самой страницы, а до этого виден его первый кадр.
+  // Тем, кто отключил анимации или экономит трафик, он и остаётся.
   useEffect(() => {
     const element = video.current;
     if (!element) return;
@@ -26,7 +26,7 @@ export function Hero({ text }: { text: string }) {
     }
     const start = () => {
       if (!element.getAttribute("src")) element.src = "/video/hero.mp4";
-      // Браузер может запретить автозапуск: тогда остаётся картина.
+      // Браузер может запретить автозапуск: тогда остаётся кадр.
       element.play().catch(() => {});
     };
     if (document.readyState === "complete") start();
@@ -34,55 +34,47 @@ export function Hero({ text }: { text: string }) {
     return () => window.removeEventListener("load", start);
   }, [reduced]);
 
-  // Широкому экрану нужна горизонтальная картина, телефону вертикальная.
-  const picture = { alt: "", sizes: "100vw", quality: 75 };
-  const wide = getImageProps({
-    ...picture,
-    src: "/art/saxophonist.webp",
-    width: 1280,
-    height: 853,
-  }).props;
-  const tall = getImageProps({
-    ...picture,
-    src: "/art/rooftop.webp",
-    width: 585,
-    height: 1280,
-  }).props;
-
   return (
     <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden pt-24 pb-16">
-      <picture>
-        <source
-          media="(min-width: 768px)"
-          srcSet={wide.srcSet}
-          sizes={wide.sizes}
-        />
-        <img
-          {...tall}
-          alt=""
-          loading="eager"
-          fetchPriority="high"
-          className="absolute inset-0 -z-20 size-full object-cover object-[50%_30%] md:object-top"
-        />
-      </picture>
-      <video
-        ref={video}
-        aria-hidden="true"
-        className={`absolute inset-0 -z-20 size-full object-cover transition-opacity duration-1000 ${
-          playing ? "" : "opacity-0"
-        }`}
-        preload="none"
-        muted
-        loop
-        playsInline
-        onPlaying={() => setPlaying(true)}
+      {/* Видео вертикальное. На широком экране оно стоит целиком, а по бокам
+          тот же кадр, размытый и приглушённый. */}
+      <Image
+        src="/video/hero-poster.webp"
+        alt=""
+        fill
+        sizes="100vw"
+        quality={75}
+        className="-z-30 scale-110 object-cover opacity-45 blur-2xl max-md:hidden"
       />
+      <div className="absolute inset-0 -z-20 md:right-[8vw] md:left-auto md:aspect-9/16 md:mask-x-from-80%">
+        <Image
+          src="/video/hero-poster.webp"
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 768px) 60vw, 100vw"
+          quality={75}
+          className="object-cover"
+        />
+        <video
+          ref={video}
+          aria-hidden="true"
+          className={`absolute inset-0 size-full object-cover transition-opacity duration-1000 ${
+            playing ? "" : "opacity-0"
+          }`}
+          preload="none"
+          muted
+          loop
+          playsInline
+          onPlaying={() => setPlaying(true)}
+        />
+      </div>
       {/* Затемнение только внизу, под названием и кнопками. */}
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-night)_3%,rgb(16_13_13/0.8)_28%,rgb(16_13_13/0.1)_58%,transparent)]"
       />
-      <div className="absolute top-32 right-[10vw] sm:top-40">
+      <div className="absolute top-32 right-[10vw] sm:top-40 md:right-auto md:left-[8vw]">
         <NeonSign />
       </div>
       <div className="mx-auto w-full max-w-6xl px-5">
