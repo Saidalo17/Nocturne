@@ -16,7 +16,7 @@ export function Header() {
   const { t } = getI18n();
   return (
     <header className="fixed inset-x-0 top-0 z-30 bg-night/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 sm:flex-nowrap sm:py-4">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-2.5 sm:flex-nowrap sm:py-4">
         <Link
           href="/"
           className="flex items-center gap-2 font-display text-2xl"
@@ -37,7 +37,10 @@ export function Header() {
           <ul className="flex gap-2.5 text-xs whitespace-nowrap sm:gap-4 sm:text-sm lg:gap-6 lg:text-base">
             {links.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-brass">
+                <Link
+                  href={link.href}
+                  className="inline-block py-1 hover:text-brass"
+                >
                   {t(link.label)}
                 </Link>
               </li>

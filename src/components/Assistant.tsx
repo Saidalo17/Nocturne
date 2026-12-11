@@ -134,7 +134,7 @@ export function Assistant({ faq }: { faq: Question[] }) {
   }
 
   return (
-    <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3">
+    <div className="fixed right-3 bottom-3 z-40 flex flex-col items-end gap-3 sm:right-4 sm:bottom-4">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -211,7 +211,7 @@ export function Assistant({ faq }: { faq: Question[] }) {
         aria-expanded={open}
         aria-label={t(open ? "Закрыть чат" : "Задать вопрос")}
         title={t(open ? "Закрыть чат" : "Задать вопрос")}
-        className="relative size-20 overflow-hidden rounded-full border-2 border-brass shadow-xl"
+        className="relative size-14 overflow-hidden rounded-full border-2 border-brass shadow-xl sm:size-20"
         whileHover={{ scale: 1.08, rotate: -6 }}
         whileTap={{ scale: 0.94 }}
       >

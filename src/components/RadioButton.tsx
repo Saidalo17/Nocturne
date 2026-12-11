@@ -16,10 +16,13 @@ export function RadioButton() {
       type="button"
       onClick={toggleRadio}
       aria-pressed={playing}
-      className="fixed bottom-4 left-4 z-40 flex items-center gap-2 rounded-full border border-brass bg-night/90 px-4 py-3 text-sm font-semibold text-brass backdrop-blur"
+      className="fixed bottom-3 left-3 z-40 flex items-center justify-center gap-2 rounded-full border border-brass bg-night/90 text-sm font-semibold text-brass backdrop-blur max-sm:size-11 sm:bottom-4 sm:left-4 sm:px-4 sm:py-3"
     >
       <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>
-      <span lang="en">Jazz Radio</span>
+      {/* На телефоне остаётся значок, чтобы кнопка не закрывала текст. */}
+      <span lang="en" className="max-sm:sr-only">
+        Jazz Radio
+      </span>
     </button>
   );
 }

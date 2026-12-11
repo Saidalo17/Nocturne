@@ -23,7 +23,7 @@ export function Hero({ text }: { text: string }) {
     <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden pt-24 pb-16">
       <video
         ref={video}
-        className="absolute inset-0 -z-20 size-full object-cover"
+        className="absolute inset-0 -z-20 size-full object-cover contrast-115 saturate-125"
         src="/video/stage.mp4"
         poster="/photos/sax.jpg"
         autoPlay
@@ -34,13 +34,13 @@ export function Hero({ text }: { text: string }) {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-night)_4%,rgb(16_13_13/0.55)_45%,rgb(104_45_50/0.3))]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_35%,transparent_30%,rgb(16_13_13/0.65)),linear-gradient(to_top,var(--color-night)_4%,rgb(16_13_13/0.5)_45%,rgb(104_45_50/0.25))]"
       />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="smoke smoke-stage" />
+        <div className="smoke smoke-stage opacity-50" />
       </div>
       <div className="absolute inset-0 -z-10">
         <Spotlight />
