@@ -59,14 +59,14 @@ test("переписка сохраняется после перезагруз�
   await open();
   await chat.getByLabel("Ваш вопрос").fill("Сколько стоит тирамису?");
   await chat.getByRole("button", { name: "Спросить" }).click();
-  await expect(chat.getByText(/Тирамису: 60.000 сум/)).toBeVisible();
+  await expect(chat.getByText(/Тирамису: 60\s000\sсум/)).toBeVisible();
 
   await page.goto("/menu");
   await open();
-  await expect(chat.getByText(/Тирамису: 60.000 сум/)).toBeVisible();
+  await expect(chat.getByText(/Тирамису: 60\s000\sсум/)).toBeVisible();
 
   await chat.getByRole("button", { name: "Очистить" }).click();
-  await expect(chat.getByText(/Тирамису: 60.000 сум/)).toBeHidden();
+  await expect(chat.getByText(/Тирамису: 60\s000\sсум/)).toBeHidden();
 });
 
 test("прокрутка в открытом чате не двигает сайт", async ({ page }) => {
