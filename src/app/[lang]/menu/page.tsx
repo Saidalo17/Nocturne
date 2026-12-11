@@ -10,6 +10,7 @@ import { MenuTakeaway } from "@/components/MenuTakeaway";
 import { Motion } from "@/components/Motion";
 import { NoirPlaylist } from "@/components/NoirPlaylist";
 import { PrintMenu } from "@/components/PrintMenu";
+import { RadioButton } from "@/components/RadioButton";
 import { SecretCode } from "@/components/SecretCode";
 import { getFaq, getSection } from "@/lib/content";
 
@@ -74,6 +75,7 @@ export default async function MenuPage({ params }: Props) {
       </main>
       <Footer />
       <SecretCode />
+      <RadioButton />
       <Assistant faq={faq} />
     </Motion>
   );

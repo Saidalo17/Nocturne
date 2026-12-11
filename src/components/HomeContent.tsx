@@ -5,6 +5,7 @@ import { Atmosphere } from "@/components/Atmosphere";
 import { Booking } from "@/components/Booking";
 import { Cocktails } from "@/components/Cocktails";
 import { JazzRadio } from "@/components/JazzRadio";
+import { RadioButton } from "@/components/RadioButton";
 import { Events } from "@/components/Events";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -75,6 +76,7 @@ export async function HomeContent() {
       </main>
       <Footer />
       <SecretCode />
+      <RadioButton />
       <Assistant faq={faq} />
     </Motion>
   );

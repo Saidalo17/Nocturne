@@ -192,10 +192,18 @@ test("сервер не даёт забронировать один стол д
   expect(statuses.sort()).toEqual([200, 409]);
 });
 
-test("на главной стоит плеер песни без всплывающих окон", async ({ page }) => {
+test("кнопка включает и выключает песню", async ({ page }) => {
   await page.goto("/");
+  const song = page.waitForResponse(/spill-your-time\.mp3/);
+  await page.getByRole("button", { name: "Включить музыку" }).click();
+  expect((await song).ok()).toBe(true);
+
+  // Надпись меняется, только когда звук действительно пошёл.
+  const stop = page.getByRole("button", { name: "Выключить музыку" });
+  await expect(stop).toBeVisible();
+  await stop.click();
   await expect(
-    page.locator('#radio iframe[title^="Spill Your Time"]'),
-  ).toHaveAttribute("src", /open\.spotify\.com\/embed\/track/);
-  await expect(page.locator('iframe[src*="youtube"]')).toHaveCount(0);
+    page.getByRole("button", { name: "Включить музыку" }),
+  ).toBeVisible();
+  await expect(page.locator('iframe[src*="spotify"]')).toHaveCount(0);
 });

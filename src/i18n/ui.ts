@@ -69,6 +69,8 @@ export const ui: Record<string, [string, string]> = {
     "{artist} qo‘shig‘i. Saytni ko‘rayotganda uni yoqing.",
     "A song by {artist}. Put it on while you browse.",
   ],
+  "Выключить музыку": ["Musiqani o‘chirish", "Stop the music"],
+  "Включить музыку": ["Musiqani yoqish", "Play the music"],
   "Пластинки, которые звучат у нас между выступлениями.": [
     "Chiqishlar orasida bizda yangraydigan plastinkalar.",
     "The records we play between sets.",
