@@ -1,14 +1,39 @@
 "use client";
 
 import { useI18n } from "@/i18n/client";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { getImageProps } from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { NeonSign } from "./NeonSign";
 
 const letters = Array.from("Nocturne");
 
 export function Hero({ text }: { text: string }) {
   const { t } = useI18n();
+  const video = useRef<HTMLVideoElement>(null);
+  const reduced = useReducedMotion();
+  const [playing, setPlaying] = useState(false);
+
+  // Видео грузится после самой страницы, а до этого видна картина.
+  // Тем, кто отключил анимации или экономит трафик, она и остаётся.
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    const { connection } = navigator as { connection?: { saveData?: boolean } };
+    if (reduced || connection?.saveData) {
+      element.pause();
+      return;
+    }
+    const start = () => {
+      if (!element.getAttribute("src")) element.src = "/video/hero.mp4";
+      // Браузер может запретить автозапуск: тогда остаётся картина.
+      element.play().catch(() => {});
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, [reduced]);
+
   // Широкому экрану нужна горизонтальная картина, телефону вертикальная.
   const picture = { alt: "", sizes: "100vw", quality: 75 };
   const wide = getImageProps({
@@ -40,6 +65,18 @@ export function Hero({ text }: { text: string }) {
           className="absolute inset-0 -z-20 size-full object-cover object-[50%_30%] md:object-top"
         />
       </picture>
+      <video
+        ref={video}
+        aria-hidden="true"
+        className={`absolute inset-0 -z-20 size-full object-cover transition-opacity duration-1000 ${
+          playing ? "" : "opacity-0"
+        }`}
+        preload="none"
+        muted
+        loop
+        playsInline
+        onPlaying={() => setPlaying(true)}
+      />
       {/* Затемнение только внизу, под названием и кнопками. */}
       <div
         aria-hidden="true"

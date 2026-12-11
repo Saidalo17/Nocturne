@@ -118,6 +118,15 @@ test("поисковики получают описание ресторана 
   expect(await (await request.get("/sitemap.xml")).text()).toContain("/menu");
 });
 
+test("на первом экране играет видео", async ({ page }) => {
+  await page.goto("/");
+  const video = page.locator("main video").first();
+
+  await expect
+    .poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime))
+    .toBeGreaterThan(0);
+});
+
 test("несуществующий концерт отдаёт 404", async ({ page }) => {
   const response = await page.goto("/events/999999");
   expect(response?.status()).toBe(404);
