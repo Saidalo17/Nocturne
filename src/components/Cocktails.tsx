@@ -5,12 +5,16 @@ import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { cocktails } from "@/data/demo";
+import type { cocktails as defaultCocktails } from "@/data/demo";
 import { formatSum } from "@/lib/format";
 import { SectionTitle } from "./SectionTitle";
 
 /** Авторские коктейли: выбираете название, видите фото и вкус. */
-export function Cocktails() {
+export function Cocktails({
+  cocktails,
+}: {
+  cocktails: typeof defaultCocktails;
+}) {
   const { locale, t } = useI18n();
   const [active, setActive] = useState(0);
   const drink = cocktails[active];

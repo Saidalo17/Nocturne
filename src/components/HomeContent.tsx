@@ -20,7 +20,14 @@ import { Feedback } from "@/components/Feedback";
 import { MenuTeaser } from "@/components/MenuTeaser";
 import { Motion } from "@/components/Motion";
 
-import { getContacts, getEvents, getFaq, getTexts } from "@/lib/content";
+import {
+  getCocktails,
+  getContacts,
+  getEvents,
+  getFaq,
+  getSection,
+  getTexts,
+} from "@/lib/content";
 
 /** Весь сайт: показывается на главной и в мини-приложении Telegram. */
 export async function HomeContent() {
@@ -30,6 +37,15 @@ export async function HomeContent() {
     getContacts(),
     getFaq(),
   ]);
+  const [weekly, cocktails, gallery, instruments, jazzStyles, playlist] =
+    await Promise.all([
+      getSection("weekly"),
+      getCocktails(),
+      getSection("gallery"),
+      getSection("instruments"),
+      getSection("styles"),
+      getSection("playlist"),
+    ]);
 
   return (
     <Motion>
@@ -37,14 +53,14 @@ export async function HomeContent() {
       <Header />
       <main>
         <Hero text={texts.hero} />
-        <Tonight events={events} />
+        <Tonight events={events} weekly={weekly} />
         <About text={texts.about} />
-        <Music />
+        <Music instruments={instruments} jazzStyles={jazzStyles} />
         <Events />
-        <Cocktails />
+        <Cocktails cocktails={cocktails} />
         <MenuTeaser />
-        <Atmosphere />
-        <JazzRadio />
+        <Atmosphere gallery={gallery} />
+        <JazzRadio playlist={playlist} />
         <PrivateEvents />
         <Booking phone={contacts.phone} />
         <Faq />

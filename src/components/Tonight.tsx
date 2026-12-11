@@ -2,7 +2,7 @@
 
 import { useI18n } from "@/i18n/client";
 import { useSyncExternalStore } from "react";
-import { weeklyProgram, type BarEvent } from "@/data/demo";
+import type { BarEvent, weeklyProgram } from "@/data/demo";
 import { formatDay, formatEventDate } from "@/lib/format";
 import { BookButton } from "./BookButton";
 
@@ -13,7 +13,9 @@ const subscribe = () => () => {};
 const getToday = () => dayFormat.format(new Date());
 
 /** Программа на сегодня по ташкентскому времени. */
-export function Tonight({ events }: { events: BarEvent[] }) {
+type Props = { events: BarEvent[]; weekly: typeof weeklyProgram };
+
+export function Tonight({ events, weekly }: Props) {
   const { locale, t } = useI18n();
   // На сервере даты нет: страница собирается заранее, а «сегодня» у гостя своё.
   const today = useSyncExternalStore(subscribe, getToday, () => "");
@@ -24,7 +26,7 @@ export function Tonight({ events }: { events: BarEvent[] }) {
   );
   const program = special
     ? { ...special, time: formatEventDate(special.startsAt).time }
-    : noon && weeklyProgram[noon.getUTCDay()];
+    : noon && weekly[noon.getUTCDay()];
 
   return (
     <section

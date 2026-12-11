@@ -1,6 +1,7 @@
 import { menuSections, type MenuItem } from "@/data/demo";
 import { allergenNames } from "@/data/menu-info";
 import { Field, TextArea } from "./Field";
+import { ImageField } from "./ImageField";
 
 type Props = { item?: MenuItem & { isVisible: boolean } };
 
@@ -37,11 +38,10 @@ export function MenuItemFields({ item }: Props) {
           defaultValue={item?.priceSum}
           required
         />
-        <Field
-          label="Фото (путь или имя файла из public)"
+        <ImageField
+          label="Фото"
           name="image"
           defaultValue={item?.image ?? "/menu/tartare.jpg"}
-          required
         />
       </div>
       <TextArea

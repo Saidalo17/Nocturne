@@ -4,6 +4,7 @@ import * as demo from "@/data/demo";
 import type { BarEvent, MenuItem, MenuSectionId } from "@/data/demo";
 import { menuInfo } from "@/data/menu-info";
 import { getDb } from "./db";
+import { sections, type SectionKey, type SectionRow } from "./sections";
 
 export const getMenuItems = cache(async (): Promise<MenuItem[]> => {
   const db = getDb();
@@ -63,3 +64,20 @@ export const getContacts = cache(() => readContent("contacts", demo.contacts));
 export const getTexts = cache(() => readContent("texts", demo.texts));
 
 export const getFaq = cache(() => readContent("faq", demo.faq));
+
+export function getSection<K extends SectionKey>(key: K) {
+  return readContent(key, sections[key].defaults as SectionRow<K>[]);
+}
+
+/** Коктейли с ценами из меню, чтобы они не расходились. */
+export async function getCocktails() {
+  const [drinks, menu] = await Promise.all([
+    getSection("cocktails"),
+    getMenuItems(),
+  ]);
+  return drinks.map((drink) => ({
+    ...drink,
+    priceSum:
+      menu.find((item) => item.name === drink.name)?.priceSum ?? drink.priceSum,
+  }));
+}

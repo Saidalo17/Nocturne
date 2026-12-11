@@ -1,11 +1,12 @@
 import { getI18n } from "@/i18n/server";
-import { privateEvents } from "@/data/demo";
+import { getSection } from "@/lib/content";
 import { formatSum } from "@/lib/format";
 import { BookButton } from "./BookButton";
 import { SectionTitle } from "./SectionTitle";
 
-export function PrivateEvents() {
+export async function PrivateEvents() {
   const { locale, t } = getI18n();
+  const privateEvents = await getSection("private");
   return (
     <section id="private" className="deco scroll-mt-16 bg-velvet/85 py-24">
       <div className="mx-auto max-w-6xl px-5">

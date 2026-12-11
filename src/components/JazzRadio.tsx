@@ -2,7 +2,7 @@
 
 import { useI18n } from "@/i18n/client";
 import Image from "next/image";
-import { playlist } from "@/data/demo";
+import type { playlist as defaultPlaylist } from "@/data/demo";
 import { toggleRadio } from "@/lib/radio";
 import { useRadio } from "./RadioButton";
 import { SectionTitle } from "./SectionTitle";
@@ -11,7 +11,7 @@ const spotify = (query: string) =>
   `https://open.spotify.com/search/${encodeURIComponent(query)}`;
 
 /** Музыкальный блок: вращающаяся пластинка, плеер и плейлист заведения. */
-export function JazzRadio() {
+export function JazzRadio({ playlist }: { playlist: typeof defaultPlaylist }) {
   const { t } = useI18n();
   const playing = useRadio();
 

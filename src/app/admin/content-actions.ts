@@ -7,6 +7,9 @@ import { requireAdmin } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { FormError, sum, text } from "@/lib/form";
 import { formatPhone, isFullPhone } from "@/lib/format";
+import { formImage } from "@/lib/images";
+import { parseSection } from "@/lib/section-form";
+import { sections, type SectionKey } from "@/lib/sections";
 import type { FormState } from "./form-state";
 
 async function adminDb() {
@@ -20,6 +23,15 @@ function publish() {
   // Все языковые версии страниц.
   revalidatePath("/[lang]", "layout");
   revalidatePath("/admin/content");
+  revalidatePath("/admin/sections");
+}
+
+async function image(data: FormData) {
+  const path = await formImage(data, "image");
+  if (!path.startsWith("/")) {
+    throw new FormError("Загрузите фото или укажите путь, начиная с «/».");
+  }
+  return path;
 }
 
 /** Выполняет сохранение и превращает ошибки проверки в сообщение формы. */
@@ -57,7 +69,7 @@ export async function saveMenuItem(
         .getAll("allergens")
         .map(String)
         .filter((id) => id in allergenNames),
-      image: text(data, "image", "Фото", 300),
+      image: await image(data),
       isVisible: data.get("isVisible") === "on",
     };
     if (id === null) {
@@ -97,7 +109,7 @@ export async function saveEvent(
         .slice(0, 2000),
       startsAt,
       coverSum: sum(data, "coverSum", "Цена входа"),
-      image: text(data, "image", "Фото", 300),
+      image: await image(data),
       isVisible: data.get("isVisible") === "on",
     };
     if (id === null) await db.event.create({ data: values });
@@ -169,5 +181,17 @@ export async function saveFaq(
       throw new FormError("У каждого вопроса должен быть ответ.");
     }
     await writeContent("faq", items);
+  });
+}
+
+export async function saveSection(
+  key: SectionKey,
+  _state: FormState,
+  data: FormData,
+): Promise<FormState> {
+  await requireAdmin();
+  return save(async () => {
+    if (!(key in sections)) throw new FormError("Неизвестный раздел.");
+    await writeContent(key, await parseSection(sections[key], data, formImage));
   });
 }

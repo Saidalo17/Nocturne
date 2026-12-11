@@ -196,3 +196,11 @@ model TelegramUser {
   language  String   @default("ru")
   updatedAt DateTime @updatedAt
 }
+
+// Фото, загруженные из админки.
+model Image {
+  id        Int      @id @default(autoincrement())
+  type      String
+  data      Bytes
+  createdAt DateTime @default(now())
+}

@@ -4,11 +4,11 @@ import { useI18n } from "@/i18n/client";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { gallery } from "@/data/demo";
+import type { gallery as defaultGallery } from "@/data/demo";
 import { SectionTitle } from "./SectionTitle";
 
 /** Фотогалерея зала. Нажатие открывает снимок крупно. */
-export function Atmosphere() {
+export function Atmosphere({ gallery }: { gallery: typeof defaultGallery }) {
   const { t } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState(gallery[0]);

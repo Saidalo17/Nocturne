@@ -1,4 +1,5 @@
 import { Field, TextArea } from "./Field";
+import { ImageField } from "./ImageField";
 
 type Props = {
   event?: {
@@ -45,11 +46,10 @@ export function EventFields({ event }: Props) {
           defaultValue={event?.coverSum ?? 0}
           required
         />
-        <Field
+        <ImageField
           label="Фото"
           name="image"
           defaultValue={event?.image ?? "/photos/band.jpg"}
-          required
         />
       </div>
       <TextArea

@@ -5,8 +5,10 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Motion } from "@/components/Motion";
 import { Spotlight } from "@/components/Spotlight";
-import { secretItems } from "@/data/demo";
+import { getSection } from "@/lib/content";
 import { formatSum } from "@/lib/format";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Секретное меню | Nocturne",
@@ -19,6 +21,7 @@ export default async function SecretPage({
   params: Promise<{ lang: string }>;
 }) {
   const { locale, t } = await initLocale(params);
+  const secretItems = await getSection("secret");
   return (
     <Motion>
       <Header />

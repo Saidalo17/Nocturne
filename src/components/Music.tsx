@@ -4,15 +4,20 @@ import { useI18n } from "@/i18n/client";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useState } from "react";
-import { instruments, jazzStyles } from "@/data/demo";
+import type * as demo from "@/data/demo";
 import { SectionTitle } from "./SectionTitle";
 import { Strings } from "./Strings";
 
 /** Музыкальная концепция: три инструмента, направления джаза и струны. */
-export function Music() {
+type Props = {
+  instruments: typeof demo.instruments;
+  jazzStyles: typeof demo.jazzStyles;
+};
+
+export function Music({ instruments, jazzStyles }: Props) {
   const { t } = useI18n();
   const [active, setActive] = useState(0);
-  const style = jazzStyles[active];
+  const style = jazzStyles[active] ?? jazzStyles[0];
 
   return (
     <section id="music" className="scroll-mt-16 bg-night/60 pt-24 pb-12">
