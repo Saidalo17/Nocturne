@@ -8,6 +8,42 @@ import type { PrismaClient } from "../src/generated/prisma/client";
 const addedSections = ["sparkling-zero", "wine-zero"];
 const addedNames = ["Шоколадно-фисташковый торт"];
 
+// Где лежали прежние стандартные фото. Этих файлов в проекте больше нет.
+function oldPaths(image: string): string[] {
+  const file = image.split("/").pop()!.replace(".webp", "");
+  return [
+    `/menu/${file}.jpg`,
+    `/menu/noir/${file}.webp`,
+    `/menu/dark/${file}.webp`,
+  ];
+}
+
+// Старые стандартные фото заменяются новыми. Загруженные в админке остаются.
+async function replaceOldPhotos(db: PrismaClient): Promise<void> {
+  const renamed = new Map<string, string>();
+  for (const { image } of menuItems) {
+    const old = oldPaths(image);
+    for (const path of old) renamed.set(path, image);
+    await db.menuItem.updateMany({
+      where: { image: { in: old } },
+      data: { image },
+    });
+  }
+  // Коктейли и секретное меню из админки хранят пути внутри JSON.
+  for (const { key, locale, value } of await db.siteContent.findMany()) {
+    const before = JSON.stringify(value);
+    const after = before.replace(
+      /\/menu\/[a-z0-9/-]+\.(?:jpg|webp)/g,
+      (path) => renamed.get(path) ?? path,
+    );
+    if (after === before) continue;
+    await db.siteContent.update({
+      where: { key_locale: { key, locale } },
+      data: { value: JSON.parse(after) },
+    });
+  }
+}
+
 export async function syncMenu(db: PrismaClient): Promise<void> {
   for (const [position, item] of menuItems.entries()) {
     if (
@@ -19,17 +55,7 @@ export async function syncMenu(db: PrismaClient): Promise<void> {
     const exists = await db.menuItem.findFirst({ where: { name: item.name } });
     if (!exists) await db.menuItem.create({ data: { ...item, position } });
   }
-  // Старые стандартные фото заменяются новыми. Загруженные в админке остаются.
-  for (const { name, image } of menuItems) {
-    const file = image.split("/").pop()!.replace(".webp", "");
-    await db.menuItem.updateMany({
-      where: {
-        name,
-        image: { in: [`/menu/${file}.jpg`, `/menu/noir/${file}.webp`] },
-      },
-      data: { image },
-    });
-  }
+  await replaceOldPhotos(db);
   // Подробности дописываются только туда, где их ещё никто не заполнил.
   for (const [name, info] of Object.entries(menuInfo)) {
     await db.menuItem.updateMany({

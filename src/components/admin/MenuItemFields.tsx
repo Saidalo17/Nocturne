@@ -42,7 +42,7 @@ export function MenuItemFields({ item }: Props) {
         <ImageField
           label="Фото"
           name="image"
-          defaultValue={item?.image ?? "/menu/dark/tartare.webp"}
+          defaultValue={item?.image ?? "/menu/premium/tartare.webp"}
         />
       </div>
       <TextArea
