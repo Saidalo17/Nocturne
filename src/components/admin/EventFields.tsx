@@ -4,6 +4,7 @@ type Props = {
   event?: {
     title: string;
     description: string;
+    details: string;
     startsAt: Date;
     coverSum: number;
     image: string;
@@ -56,6 +57,12 @@ export function EventFields({ event }: Props) {
         name="description"
         defaultValue={event?.description}
         required
+      />
+      <TextArea
+        label="Подробности для страницы концерта (необязательно)"
+        name="details"
+        rows={5}
+        defaultValue={event?.details}
       />
       <label className="flex items-center gap-2">
         <input

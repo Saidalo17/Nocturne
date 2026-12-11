@@ -84,6 +84,9 @@ export async function saveEvent(
     const values = {
       title: text(data, "title", "Название", 80),
       description: text(data, "description", "Описание", 200),
+      details: String(data.get("details") ?? "")
+        .trim()
+        .slice(0, 2000),
       startsAt,
       coverSum: sum(data, "coverSum", "Цена входа"),
       image: text(data, "image", "Фото", 300),

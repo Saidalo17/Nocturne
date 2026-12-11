@@ -20,14 +20,24 @@ export const getMenuItems = cache(async (): Promise<MenuItem[]> => {
   }));
 });
 
-export const getEvents = cache(async (): Promise<BarEvent[]> => {
+export type ListedEvent = BarEvent & { id: number; details: string };
+
+export const getEvents = cache(async (): Promise<ListedEvent[]> => {
   const db = getDb();
-  if (!db) return demo.events;
+  if (!db) {
+    return demo.events.map((event, index) => ({
+      ...event,
+      id: index + 1,
+      details: "",
+    }));
+  }
   const rows = await db.event.findMany({
     where: { isVisible: true },
     orderBy: { startsAt: "asc" },
   });
   return rows.map((row) => ({
+    id: row.id,
+    details: row.details,
     title: row.title,
     description: row.description,
     startsAt: row.startsAt.toISOString(),

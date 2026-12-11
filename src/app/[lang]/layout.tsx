@@ -6,8 +6,6 @@ import { initLocale } from "@/i18n/server";
 
 type Props = { params: Promise<{ lang: string }> };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }

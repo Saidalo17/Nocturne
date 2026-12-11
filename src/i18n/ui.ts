@@ -262,6 +262,7 @@ export const ui: Record<string, [string, string]> = {
   Разделы: ["Bo‘limlar", "Sections"],
   Написать: ["Yozish", "Write"],
   занят: ["band", "taken"],
+  "Вся афиша": ["Butun afisha", "All events"],
   "Этот стол на это время уже занят. Выберите другой.": [
     "Bu stol shu vaqtga band. Boshqasini tanlang.",
     "This table is already taken at that time. Please pick another one.",

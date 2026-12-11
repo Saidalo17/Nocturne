@@ -24,4 +24,6 @@ export function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/", "/menu", "/secret", "/tg"] };
+export const config = {
+  matcher: ["/", "/menu", "/secret", "/tg", "/events/:id"],
+};

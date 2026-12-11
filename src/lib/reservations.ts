@@ -22,3 +22,17 @@ export function tashkentToday(now = new Date()): string {
     timeZone: "Asia/Tashkent",
   }).format(now);
 }
+
+/** Дата и ближайшее время брони для концерта. */
+export function eventVisit(startsAt: string) {
+  const start = new Date(startsAt);
+  const hour = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Tashkent",
+    hour: "2-digit",
+  }).format(start);
+  const time = `${hour}:00`;
+  return {
+    date: tashkentToday(start),
+    time: bookingTimes.includes(time) ? time : bookingTimes[0],
+  };
+}

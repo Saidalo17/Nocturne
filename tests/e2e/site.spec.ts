@@ -71,6 +71,24 @@ test("прокрутка в открытом чате не двигает сай
     .toBeGreaterThan(0);
 });
 
+test("у концерта есть своя страница с заполненной бронью", async ({ page }) => {
+  await page.goto("/");
+  const first = page.locator("#events h3 a").first();
+  const title = await first.innerText();
+  await first.click();
+
+  await expect(page).toHaveURL(/\/events\/\d+$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+  await expect(page.locator("#booking").getByLabel("Комментарий")).toHaveValue(
+    new RegExp(title),
+  );
+});
+
+test("несуществующий концерт отдаёт 404", async ({ page }) => {
+  const response = await page.goto("/events/999999");
+  expect(response?.status()).toBe(404);
+});
+
 // База между запусками не очищается, поэтому дата каждый раз новая.
 const bookingDate = new Date(
   Date.UTC(2030, 0, 1) + Math.floor(Math.random() * 20_000) * 86_400_000,

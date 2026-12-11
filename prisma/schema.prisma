@@ -67,6 +67,7 @@ model Event {
   id          Int      @id @default(autoincrement())
   title       String
   description String
+  details     String   @default("")
   startsAt    DateTime
   coverSum    Int      @default(0)
   image       String

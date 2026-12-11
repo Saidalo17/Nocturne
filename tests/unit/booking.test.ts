@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseRequest } from "@/lib/requests";
-import { slotHours, tashkentToday } from "@/lib/reservations";
+import { eventVisit, slotHours, tashkentToday } from "@/lib/reservations";
 
 const booking = {
   kind: "BOOKING",
@@ -19,6 +19,13 @@ describe("бронирование", () => {
 
   it("считает дату по Ташкенту", () => {
     expect(tashkentToday(new Date("2026-12-10T20:00:00Z"))).toBe("2026-12-11");
+  });
+
+  it("подставляет дату и час концерта", () => {
+    expect(eventVisit("2026-12-19T15:30:00Z")).toEqual({
+      date: "2026-12-19",
+      time: "20:00",
+    });
   });
 
   it("принимает правильную заявку", () => {

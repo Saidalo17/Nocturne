@@ -27,18 +27,24 @@ type Ticket = {
 const subscribe = () => () => {};
 const getToday = () => tashkentToday();
 
-export function Booking({ phone: barPhone }: { phone: string }) {
+type Props = {
+  phone: string;
+  /** На странице концерта дата, время и повод уже заполнены. */
+  visit?: { date: string; time: string; note: string };
+};
+
+export function Booking({ phone: barPhone, visit }: Props) {
   const { locale, t } = useI18n();
   // Нельзя бронировать на прошедшую дату.
   const today = useSyncExternalStore(subscribe, getToday, () => "");
   const [table, setTable] = useState<number | null>(null);
   const [phone, setPhone] = useState("+998");
-  const [comment, setComment] = useState("");
+  const [comment, setComment] = useState(visit?.note ?? "");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [ticket, setTicket] = useState<Ticket | null>(null);
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState("20:00");
+  const [date, setDate] = useState(visit?.date ?? "");
+  const [time, setTime] = useState(visit?.time ?? "20:00");
   const [taken, setTaken] = useState({ when: "", tables: [] as number[] });
   // Увеличивается после отправки, чтобы перечитать занятость.
   const [version, setVersion] = useState(0);
